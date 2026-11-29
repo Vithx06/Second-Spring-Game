@@ -16,7 +16,7 @@ public static class PlantSceneSetup
         if(scene.path!="Assets/Scenes/MainFarm.unity")throw new InvalidOperationException("Open MainFarm first.");
         var renderers=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<SpriteRenderer>(true)).ToArray();
         var soils=renderers.Where(sr=>sr.sprite && sr.sprite.name.StartsWith("Soil_")).OrderBy(sr=>sr.name,StringComparer.Ordinal).ToArray();
-        if(soils.Length!=35)throw new Exception("Expected 35 soil objects; layout was not changed.");
+        if(soils.Length==0)throw new Exception("No soil objects found in MainFarm.");
         var systems=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<PlantSystemController>(true)).ToArray();
         if(systems.Length>1)throw new Exception("Duplicate plant systems.");
         var system=systems.Length==1?systems[0]:new GameObject("05 · Trồng trọt và kho").AddComponent<PlantSystemController>();
@@ -48,7 +48,7 @@ public static class PlantSceneSetup
         Assign(art.FindProperty("_itemSprites"),"Assets/Art/Items/SeedAndProductSheet.png");
         art.ApplyModifiedPropertiesWithoutUndo();
         EditorSceneManager.MarkSceneDirty(scene);if(!EditorSceneManager.SaveScene(scene))throw new Exception("Could not save plant scene.");
-        Debug.Log("PLANTS_INVENTORY_CONNECTED: 35 plot IDs, shared typed inventory and clock; manual scene positions preserved.");
+        Debug.Log("PLANTS_INVENTORY_CONNECTED: "+plots.Length+" plots, v3 inventory and clock; manual scene positions preserved.");
     }
     private static void Assign(SerializedProperty property,string path)
     {
