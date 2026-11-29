@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+// Kho v3 giới hạn theo từng loại: vật tư 50, sản phẩm 100; không giới hạn số loại.
 public partial class Inventory : IInventory,IItemCatalog
 {
     private readonly Dictionary<ItemType,int> _items=new Dictionary<ItemType,int>();
@@ -19,6 +20,7 @@ public partial class Inventory : IInventory,IItemCatalog
         return item.Category==ItemCategory.CropProduct || item.Category==ItemCategory.AnimalProduct?100:50;
     }
     public int GetRemainingCapacity(ItemType type) => GetMaxQuantity(type)-GetQuantity(type);
+    // Trả bản chụp chỉ đọc; giao diện không thể tự sửa Dictionary của kho.
     public IReadOnlyList<ItemStack> GetItems()
     {
         var result=new List<ItemStack>();
@@ -54,6 +56,7 @@ public partial class Inventory : IInventory,IItemCatalog
                 throw new ArgumentException("Invalid inventory state.");
             if(pair.Value>0)restored.Add(pair.Key,pair.Value);
         }
+        // Chỉ thay kho sau khi đã kiểm tra toàn bộ dữ liệu, tránh tải nửa chừng.
         _items.Clear();
         foreach(var pair in restored)_items.Add(pair.Key,pair.Value);
     }

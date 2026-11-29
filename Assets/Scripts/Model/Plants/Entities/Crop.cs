@@ -1,5 +1,6 @@
 using System;
 
+// Mỗi đối tượng là một cây cụ thể; các cây cùng giống dùng chung CropDefinition.
 public abstract partial class Crop
 {
     private readonly CropDefinition _definition;
@@ -14,6 +15,7 @@ public abstract partial class Crop
     private float _yieldBonus;
     private float _ripeElapsedTime;
     private float _pendingStageTimeMultiplier = 1f;
+    // Chốt sản lượng đúng một lần khi chín; kho đầy hoặc tải ván không được bốc lại.
     private int? _committedYield;
     private readonly Func<double> _random;
     private static readonly Random Random = new Random();
@@ -144,6 +146,7 @@ public abstract partial class Crop
         _wateringCount = 0;
         _waterDeprivationElapsedTime = 0;
         _ripeElapsedTime = 0;
+        // Phân chín nhanh chỉ tác động lần chín kế tiếp; lứa mới dùng thời gian tái sinh gốc.
         _growthTimeRemaining = _definition.RegrowthDuration;
         _pendingStageTimeMultiplier = 1f;
         _committedYield = null;

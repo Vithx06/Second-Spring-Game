@@ -1,5 +1,6 @@
 using System;
 
+// Type Object: cấu hình chung của một loại vật phẩm, tách khỏi số lượng trong kho.
 public sealed partial class ItemDefinition
 {
     public ItemType Type { get; }

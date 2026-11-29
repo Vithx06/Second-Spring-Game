@@ -1,3 +1,4 @@
+// Cấu hình tám giống theo v3, dùng giờ game (24 giờ = một ngày).
 public static class CropGameRules
 {
     public const float TillingHours=1;
@@ -14,7 +15,7 @@ public static class CropGameRules
         {
             bool repeat=types[i]==CropType.Strawberry || types[i]==CropType.Apple || types[i]==CropType.Orange;
             var category=types[i]==CropType.Rose || types[i]==CropType.Orchid?CropCategory.Flower:repeat?CropCategory.FruitCrop:CropCategory.FieldCrop;
-            // Durations are game hours, matching IGameTimeListener.
+            // Thời lượng dùng giờ game, cùng đơn vị IGameTimeListener.
             definitions[i]=new CropDefinition(types[i],names[i],seeds[i],products[i],yield[i],
                 stageDays[i]*24f,stageDays[i]*24f,12f,24f,rotGameHours,
                 category,repeat?HarvestType.Regrowing:HarvestType.SingleHarvest,regrow[i]*24f);
