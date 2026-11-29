@@ -1,9 +1,12 @@
 # Luật trồng trọt — Vũ
 
+Theo đặc tả thiết kế v3, mục 3. Xem thêm bảng giá và kho.
+
 ## Đất và gieo
 
 - Đất gồm: chưa xới, đang xới, sẵn sàng gieo, có cây, còn tàn dư.
-- Xới cần sở hữu cuốc, mất thời gian và tự hoàn thành; nhiều ô được xới đồng thời.
+- Ván mới, mỗi ô đất đều chưa xới và trồng được một cây thuộc bất kỳ giống nào trong tám giống.
+- Cuốc có sẵn, không cần mua. Xới đất hoặc dọn tàn dư mất **1 giờ game/ô**, tự hoàn thành; nhiều ô được xới đồng thời.
 - Không xới trùng ô đang xới. Không gieo khi đất chưa sẵn sàng.
 - Gieo cần ít nhất một hạt đúng loại; thành công trừ một hạt và tạo cây mới. Thất bại không mất hạt.
 
@@ -18,7 +21,7 @@
 
 ## Thời gian phát triển và sản lượng cơ bản
 
-Quy đổi theo đồng hồ chung: **1 ngày game = 5 phút thực**. Các phân hệ dùng chung GameClock; thời lượng được ghi và hiển thị theo ngày, giờ, phút game, không dùng số ngày thập phân. Thời lượng sinh trưởng tính bằng ngày game trong các bảng dưới đây giữ nguyên.
+Quy đổi theo đồng hồ chung: **1 ngày game = 5 phút thực ở tốc độ ×1**. Các phân hệ dùng chung GameClock; thời lượng được ghi và hiển thị theo ngày, giờ, phút game, không dùng số ngày thập phân. Thời lượng sinh trưởng tính bằng ngày game trong các bảng dưới đây giữ nguyên.
 
 | Loại cây | Giai đoạn 1 (game) | Giai đoạn 2 (game) | Tổng đến lần chín đầu (game) | Sản lượng gốc mỗi lần | Thu hoạch |
 |---|---|---|---|---:|---|
@@ -34,7 +37,7 @@ Quy đổi theo đồng hồ chung: **1 ngày game = 5 phút thực**. Các phâ
 - Tổng đã gồm hai giai đoạn, không gồm thời gian chờ tưới; mỗi giai đoạn chỉ bắt đầu phát triển sau khi tưới.
 - Đây là thông số cơ bản để chơi thử, chưa tính phân chín nhanh hoặc tổn thất năng suất.
 - Cây nhiều đợt giữ cây sau khi hái và áp dụng chu kỳ riêng bên dưới.
-- Chốt điều kiện thắng sau khi chơi thử và cân bằng kinh tế.
+- Điều kiện thắng tại nhà chính; thời lượng thực thay đổi theo tốc độ đồng hồ.
 
 ## Chu kỳ cây thu hoạch nhiều đợt
 
@@ -67,19 +70,22 @@ Quy đổi theo đồng hồ chung: **1 ngày game = 5 phút thực**. Các phâ
 ## Phân và sản lượng
 
 - Mỗi cây bón một lần/vòng đời khi đang phát triển; không bón cây chín/chết.
-- Chọn tăng 50% năng suất hoặc giảm 25% thời gian phát triển còn lại; vẫn cần tưới đủ hai giai đoạn. Bón phân chín nhanh càng sớm thì càng tiết kiệm thời gian; không rút ngắn thời gian chờ tưới.
+- Một lần bón tiêu hao **1 đơn vị phân**. Chọn phân tăng 50% năng suất hoặc phân chín nhanh.
+- Phân chín nhanh giảm **25% toàn bộ thời gian phát triển còn lại đến lần chín kế tiếp**, gồm phần còn lại của giai đoạn hiện tại và giai đoạn sau nếu có; không rút ngắn thời gian chờ tưới.
+- Ví dụ táo còn 2 ngày giai đoạn 1 và 4 ngày giai đoạn 2 thì sau bón còn lần lượt 1 ngày 12 giờ và 3 ngày. Sau thu, lứa tái sinh dùng thời gian gốc 2 ngày.
 - Các mức tăng/giảm tính trên sản lượng gốc: có cả phân năng suất và tổn thất → 125%.
-- Làm tròn khi thu hoạch: dưới 0,5 xuống; trên 0,5 lên; đúng 0,5 ngẫu nhiên lên/xuống. Tỉ lệ dự kiến 50/50.
-- Lượng phân tiêu hao, thời gian xới và thời gian chín đến thối chưa chốt.
+- Tính sản lượng sau khi áp dụng mọi hệ số lên sản lượng gốc, rồi **làm tròn đúng một lần cho mỗi lứa chín, trước khi kiểm tra kho hoặc thực hiện nghiệp vụ tiếp theo**: dưới 0,5 xuống; trên 0,5 lên; đúng 0,5 ngẫu nhiên lên/xuống, tỉ lệ dự kiến 50/50.
+- Giữ số nguyên đã chốt qua lần thu thất bại và lưu/tải. Không bốc lại kết quả khi bấm thu lần nữa; xóa kết quả lứa cũ khi bắt đầu lứa mới.
+- Ví dụ sản lượng lúa sau hệ số là 4,5: nếu đã chốt 4 thì kho còn 4 chỗ vẫn thu được; nếu đã chốt 5 thì phải chờ đủ 5 chỗ, kể cả sau khi tải ván.
 
 ## Thu hoạch và dọn
 
 - Click cây chín để thu hoạch, không cần công cụ.
-- Kho không đủ chỗ: giữ nguyên cây và không thêm sản phẩm.
-- Cây chín để quá lâu bị thối; thời gian tùy giống, chưa chốt.
+- Kiểm tra kho theo toàn bộ sản lượng nguyên đã chốt của lứa. Kho không đủ chỗ: giữ nguyên cây và không thêm sản phẩm.
+- Cây chín đủ **2 ngày game** chưa thu thì thối, áp dụng cho cả tám giống.
 - Với cây thu hoạch một lần: thu hoạch bỏ cây, đất còn bã thân; cây chết bỏ cây, đất còn cây thối, không có sản phẩm.
 - Xới dọn đưa đất về sẵn sàng gieo, xóa tàn dư.
 
 ## Phạm vi
 
-Dự kiến lúa, ngô, mía, táo, cam, dâu tây, hồng, lan. Triển khai cây thu hoạch một lần trước, sau đó cây nhiều đợt theo chu kỳ đã chốt; nhà kính và sâu bệnh thuộc mở rộng.
+Gồm lúa, ngô, mía, táo, cam, dâu tây, hoa hồng và hoa lan. Có cây thu một lần và cây nhiều đợt theo các bảng trên; nhà kính và sâu bệnh thuộc mở rộng.

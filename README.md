@@ -7,8 +7,8 @@ Người chơi xây dựng trang trại bằng trồng trọt, chăn nuôi và m
 
 | Thành viên | MSSV | GitHub | Phần phụ trách |
 |---|---|---|---|
-| Đinh Thế Vinh | 202419017 | [Vithx06](https://github.com/Vithx06) | Động vật, minigame, thành tựu, thời gian |
-| Phạm Đình Vũ | 202419021 | [dinhvu07112k6-cmyk](https://github.com/dinhvu07112k6-cmyk) | Thực vật, kho, tiền, chợ |
+| Đinh Thế Vinh | 202419017 | Vithx06 | Động vật, minigame, thành tựu, thời gian |
+| Phạm Đình Vũ | 202419021 | dinhvu07112k6-cmyk | Thực vật, kho, tiền, chợ |
 
 ## Ý tưởng và phạm vi
 
@@ -106,14 +106,10 @@ Second-Spring-Game/
 │   │   └── Scripts/              # Code chơi thử
 │   └── Welcome/                  # Nội dung mẫu Unity
 ├── docs/
-│   ├── design/
-│   │   ├── diagrams/             # Sơ đồ lớp UML
-│   │   └── layouts/              # Bố cục nông trại
-│   ├── requirements/
-│   │   ├── animals/              # Luật và giá vật nuôi
-│   │   ├── plants/               # Luật và giá cây trồng
-│   │   └── shared/               # Kho, thời gian, nhà chính, minigame
-│   └── testing/                  # Thư mục kiểm thử, hiện còn trống
+│   ├── gameplay/                 # Luật chơi và bảng giá của các phân hệ
+│   ├── design/                   # Sơ đồ lớp v3, đặc tả và bố cục game
+│   ├── development/              # Hướng dẫn MVC và tài liệu phát triển
+│   └── testing/                  # Tài liệu kiểm thử, hiện còn trống
 ├── Packages/                     # Package Unity
 ├── ProjectSettings/              # Cấu hình dự án Unity
 ├── .gitignore                    # File và thư mục không đưa lên Git
@@ -128,10 +124,11 @@ Các class trong `Assets/Scripts/Exceptions/` là ngoại lệ dự kiến, chư
 
 ## Tài liệu
 
-- [Trồng trọt](docs/requirements/plants/rules.md) · [Bảng giá](docs/requirements/plants/prices.md)
-- [Chăn nuôi](docs/requirements/animals/rules.md) · [Bảng giá](docs/requirements/animals/prices.md)
-- [Kho](docs/requirements/shared/inventory.md) · [Thời gian](docs/requirements/shared/time.md) · [Minigame](docs/requirements/shared/minigames.md) · [Nhà chính và thành tựu](docs/requirements/shared/main-house.md)
-- [UML v1 — sơ đồ lớp phân tầng](docs/design/diagrams/Class_Diagram_v1.png)
-- [Kiến trúc MVC và hướng dẫn sử dụng](docs/mvc-architecture.md)
-- [Bố cục game](docs/design/layouts/game_layout.png)
-- [Quy tắc đóng góp](CONTRIBUTING.md)
+Tài liệu dự án nằm trong `docs/`, chia thành bốn thư mục:
+
+- `gameplay/`: luật chơi, bảng giá, chợ và đơn hàng, lưu/tải, điều kiện thắng thua.
+- `design/`: sơ đồ lớp v3, đặc tả thiết kế và bố cục game.
+- `development/`: hướng dẫn MVC và tài liệu phát triển.
+- `testing/`: tài liệu kiểm thử, hiện còn trống.
+
+Quy trình branch, commit và pull request được quy định trong `CONTRIBUTING.md` ở thư mục gốc.
