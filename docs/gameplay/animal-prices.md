@@ -1,0 +1,38 @@
+# Bảng giá chăn nuôi — Vinh
+
+Theo đặc tả thiết kế v3, mục 10. Giá cho một đơn vị, dùng tiền trong game ($). Dấu — nghĩa là không giao dịch theo chiều đó.
+
+## Động vật non
+
+| Vật nuôi | Giá mua ($) | Giá bán ($) |
+|---|---:|---:|
+| Gà con | 20 | — |
+| Vịt con | 25 | — |
+| Bê | 200 | — |
+| Lợn con | 100 | — |
+| Cá giống | 10 | — |
+
+Động vật sống được đưa vào đúng chuồng hoặc ao khi mua; không bán động vật sống. Cá được gộp thành một loại.
+
+## Sản phẩm chăn nuôi
+
+| Vật phẩm | Giá mua ($) | Giá bán ($) |
+|---|---:|---:|
+| Trứng gà | 8 | 5 |
+| Trứng vịt | 10 | 7 |
+| Sữa bò | 25 | 18 |
+| Thịt gà | 100 | 70 |
+| Thịt vịt | 120 | 85 |
+| Thịt bò | 350 | 250 |
+| Thịt lợn | 200 | 150 |
+| Cá | 50 | 35 |
+
+## Thức ăn
+
+| Vật phẩm | Giá mua ($) | Giá bán ($) |
+|---|---:|---:|
+| Thức ăn gia cầm | 5 | — |
+| Thức ăn gia súc | 5 | — |
+| Thức ăn cho cá | 5 | — |
+
+Ví tiền và danh mục hàng dùng chung với trồng trọt. Xem luật chăn nuôi, bảng giá thực vật và chợ, đơn hàng.
