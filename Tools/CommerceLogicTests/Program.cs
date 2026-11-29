@@ -23,7 +23,7 @@ Check(shop.Buy(seed.Id,0)==TradeResult.InvalidQuantity,"zero rejected");
 Check(shop.Buy(seed.Id,-2)==TradeResult.InvalidQuantity,"negative rejected");
 Check(shop.Buy("unknown",1)==TradeResult.ItemNotFound,"unknown rejected");
 Check(shop.Buy(seed.Id,int.MaxValue)==TradeResult.AmountOverflow,"buy overflow");
-var full=new Inventory(new ItemCatalog(new[]{seed,rice}),0);var fullShop=new ShopFacade(full,wallet,catalog);
+var full=new Inventory(new ItemCatalog(new[]{seed,rice}));full.TryAdd(ItemType.RiceSeed,50);var fullShop=new ShopFacade(full,wallet,catalog);
 Check(fullShop.Buy(seed.Id,1)==TradeResult.InventoryFull,"full warehouse rejected");
 Check(wallet.Balance==86 && inventory.GetQuantity(seed.Id)==3,"full warehouse unchanged");
 
@@ -43,6 +43,8 @@ sealed class RejectAddInventory : IInventory
     public RejectAddInventory(IInventory inner) {_inner=inner;}
     public int GetQuantity(ItemType id)=>_inner.GetQuantity(id);
     public IReadOnlyList<ItemStack> GetItems()=>_inner.GetItems();
+    public int GetMaxQuantity(ItemType type)=>_inner.GetMaxQuantity(type);
+    public int GetRemainingCapacity(ItemType type)=>_inner.GetRemainingCapacity(type);
     public bool CanAdd(ItemType item,int quantity)=>true;
     public bool TryAdd(ItemType item,int quantity)=>false;
     public bool TryRemove(ItemType id,int quantity)=>_inner.TryRemove(id,quantity);

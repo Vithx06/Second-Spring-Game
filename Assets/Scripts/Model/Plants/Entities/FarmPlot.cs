@@ -62,4 +62,37 @@ public partial class FarmPlot
         _residueType = residueType;
         _status = FarmPlotStatus.HaveResidue;
     }
+
+    public FarmPlotSaveData CaptureState() => new FarmPlotSaveData {
+        Id=_id,Status=_status,TillingTimeRemaining=_tillingTimeRemaining,
+        ResidueType=_residueType,CurrentCrop=_currentCrop?.CaptureState()
+    };
+
+    internal void ValidateRestoredState(FarmPlotSaveData data,Crop crop)
+    {
+        if(data==null || data.Id!=_id || !System.Enum.IsDefined(typeof(FarmPlotStatus),data.Status)
+            || !System.Enum.IsDefined(typeof(ResidueType),data.ResidueType)
+            || !PlantTime.IsValid(data.TillingTimeRemaining) || data.TillingTimeRemaining>_tillingDuration
+            || ((data.CurrentCrop==null)!=(crop==null)) || (crop!=null && (crop.Owner!=null
+                || crop.Definition.Type!=data.CurrentCrop.Type || crop.State!=data.CurrentCrop.State)))
+            throw new System.ArgumentException("Invalid plot state.");
+        if((data.Status==FarmPlotStatus.HavePlant)!=(crop!=null)
+            || (data.Status==FarmPlotStatus.Tilling && data.TillingTimeRemaining<=0)
+            || (data.Status!=FarmPlotStatus.Tilling && data.TillingTimeRemaining!=0)
+            || (data.Status==FarmPlotStatus.HaveResidue && data.ResidueType==ResidueType.None)
+            || (data.Status!=FarmPlotStatus.HaveResidue && data.Status!=FarmPlotStatus.Tilling && data.ResidueType!=ResidueType.None)
+            || (crop!=null && (crop.State==CropState.Dead || crop.State==CropState.Harvested)))
+            throw new System.ArgumentException("Inconsistent plot state.");
+    }
+
+    public void RestoreState(FarmPlotSaveData data,Crop crop)
+    {
+        ValidateRestoredState(data,crop);
+        if(_currentCrop!=null)_currentCrop.Owner=null;
+        _status=data.Status;
+        _tillingTimeRemaining=data.TillingTimeRemaining;
+        _residueType=data.ResidueType;
+        _currentCrop=crop;
+        if(crop!=null)crop.Owner=this;
+    }
 }

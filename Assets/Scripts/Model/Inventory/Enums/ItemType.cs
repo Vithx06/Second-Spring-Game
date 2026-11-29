@@ -23,15 +23,10 @@ public enum ItemType
     DuckMeat, // Thịt vịt
     CowMeat, // Thịt bò
     PigMeat, // Thịt lợn
-    Perch, // Cá rô
-    Carp, // Cá chép
-    Sturgeon, // Cá tầm
+    Fish, // Cá
     PoultryFeed, // Thức ăn gia cầm
     LivestockFeed, // Thức ăn gia súc
     FishFeed, // Thức ăn cá
     YieldBoostFertilizer, // Phân tăng năng suất
     GrowthBoostFertilizer, // Phân chín nhanh
-    Manure, // Phân chuồng
-    Hoe, // Cuốc
-    WateringCan, // Bình tưới
 }

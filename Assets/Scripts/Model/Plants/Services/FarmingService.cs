@@ -2,21 +2,29 @@ using System;
 using System.Collections.Generic;
 
 // Điều phối trồng trọt: ô đất giữ trạng thái, kho giữ vật phẩm, service nối hai bên.
-public sealed class FarmingService : IGameTimeListener
+public sealed class FarmingService : IGameTimeListener,IFarmingQuery
 {
     private readonly IInventory _inventory;
     private readonly List<FarmPlot> _plots;
     private readonly List<ICropCreator> _creators;
     private readonly Dictionary<ItemType,FertilizerDefinition> _fertilizers;
     private readonly IItemCatalog _items;
+    private readonly Dictionary<CropType,CropDefinition> _definitions;
 
     public FarmingService(IInventory inventory,IEnumerable<FarmPlot> plots,IItemCatalog items,
-        IEnumerable<ICropCreator> creators,IEnumerable<FertilizerDefinition> fertilizers)
+        IEnumerable<ICropCreator> creators,IEnumerable<FertilizerDefinition> fertilizers,
+        IEnumerable<CropDefinition> definitions=null)
     {
         _inventory=inventory??throw new ArgumentNullException(nameof(inventory));
         _items=items??throw new ArgumentNullException(nameof(items));
         _plots=new List<FarmPlot>(plots??throw new ArgumentNullException(nameof(plots)));
         _creators=new List<ICropCreator>(creators??throw new ArgumentNullException(nameof(creators)));
+        _definitions=new Dictionary<CropType,CropDefinition>();
+        foreach(var definition in definitions??CropGameRules.CreateDefinitions())
+        {
+            if(definition==null)throw new ArgumentException("Null crop definition.");
+            _definitions.Add(definition.Type,definition);
+        }
         if(_plots.Exists(p=>p==null) || new HashSet<FarmPlot>(_plots).Count!=_plots.Count || _creators.Exists(c=>c==null))
             throw new ArgumentException("Invalid registered farming objects.");
         var ids=new HashSet<int>();
@@ -110,5 +118,41 @@ public sealed class FarmingService : IGameTimeListener
     public void OnDayChanged(int day)
     {
         if(day<1)throw new ArgumentOutOfRangeException(nameof(day));
+    }
+
+    public int GetTotalPlotCount() => _plots.Count;
+    public int GetPlantedCropCount() => _plots.FindAll(plot=>plot.CurrentCrop!=null).Count;
+    public int GetMatureCropCount() => _plots.FindAll(plot=>plot.CurrentCrop!=null && plot.CurrentCrop.CanHarvest()).Count;
+
+    public List<FarmPlotSaveData> CaptureState() => _plots.ConvertAll(plot=>plot.CaptureState());
+    public void RestoreState(IReadOnlyList<FarmPlotSaveData> data)
+    {
+        if(data==null || data.Count!=_plots.Count)throw new ArgumentException("Invalid farming state.");
+        var byId=new Dictionary<int,FarmPlotSaveData>();
+        foreach(var state in data)
+        {
+            if(state==null || byId.ContainsKey(state.Id))throw new ArgumentException("Duplicate or null plot state.");
+            byId.Add(state.Id,state);
+        }
+        var restored=new List<Crop>();
+        var uniqueCrops=new HashSet<Crop>();
+        foreach(var plot in _plots)
+        {
+            if(!byId.TryGetValue(plot.Id,out var state))throw new ArgumentException("Missing plot state.");
+            Crop crop=null;
+            if(state.CurrentCrop!=null)
+            {
+                if(!_definitions.TryGetValue(state.CurrentCrop.Type,out var definition))throw new ArgumentException("Unknown crop type.");
+                var creator=_creators.Find(candidate=>candidate.CanCreate(definition));
+                if(creator==null)throw new ArgumentException("Missing crop creator.");
+                crop=creator.CreateCrop(definition);
+                if(crop==null || crop.Definition!=definition || crop.Owner!=null || !uniqueCrops.Add(crop))throw new ArgumentException("Invalid restored crop.");
+                crop.RestoreState(state.CurrentCrop);
+            }
+            plot.ValidateRestoredState(state,crop);
+            restored.Add(crop);
+        }
+        // Validate the entire farm before replacing any live plot.
+        for(int i=0;i<_plots.Count;i++)_plots[i].RestoreState(byId[_plots[i].Id],restored[i]);
     }
 }

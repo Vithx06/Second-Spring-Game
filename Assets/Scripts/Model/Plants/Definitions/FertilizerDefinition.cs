@@ -1,6 +1,6 @@
 using System;
 
-// UML v2 dùng dữ liệu phân bón thay cho hai thuật toán Strategy riêng.
+// Fertilizer effects are configured per item and applied once per crop lifetime.
 public sealed class FertilizerDefinition
 {
     public ItemType Item { get; }

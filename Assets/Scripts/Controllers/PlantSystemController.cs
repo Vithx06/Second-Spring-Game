@@ -36,7 +36,6 @@ public sealed class PlantSystemController : MonoBehaviour
     public CropType SelectedCrop { get; private set; }=CropType.Rice;
     public PlantTool? ActiveTool { get; private set; }
     public bool WarehouseOpen { get; private set; }
-    public bool Paused { get; set; }
     public string Notice { get; private set; }="Bấm một ô đất để mở dụng cụ. Bấm nhà kho để xem vật phẩm.";
     public Camera MapCamera => _mapCamera;
 
@@ -47,29 +46,16 @@ public sealed class PlantSystemController : MonoBehaviour
         if(_plots==null || _plots.Length==0 || !_mapCamera || !_warehouse)
             throw new InvalidOperationException("Plant scene references are missing.");
 
-        Crops=CropGameRules.CreateDefinitions(86400);
-        var items=new List<ItemDefinition>();
-        foreach(var crop in Crops)
-        {
-            items.Add(new ItemDefinition(crop.SeedItem,"Giống "+crop.Name,ItemCategory.Seed));
-            items.Add(new ItemDefinition(crop.ProductItem,crop.Name,ItemCategory.CropProduct));
-        }
-        items.Add(new ItemDefinition(ItemType.YieldBoostFertilizer,"Phân năng suất",ItemCategory.Fertilizer));
-        items.Add(new ItemDefinition(ItemType.GrowthBoostFertilizer,"Phân chín nhanh",ItemCategory.Fertilizer));
-        Catalog=new ItemCatalog(items);
+        Crops=CropGameRules.CreateDefinitions();
+        Catalog=ItemCatalog.CreateDefault();
         Inventory=new Inventory(Catalog);
-        // Vật phẩm ban đầu để chơi thử, dùng chung cho tất cả ô đất và bảng kho.
-        foreach(var crop in Crops)Inventory.TryAdd(crop.SeedItem,5);
-        Inventory.TryAdd(ItemType.YieldBoostFertilizer,3);
-        Inventory.TryAdd(ItemType.GrowthBoostFertilizer,3);
 
         _view.Initialize(this);
         foreach(var plot in _plots)plot.Initialize(this,_view);
         Farming=new FarmingService(Inventory,_plots.Select(p=>p.Model),Catalog,
-            new ICropCreator[]{new SingleHarvestCropCreator(),new RegrowingCropCreator()},FertilizerDefinition.CreateDefaults());
+            new ICropCreator[]{new SingleHarvestCropCreator(),new RegrowingCropCreator()},FertilizerDefinition.CreateDefaults(),Crops);
         Clock=new GameClock();
-        // Clock tự đổi giây thực sang giây game: 300 giây thực tương ứng một ngày game.
-        // Chỉ đăng ký một lần; không tạo đồng hồ riêng cho mỗi ô.
+        // One shared clock delivers game hours to the farming model.
         Clock.Subscribe(Farming);
         RefreshPlots();
     }
@@ -78,7 +64,7 @@ public sealed class PlantSystemController : MonoBehaviour
     {
         if(Clock==null)return;
         HandlePointer();
-        if(!Paused)Clock.Advance(Time.deltaTime);
+        Clock.Advance(Time.deltaTime);
         RefreshPlots();
     }
 
@@ -100,7 +86,7 @@ public sealed class PlantSystemController : MonoBehaviour
     }
     public bool Work(FarmPlotController plot,PlantTool tool)
     {
-        if(Paused || Array.IndexOf(_plots,plot)<0)return false;
+        if(Clock.IsStopped || Array.IndexOf(_plots,plot)<0)return false;
         bool success;
         switch(tool)
         {

@@ -30,9 +30,9 @@ public partial class FarmPlotView : MonoBehaviour
                 new Vector2(0.5f, 0.5f), Texture2D.whiteTexture.width);
             _spriteRenderer.sprite = _placeholderSprite;
         }
-        _plot = new FarmPlot(Mathf.Round(_tillingGameHours * 3600f));
+        _plot = new FarmPlot(_tillingGameHours);
         _inventory = _mapMode && VuFarmMapView.Inventory != null ? VuFarmMapView.Inventory : new PlantDemoInventory();
-        _definitions = CropGameRules.CreateDefinitions(_rotGameHours*3600f);
+        _definitions = CropGameRules.CreateDefinitions(_rotGameHours);
         _ownsClock=!_mapMode || VuFarmMapView.Clock==null;
         _clock=_ownsClock ? new GameClock() : VuFarmMapView.Clock;
         foreach (var definition in _definitions)

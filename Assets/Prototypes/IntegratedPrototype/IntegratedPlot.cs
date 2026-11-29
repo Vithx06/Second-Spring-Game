@@ -13,7 +13,7 @@ namespace SecondSpring.IntegratedPrototype
 
         internal void Initialize()
         {
-            Model = new FarmPlot(600);
+            Model = new FarmPlot(1f/6f);
             Soil = GetComponent<SpriteRenderer>();
             var child = new GameObject("Hình cây").transform;
             child.SetParent(transform, false);

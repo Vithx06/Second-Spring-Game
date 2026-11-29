@@ -1,6 +1,7 @@
 public static class CropGameRules
 {
-    public static CropDefinition[] CreateDefinitions(float rotGameSeconds)
+    public const float TillingHours=1;
+    public static CropDefinition[] CreateDefinitions(float rotGameHours=48)
     {
         // Giữ thứ tự hiển thị cũ; enum không phụ thuộc vị trí nút trong giao diện.
         CropType[] types={CropType.Rice,CropType.Corn,CropType.Sugarcane,CropType.Strawberry,CropType.Apple,CropType.Orange,CropType.Rose,CropType.Orchid};
@@ -13,10 +14,10 @@ public static class CropGameRules
         {
             bool repeat=types[i]==CropType.Strawberry || types[i]==CropType.Apple || types[i]==CropType.Orange;
             var category=types[i]==CropType.Rose || types[i]==CropType.Orchid?CropCategory.Flower:repeat?CropCategory.FruitCrop:CropCategory.FieldCrop;
-            // Một ngày game = 86.400 giây game. Đồng hồ sẽ đổi giây thực sang đơn vị này.
+            // Durations are game hours, matching IGameTimeListener.
             definitions[i]=new CropDefinition(types[i],names[i],seeds[i],products[i],yield[i],
-                stageDays[i]*86400f,stageDays[i]*86400f,12*3600f,86400f,rotGameSeconds,
-                category,repeat?HarvestType.Regrowing:HarvestType.SingleHarvest,regrow[i]*86400f);
+                stageDays[i]*24f,stageDays[i]*24f,12f,24f,rotGameHours,
+                category,repeat?HarvestType.Regrowing:HarvestType.SingleHarvest,regrow[i]*24f);
         }
         return definitions;
     }

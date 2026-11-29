@@ -30,17 +30,12 @@ public static class ItemIdentifiers
             case ItemType.DuckMeat: return "animal.duck-meat";
             case ItemType.CowMeat: return "animal.beef";
             case ItemType.PigMeat: return "animal.pork";
-            case ItemType.Perch: return "fish.perch";
-            case ItemType.Carp: return "fish.carp";
-            case ItemType.Sturgeon: return "fish.sturgeon";
+            case ItemType.Fish: return "fish.product";
             case ItemType.PoultryFeed: return "feed.poultry";
             case ItemType.LivestockFeed: return "feed.livestock";
             case ItemType.FishFeed: return "feed.fish";
             case ItemType.YieldBoostFertilizer: return "fertilizer.yield";
             case ItemType.GrowthBoostFertilizer: return "fertilizer.growth";
-            case ItemType.Manure: return "manure";
-            case ItemType.Hoe: return "tool.hoe";
-            case ItemType.WateringCan: return "tool.watering-can";
             default: throw new ArgumentOutOfRangeException(nameof(type));
         }
     }
@@ -51,6 +46,7 @@ public static class ItemIdentifiers
         // Các bản thử trước đây đặt tên sản phẩm vật nuôi theo hai cách.
         switch(id)
         {
+            case "fish.perch":case "fish.carp":case "fish.sturgeon":type=ItemType.Fish;return true;
             case "animal.chickenegg":type=ItemType.ChickenEgg;return true;
             case "animal.duckegg":type=ItemType.DuckEgg;return true;
             case "animal.cowmilk":type=ItemType.Milk;return true;

@@ -41,8 +41,8 @@ static class Program
         crop.UpdateGrowth(1);Check(crop.GrowthTimeRemaining==7.5f,"fertilizer does not bypass water");
         crop.Water();crop.UpdateGrowth(7.5f);Check(crop.GrowthTimeRemaining==15,"future stage acceleration");
         var repeat=new RegrowingCrop(Def(HarvestType.Regrowing));Ripe(repeat);repeat.Harvest();Check(repeat.State==CropState.Regrowing && repeat.WateringCount==0 && repeat.GrowthTimeRemaining==6,"regrowth resets stage water");
-        var boosted=new RegrowingCrop(Def(HarvestType.Regrowing));boosted.Fertilize(FertilizerDefinition.CreateDefaults()[1]);boosted.Water();boosted.UpdateGrowth(7.5f);boosted.Water();boosted.UpdateGrowth(15);boosted.Harvest();Check(boosted.GrowthTimeRemaining==4.5f && !boosted.CanFertilize(),"regrowth retains lifetime fertilizer");
-        var up=new SingleHarvestCrop(Def(),()=>1);up.UpdateGrowth(5);Check(up.CalculateYield()==2,"half rounding up");
+        var boosted=new RegrowingCrop(Def(HarvestType.Regrowing));boosted.Fertilize(FertilizerDefinition.CreateDefaults()[1]);boosted.Water();boosted.UpdateGrowth(7.5f);boosted.Water();boosted.UpdateGrowth(15);boosted.Harvest();Check(boosted.GrowthTimeRemaining==6 && !boosted.CanFertilize(),"regrowth uses base duration and retains spent fertilizer");
+        var up=new SingleHarvestCrop(Def(),()=>.999999);up.UpdateGrowth(5);Check(up.CalculateYield()==2,"half rounding up");
         Check(new SingleHarvestCrop(Def(yield:3)).CalculateYield()==3,"integer yield unchanged");
         Check(new SingleHarvestCropCreator().CreateCrop(Def()) is SingleHarvestCrop,"single factory");
         Check(new RegrowingCropCreator().CreateCrop(Def(HarvestType.Regrowing)) is RegrowingCrop,"regrowing factory");
@@ -76,7 +76,7 @@ static class Program
         service.Till(plot);service.OnTimeElapsed(1);service.Plant(plot,Def());service.OnTimeElapsed(15);
         Check(plot.CurrentCrop==null && plot.ResidueType==ResidueType.RottenCrop,"service cleans dead crop");
         service.Till(plot);service.OnTimeElapsed(1);Check(!service.Plant(plot,Def()),"no seed rejects planting");
-        var tiny=new Inventory(new ItemCatalog(new[]{seed,product}),1);tiny.TryAdd(ItemType.Rice,47);Check(tiny.TryAdd(ItemType.Rice,100) && !tiny.TryAdd(ItemType.RiceSeed,1),"same type stacks and new type needs a slot");
+        var tiny=new Inventory(new ItemCatalog(new[]{seed,product}));tiny.TryAdd(ItemType.Rice,100);Check(!tiny.TryAdd(ItemType.Rice,1) && tiny.TryAdd(ItemType.RiceSeed,1),"product limit does not block another item type");
         Throws(()=>new FarmingService(inv,new[]{plot,plot},inv,new ICropCreator[0],new FertilizerDefinition[0]),"duplicate plots rejected");
     }
 }

@@ -140,7 +140,7 @@ namespace SecondSpring.IntegratedPrototype
         private void DrawWarehouse()
         {
             var items = _session.Inventory.GetItems();
-            PanelTitle("Nhà kho", $"{items.Count}/{_session.Inventory.Capacity} ô đang dùng  ·  chung cho trồng trọt, chăn nuôi và chợ");
+            PanelTitle("Nhà kho", "Tối đa 50 vật tư / 100 sản phẩm mỗi loại · dùng chung");
             if (items.Count == 0) Label(new Rect(194, 229, 863, 35), "Kho đang trống.", _body);
             _scroll = GUI.BeginScrollView(new Rect(190, 215, 900, 384), _scroll,
                 new Rect(0, 0, 874, Math.Max(381, ((items.Count + 5) / 6) * 120)));

@@ -85,7 +85,7 @@ public sealed class PlantSystemView : MonoBehaviour
     {
         Board(new Rect(12,12,200,48));
         GUI.Label(new Rect(20,18,184,30),"Ngày "+_controller.Clock.Day+" · "+_controller.Clock.Hour.ToString("00")+":"+_controller.Clock.Minute.ToString("00"),_text);
-        if(Button(new Rect(220,20,80,31),_controller.Paused?"Tiếp tục":"Tạm dừng"))_controller.Paused=!_controller.Paused;
+        GUI.Label(new Rect(220,20,80,31),"×"+_controller.Clock.SpeedMultiplier,_text);
     }
     private void DrawTools()
     {
@@ -136,14 +136,15 @@ public sealed class PlantSystemView : MonoBehaviour
     private void DrawWarehouse()
     {
         Board(new Rect(175,125,930,465));
-        GUI.Label(new Rect(200,143,820,34),"Nhà kho · "+_controller.Inventory.UsedSlots+" / "+_controller.Inventory.Capacity+" ô",_title);
+        GUI.Label(new Rect(200,143,820,34),"Nhà kho · tối đa 50 vật tư / 100 sản phẩm mỗi loại",_title);
         if(Button(new Rect(1056,143,30,27),"×")) { _controller.OpenWarehouse(false);return; }
-        string[] filters={"Tất cả","Hạt giống","Sản phẩm","Phân bón"};
-        for(int i=0;i<filters.Length;i++)if(Button(new Rect(205+i*216,190,205,31),filters[i]))_warehouseFilter=i;
+        string[] filters={"Tất cả","Hạt giống","Sản phẩm","Thức ăn","Phân bón"};
+        for(int i=0;i<filters.Length;i++)if(Button(new Rect(205+i*176,190,165,31),filters[i]))_warehouseFilter=i;
         var items=_controller.Inventory.GetItems().Where(item=>_warehouseFilter==0
             || (_warehouseFilter==1 && item.Item.Category==ItemCategory.Seed)
-            || (_warehouseFilter==2 && item.Item.Category==ItemCategory.CropProduct)
-            || (_warehouseFilter==3 && item.Item.Category==ItemCategory.Fertilizer)).OrderBy(item=>item.Item.Type).ToArray();
+            || (_warehouseFilter==2 && (item.Item.Category==ItemCategory.CropProduct || item.Item.Category==ItemCategory.AnimalProduct))
+            || (_warehouseFilter==3 && item.Item.Category==ItemCategory.AnimalFeed)
+            || (_warehouseFilter==4 && item.Item.Category==ItemCategory.Fertilizer)).OrderBy(item=>item.Item.Type).ToArray();
         _warehouseScroll=GUI.BeginScrollView(new Rect(205,237,880,295),_warehouseScroll,new Rect(0,0,855,Mathf.Max(280,Mathf.Ceil(items.Length/6f)*110)));
         for(int i=0;i<items.Length;i++)
         {
@@ -151,9 +152,10 @@ public sealed class PlantSystemView : MonoBehaviour
             Fill(rect,new Color32(217,183,121,255));
             var crop=_controller.Crops.FirstOrDefault(c=>c.SeedItem==item.Item.Type || c.ProductItem==item.Item.Type);
             if(crop!=null)Icon(new Rect(rect.x+34,rect.y+4,64,57),FindSprite((item.Item.Category==ItemCategory.Seed?"Seed_":"Product_")+crop.Type));
-            else GUI.DrawTexture(new Rect(rect.x+43,rect.y+9,45,45),ToolIcon(item.Item.Type==ItemType.YieldBoostFertilizer?PlantTool.YieldFertilizer:PlantTool.GrowthFertilizer),ScaleMode.ScaleToFit);
+            else if(item.Item.Category==ItemCategory.Fertilizer)GUI.DrawTexture(new Rect(rect.x+43,rect.y+9,45,45),ToolIcon(item.Item.Type==ItemType.YieldBoostFertilizer?PlantTool.YieldFertilizer:PlantTool.GrowthFertilizer),ScaleMode.ScaleToFit);
+            else Icon(new Rect(rect.x+34,rect.y+4,64,57),FindSprite("Item_"+item.Item.Type));
             GUI.Label(new Rect(rect.x+3,rect.y+61,126,25),item.Item.Name,_small);
-            GUI.Label(new Rect(rect.x+4,rect.y+82,124,20),"× "+item.Quantity,_small);
+            GUI.Label(new Rect(rect.x+4,rect.y+82,124,20),item.Quantity+" / "+_controller.Inventory.GetMaxQuantity(item.Item.Type),_small);
         }
         GUI.EndScrollView();
         GUI.Label(new Rect(205,542,880,28),items.Length==0?"Chưa có vật phẩm thuộc nhóm này.":"Giống được trừ khi gieo; sản phẩm được cộng khi thu hoạch thành công.",_small);

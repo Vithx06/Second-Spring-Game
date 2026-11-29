@@ -228,7 +228,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 24
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1182527
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -674,7 +674,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 18
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &46865842
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -844,7 +844,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 30
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &55531626
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1221,7 +1221,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 9
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &207824415
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1391,7 +1391,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 35
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &278408851
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1561,7 +1561,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 7
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &278958453
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1731,7 +1731,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 29
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &287508338
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1993,7 +1993,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 11
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &320488244
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2163,7 +2163,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 2
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &336036143
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2759,7 +2759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 26
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &383279988
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3412,7 +3412,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 16
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &571464861
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3858,7 +3858,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 31
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &699436230
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4028,7 +4028,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 4
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &777883467
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4658,7 +4658,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 5
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &880309184
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4828,7 +4828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 3
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &884315649
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5109,7 +5109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 13
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &898237148
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5578,7 +5578,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 6
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1053562571
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6043,7 +6043,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 14
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1220625386
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7621,7 +7621,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 1
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1497775417
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8015,7 +8015,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 17
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1539393849
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8185,7 +8185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 8
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1554809144
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8355,7 +8355,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 12
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1557912830
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8776,7 +8776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 25
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1596786977
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9264,7 +9264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 20
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1690100132
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9618,7 +9618,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 27
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1712561595
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9880,7 +9880,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 33
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1736065397
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10326,7 +10326,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 21
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1784864189
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10795,7 +10795,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 15
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1857658098
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11057,7 +11057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 10
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1905267089
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11227,7 +11227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 19
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1945935752
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11397,7 +11397,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 22
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &1990828497
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11567,7 +11567,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 23
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &2008437732
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11829,7 +11829,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 32
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &2081586950
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11999,7 +11999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 34
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &2094583306
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12261,7 +12261,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
   _plotId: 28
-  _tillingDuration: 600
+  _tillingDuration: 1
 --- !u!61 &2120540834
 BoxCollider2D:
   m_ObjectHideFlags: 0

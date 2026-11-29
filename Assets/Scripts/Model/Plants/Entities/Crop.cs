@@ -14,6 +14,7 @@ public abstract partial class Crop
     private float _yieldBonus;
     private float _ripeElapsedTime;
     private float _pendingStageTimeMultiplier = 1f;
+    private int? _committedYield;
     private readonly Func<double> _random;
     private static readonly Random Random = new Random();
     internal FarmPlot Owner { get; set; }
@@ -26,6 +27,7 @@ public abstract partial class Crop
     public bool HasDroughtPenalty => _hasDroughtPenalty;
     public FertilizerType FertilizerType => _fertilizerType;
     public float RipeElapsedTime => _ripeElapsedTime;
+    public int? CommittedYield => _committedYield;
     // Cây tái sinh cũng cần tưới như hai giai đoạn sinh trưởng đầu.
     public bool CanWater => _state==CropState.Stage1 || _state==CropState.Stage2 || _state==CropState.Regrowing;
 
@@ -42,7 +44,7 @@ public abstract partial class Crop
         // Mỗi giai đoạn cần tưới lại; tưới đến lần thứ năm làm cây chết.
         _wateringCount++;
         _waterDeprivationElapsedTime = 0;
-        if (_wateringCount >= 5) _state = CropState.Dead;
+        if (_wateringCount >= 5) Die();
         return true;
     }
 
@@ -72,7 +74,7 @@ public abstract partial class Crop
             if (_state == CropState.Ripe)
             {
                 _ripeElapsedTime += deltaTime;
-                if (_ripeElapsedTime >= _definition.RotThreshold) _state = CropState.Dead;
+                if (_ripeElapsedTime >= _definition.RotThreshold) Die();
                 return;
             }
             // Chưa tưới thì cây dừng lớn, nhưng thời gian chịu hạn vẫn tăng.
@@ -80,7 +82,7 @@ public abstract partial class Crop
             {
                 _waterDeprivationElapsedTime += deltaTime;
                 if (_waterDeprivationElapsedTime >= _definition.DroughtPenaltyThreshold) _hasDroughtPenalty = true;
-                if (_waterDeprivationElapsedTime >= _definition.DroughtDeathThreshold) _state = CropState.Dead;
+                if (_waterDeprivationElapsedTime >= _definition.DroughtDeathThreshold) Die();
                 return;
             }
             if (deltaTime < _growthTimeRemaining)
@@ -101,6 +103,8 @@ public abstract partial class Crop
                 _state = CropState.Ripe;
                 _growthTimeRemaining = 0;
                 _ripeElapsedTime = 0;
+                _pendingStageTimeMultiplier = 1f;
+                _committedYield = ComputeYield();
             }
         }
     }
@@ -109,24 +113,87 @@ public abstract partial class Crop
 
     public int CalculateYield()
     {
+        if(_committedYield.HasValue)return _committedYield.Value;
+        int quantity=ComputeYield();
+        if(CanHarvest())_committedYield=quantity;
+        return quantity;
+    }
+
+    private int ComputeYield()
+    {
         // Tăng/giảm đều tính trên năng suất gốc. Đuôi 0,5 được làm tròn ngẫu nhiên.
         double amount = _definition.BaseYield * (1d + _yieldBonus - (_hasDroughtPenalty ? 0.25d : 0));
         if (amount > int.MaxValue) throw new OverflowException("Crop yield exceeds item capacity.");
         int lower = (int)Math.Floor(amount);
         double fraction = amount - lower;
-        if (Math.Abs(fraction - 0.5d) < 0.000001d) return lower + (_random() < 0.5d ? 0 : 1);
+        if (Math.Abs(fraction - 0.5d) < 0.000001d)
+        {
+            double roll=_random();
+            if(double.IsNaN(roll) || roll<0 || roll>=1)throw new InvalidOperationException("Invalid yield random value.");
+            return lower+(roll<0.5d?0:1);
+        }
         return fraction < 0.5d ? lower : lower + 1;
     }
 
     public abstract bool Harvest();
-    protected void MarkHarvested() { _state = CropState.Harvested; }
+    private void Die() { _state=CropState.Dead;_committedYield=null; }
+    protected void MarkHarvested() { _state=CropState.Harvested;_committedYield=null; }
     protected void BeginRegrowth()
     {
         _state = CropState.Regrowing;
         _wateringCount = 0;
         _waterDeprivationElapsedTime = 0;
         _ripeElapsedTime = 0;
-        _growthTimeRemaining = _definition.RegrowthDuration * _pendingStageTimeMultiplier;
+        _growthTimeRemaining = _definition.RegrowthDuration;
+        _pendingStageTimeMultiplier = 1f;
+        _committedYield = null;
         // Phân bón và hình phạt thiếu nước theo suốt đời cây, không được làm mới mỗi lần hái.
+    }
+
+    public CropSaveData CaptureState() => new CropSaveData {
+        Type=Definition.Type,State=_state,WateringCount=_wateringCount,
+        GrowthTimeRemaining=_growthTimeRemaining,WaterDeprivationElapsedTime=_waterDeprivationElapsedTime,
+        HasDroughtPenalty=_hasDroughtPenalty,FertilizerType=_fertilizerType,YieldBonus=_yieldBonus,
+        RipeElapsedTime=_ripeElapsedTime,PendingStageTimeMultiplier=_pendingStageTimeMultiplier,
+        HasCommittedYield=_committedYield.HasValue,CommittedYield=_committedYield.GetValueOrDefault()
+    };
+
+    public void RestoreState(CropSaveData data)
+    {
+        if(data==null || data.Type!=Definition.Type || !Enum.IsDefined(typeof(CropState),data.State)
+            || !Enum.IsDefined(typeof(FertilizerType),data.FertilizerType)
+            || data.WateringCount<0 || data.WateringCount>5
+            || !PlantTime.IsValid(data.GrowthTimeRemaining) || !PlantTime.IsValid(data.WaterDeprivationElapsedTime)
+            || !PlantTime.IsValid(data.YieldBonus) || data.YieldBonus>1
+            || !PlantTime.IsValid(data.RipeElapsedTime) || !PlantTime.IsValid(data.PendingStageTimeMultiplier)
+            || data.PendingStageTimeMultiplier<=0 || data.PendingStageTimeMultiplier>1
+            || data.CommittedYield<0 || (data.HasCommittedYield && data.State!=CropState.Ripe)
+            || (data.State==CropState.Regrowing && Definition.HarvestType!=HarvestType.Regrowing))
+            throw new ArgumentException("Invalid crop state.");
+        bool growing=data.State==CropState.Stage1 || data.State==CropState.Stage2 || data.State==CropState.Regrowing;
+        if((growing && (data.GrowthTimeRemaining<=0 || data.WateringCount>=5 || data.HasCommittedYield))
+            || (data.State==CropState.Ripe && (data.GrowthTimeRemaining!=0 || data.WateringCount!=0
+                || !data.HasCommittedYield || data.RipeElapsedTime>=Definition.RotThreshold))
+            || (data.FertilizerType==FertilizerType.None && (data.YieldBonus!=0 || data.PendingStageTimeMultiplier!=1)))
+            throw new ArgumentException("Inconsistent crop state.");
+        if(data.HasCommittedYield)
+        {
+            double amount=Definition.BaseYield*(1d+data.YieldBonus-(data.HasDroughtPenalty?0.25d:0));
+            double lower=Math.Floor(amount),fraction=amount-lower;
+            bool valid=Math.Abs(fraction-.5d)<.000001d
+                ? data.CommittedYield==lower || data.CommittedYield==lower+1
+                : data.CommittedYield==(fraction<.5d?lower:lower+1);
+            if(!valid)throw new ArgumentException("Invalid committed crop yield.");
+        }
+        _state=data.State;
+        _wateringCount=data.WateringCount;
+        _growthTimeRemaining=data.GrowthTimeRemaining;
+        _waterDeprivationElapsedTime=data.WaterDeprivationElapsedTime;
+        _hasDroughtPenalty=data.HasDroughtPenalty;
+        _fertilizerType=data.FertilizerType;
+        _yieldBonus=data.YieldBonus;
+        _ripeElapsedTime=data.RipeElapsedTime;
+        _pendingStageTimeMultiplier=data.PendingStageTimeMultiplier;
+        _committedYield=data.HasCommittedYield?(int?)data.CommittedYield:null;
     }
 }

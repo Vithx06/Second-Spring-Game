@@ -34,7 +34,7 @@ public static class PlantSceneSetup
             }
             crop.sortingLayerID=soil.sortingLayerID;crop.sortingOrder=soil.sortingOrder+1;crop.enabled=false;
             var plotData=new SerializedObject(plot);plotData.FindProperty("_plotId").intValue=i+1;
-            plotData.FindProperty("_tillingDuration").floatValue=600;plotData.ApplyModifiedPropertiesWithoutUndo();
+            plotData.FindProperty("_tillingDuration").floatValue=CropGameRules.TillingHours;plotData.ApplyModifiedPropertiesWithoutUndo();
             var visualData=new SerializedObject(visual);visualData.FindProperty("_soil").objectReferenceValue=soil;
             visualData.FindProperty("_crop").objectReferenceValue=crop;visualData.ApplyModifiedPropertiesWithoutUndo();plots[i]=plot;
         }

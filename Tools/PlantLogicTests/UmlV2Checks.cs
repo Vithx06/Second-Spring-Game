@@ -12,7 +12,7 @@ internal static class UmlV2Checks
     {
         int checks=0;
         void Check(bool ok,string name) { if(!ok)throw new Exception(name);checks++;Console.WriteLine("PASS UML v2: "+name); }
-        var definitions=CropGameRules.CreateDefinitions(86400);
+        var definitions=CropGameRules.CreateDefinitions();
         var types=new HashSet<CropType>();
         foreach(var definition in definitions)types.Add(definition.Type);
         Check(types.Count==8 && Enum.GetValues(typeof(CropType)).Length==8,"eight distinct typed crops");

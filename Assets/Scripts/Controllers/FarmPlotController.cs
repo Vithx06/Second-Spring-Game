@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class FarmPlotController : MonoBehaviour
 {
     [SerializeField] private int _plotId=1;
-    [SerializeField] private float _tillingDuration=600f; // Giây game: 10 phút game, khoảng 2,08 giây thực.
+    [SerializeField,Min(.001f)] private float _tillingDuration=CropGameRules.TillingHours;
     private Camera _camera;
     private BoxCollider2D _collider;
     private PlantSystemController _system;

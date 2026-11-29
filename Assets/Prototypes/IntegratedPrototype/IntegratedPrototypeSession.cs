@@ -24,7 +24,7 @@ namespace SecondSpring.IntegratedPrototype
         internal GameClock Clock { get; } = new GameClock();
         internal Inventory Inventory { get; } = new Inventory();
         internal Wallet Wallet { get; } = new Wallet(1000);
-        internal CropDefinition[] Crops { get; } = CropGameRules.CreateDefinitions(86400);
+        internal CropDefinition[] Crops { get; } = CropGameRules.CreateDefinitions();
         internal Farm Livestock { get; }
         internal ShopCatalog Catalog { get; }
         internal ShopFacade Market { get; }
@@ -250,9 +250,7 @@ namespace SecondSpring.IntegratedPrototype
             Offer(Meat[1], "Thịt vịt", 120, 85);
             Offer(Meat[2], "Thịt lợn", 200, 150);
             Offer(Meat[3], "Thịt bò", 350, 250);
-            Offer(FishItems[0], "Cá rô", 30, 20);
-            Offer(FishItems[1], "Cá chép", 60, 40);
-            Offer(FishItems[2], "Cá tầm", 150, 100);
+            Offer("fish.product", "Cá", 50, 35);
             return new ShopCatalog(offers);
         }
     }
