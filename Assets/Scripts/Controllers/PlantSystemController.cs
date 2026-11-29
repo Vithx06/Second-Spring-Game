@@ -50,11 +50,11 @@ public sealed class PlantSystemController : MonoBehaviour
         Catalog=ItemCatalog.CreateDefault();
         Inventory=new Inventory(Catalog);
 
+        Clock=new GameClock();
         _view.Initialize(this);
         foreach(var plot in _plots)plot.Initialize(this,_view);
         Farming=new FarmingService(Inventory,_plots.Select(p=>p.Model),Catalog,
             new ICropCreator[]{new SingleHarvestCropCreator(),new RegrowingCropCreator()},FertilizerDefinition.CreateDefaults(),Crops);
-        Clock=new GameClock();
         // One shared clock delivers game hours to the farming model.
         Clock.Subscribe(Farming);
         RefreshPlots();
@@ -72,7 +72,7 @@ public sealed class PlantSystemController : MonoBehaviour
     {
         if(Array.IndexOf(_plots,plot)<0)return;
         Selected=plot;
-        Notice="Đã chọn "+plot.name+" · "+StateText(plot.Model);
+        Notice="Đã chọn "+plot.name+" · "+PlantSystemView.StateText(plot.Model);
     }
     public void ChooseCrop(CropType type)
     {
@@ -134,18 +134,4 @@ public sealed class PlantSystemController : MonoBehaviour
         _lastPointer=point;_hasPointer=true;
     }
 
-    public static string StateText(FarmPlot plot)
-    {
-        switch(plot.Status)
-        {
-            case FarmPlotStatus.Untilled:return "Đất chưa xới";
-            case FarmPlotStatus.Tilling:return "Đang xới · còn "+GameClock.FormatDuration(plot.TillingTimeRemaining);
-            case FarmPlotStatus.ReadyToSow:return "Sẵn sàng gieo";
-            case FarmPlotStatus.HaveResidue:return plot.ResidueType==ResidueType.RottenCrop?"Cây chết · xới để dọn":"Còn tàn dư · xới để dọn";
-            default:
-                var crop=plot.CurrentCrop;
-                if(crop==null)return "Đất trống";
-                return crop.Definition.Name+" · "+(crop.CanHarvest()?"Đã chín":crop.CanWater && crop.WateringCount==0?"Cần tưới":"Còn "+GameClock.FormatDuration(crop.GrowthTimeRemaining));
-        }
-    }
 }
