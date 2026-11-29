@@ -44,8 +44,8 @@ public static class PlantSceneSetup
         var array=data.FindProperty("_plots");array.arraySize=plots.Length;for(int i=0;i<plots.Length;i++)array.GetArrayElementAtIndex(i).objectReferenceValue=plots[i];
         data.ApplyModifiedPropertiesWithoutUndo();
         var art=new SerializedObject(view);
-        Assign(art.FindProperty("_soilAndCropSprites"),"Assets/Art/Farm/Plants/CropAndSoilSheet.png");
-        Assign(art.FindProperty("_itemSprites"),"Assets/Art/Farm/Items/SeedAndProductSheet.png");
+        Assign(art.FindProperty("_soilAndCropSprites"),"Assets/Art/Plants/CropAndSoilSheet.png");
+        Assign(art.FindProperty("_itemSprites"),"Assets/Art/Items/SeedAndProductSheet.png");
         art.ApplyModifiedPropertiesWithoutUndo();
         EditorSceneManager.MarkSceneDirty(scene);if(!EditorSceneManager.SaveScene(scene))throw new Exception("Could not save plant scene.");
         Debug.Log("PLANTS_INVENTORY_CONNECTED: 35 plot IDs, shared typed inventory and clock; manual scene positions preserved.");
