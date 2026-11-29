@@ -9,23 +9,19 @@ public sealed class FarmingService : IGameTimeListener
     private readonly List<ICropCreator> _creators;
     private readonly Dictionary<ItemType,FertilizerDefinition> _fertilizers;
     private readonly IItemCatalog _items;
-    private readonly FarmEventHub _events;
-    private int _day=1;
-    public FarmEventHub Events => _events;
 
     public FarmingService(IInventory inventory,IEnumerable<FarmPlot> plots,IItemCatalog items,
-        IEnumerable<ICropCreator> creators,IEnumerable<FertilizerDefinition> fertilizers,FarmEventHub events=null)
+        IEnumerable<ICropCreator> creators,IEnumerable<FertilizerDefinition> fertilizers)
     {
         _inventory=inventory??throw new ArgumentNullException(nameof(inventory));
         _items=items??throw new ArgumentNullException(nameof(items));
         _plots=new List<FarmPlot>(plots??throw new ArgumentNullException(nameof(plots)));
         _creators=new List<ICropCreator>(creators??throw new ArgumentNullException(nameof(creators)));
-        _events=events??new FarmEventHub();
         if(_plots.Exists(p=>p==null) || new HashSet<FarmPlot>(_plots).Count!=_plots.Count || _creators.Exists(c=>c==null))
             throw new ArgumentException("Invalid registered farming objects.");
         var ids=new HashSet<int>();
         foreach(var plot in _plots)
-            // ID 0 dành cho prototype cũ; các ô được đánh số phải có ID riêng.
+            // Positive plot IDs must be unique.
             if(plot.Id>0 && !ids.Add(plot.Id))throw new ArgumentException("Duplicate plot ID.");
         _fertilizers=new Dictionary<ItemType,FertilizerDefinition>();
         foreach(var fertilizer in fertilizers??throw new ArgumentNullException(nameof(fertilizers)))
@@ -54,7 +50,6 @@ public sealed class FarmingService : IGameTimeListener
             if(!_inventory.TryAdd(definition.SeedItem,1))throw new InvalidOperationException("Seed rollback failed.");
             return false;
         }
-        Publish(FarmEventKind.SeedPlanted,StatType.SeedsPlanted,1);
         return true;
     }
 
@@ -63,7 +58,6 @@ public sealed class FarmingService : IGameTimeListener
         if(!Owns(plot) || plot.CurrentCrop==null)return false;
         bool result=plot.CurrentCrop.Water();
         RemoveDeadCrop(plot);
-        if(result)Publish(FarmEventKind.CropWatered,StatType.CropsWatered,1);
         return result;
     }
 
@@ -94,8 +88,6 @@ public sealed class FarmingService : IGameTimeListener
             return false;
         }
         if(crop.State==CropState.Harvested)plot.RemoveCrop(ResidueType.CropRemains);
-        // Chỉ phát sự kiện khi thu hoạch đã hoàn tất; kho đầy không tạo thành tích giả.
-        Publish(FarmEventKind.CropHarvested,StatType.CropsHarvested,amount);
         return true;
     }
 
@@ -114,11 +106,9 @@ public sealed class FarmingService : IGameTimeListener
     {
         if(plot.CurrentCrop!=null && plot.CurrentCrop.State==CropState.Dead)plot.RemoveCrop(ResidueType.RottenCrop);
     }
-    private void Publish(FarmEventKind kind,StatType metric,int quantity) => _events.Publish(new FarmEvent(kind,metric,quantity,_day));
     public void OnHourChanged(int day,int hour) { }
     public void OnDayChanged(int day)
     {
         if(day<1)throw new ArgumentOutOfRangeException(nameof(day));
-        _day=day;
     }
 }

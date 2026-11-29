@@ -52,7 +52,7 @@ Assets/Scripts/
 
 Trong `Model/` có các thư mục theo chức năng như `Animals`, `Plants`, `Minigames` và `Achievements`. Các lớp như `AnimalService` vẫn thuộc Model vì chúng xử lý nghiệp vụ, dù tên không có chữ “Model”.
 
-`Assets/VinhPrototype/` và `Assets/VuPrototype/` là các bản thử riêng. Chuyển thư mục nghiệp vụ sang `Model/` không tự nối prototype với View và Controller của game chính.
+`Assets/Prototypes/VinhPrototype/` và `Assets/Prototypes/VuPrototype/` là các bản thử riêng. Chuyển thư mục nghiệp vụ sang `Model/` không tự nối prototype với View và Controller của game chính.
 
 ## Viết và gắn vào Unity như thế nào?
 

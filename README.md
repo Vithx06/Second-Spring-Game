@@ -33,7 +33,7 @@ Project Unity nằm tại thư mục gốc của repository, cùng với `Assets
 2. Clone repository.
 3. Unity Hub → Add project from disk → chọn thư mục gốc repo có Assets, Packages và ProjectSettings.
 4. Mở bằng đúng phiên bản; chờ Unity tạo Library và tải package cần thiết.
-5. Để thử bản prototype, mở `Assets/VinhPrototype/Scenes/vinh_prototype.unity` và nhấn Play. Xem hướng dẫn prototype.
+5. Để thử bản prototype, mở `Assets/Prototypes/VinhPrototype/Scenes/vinh_prototype.unity` và nhấn Play. Xem hướng dẫn prototype.
 6. Nếu Console có lỗi biên dịch, xử lý trước khi thử chức năng.
 
 ### Quản lý file
@@ -56,7 +56,7 @@ Project Unity nằm tại thư mục gốc của repository, cùng với `Assets
 
 ## Cấu trúc thư mục
 
-Code nghiệp vụ chính nằm trong `Assets/Scripts/`; code chơi thử nằm riêng trong `Assets/VinhPrototype/`. Một số thư mục vẫn đang chờ triển khai.
+Code nghiệp vụ chính nằm trong `Assets/Scripts/`; code chơi thử nằm riêng trong `Assets/Prototypes/VinhPrototype/`. Một số thư mục vẫn đang chờ triển khai.
 
 ```text
 Second-Spring-Game/
@@ -93,17 +93,10 @@ Second-Spring-Game/
 │   │   ├── Unit/                 # Kiểm thử đơn vị
 │   │   ├── Integration/          # Kiểm thử tích hợp
 │   │   └── System/               # Kiểm thử toàn hệ thống
-│   ├── VinhPrototype/            # Bản chơi thử của Vinh
-│   │   ├── Art/                  # Hình ảnh; Farm/ chứa sprite và tọa độ
-│   │   ├── Editor/               # Công cụ dựng scene
-│   │   ├── Scenes/               # Scene vinh_prototype
-│   │   ├── Scripts/              # Logic và giao diện chơi thử
-│   │   └── README.md             # Hướng dẫn chơi thử
-│   ├── VuPrototype/              # Bản chơi thử của Vũ
-│   │   ├── Art/                  # Hình ảnh chơi thử
-│   │   ├── Editor/               # Công cụ Unity Editor
-│   │   ├── Scenes/               # Scene chơi thử
-│   │   └── Scripts/              # Code chơi thử
+│   ├── Prototypes/               # Các bản chơi thử
+│   │   ├── VinhPrototype/        # Bản chơi thử của Vinh
+│   │   ├── VuPrototype/          # Bản chơi thử của Vũ
+│   │   └── IntegratedPrototype/  # Bản chơi thử tích hợp
 │   └── Welcome/                  # Nội dung mẫu Unity
 ├── docs/
 │   ├── gameplay/                 # Luật chơi và bảng giá của các phân hệ

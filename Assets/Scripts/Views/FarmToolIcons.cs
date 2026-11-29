@@ -7,11 +7,6 @@ internal static class FarmToolIcons
     private static readonly Texture2D[] Cache=new Texture2D[11];
     internal static Texture2D Get(Kind kind)
     {
-        if(kind==Kind.Coin)
-        {
-            var coin=Resources.Load<Texture2D>("PlantArt/FarmCoin");
-            if(coin!=null) {coin.filterMode=FilterMode.Point;return coin;}
-        }
         if(Cache[(int)kind]!=null) return Cache[(int)kind];
         var texture=new Texture2D(24,24,TextureFormat.RGBA32,false);
         texture.name="PlantTool_"+kind; texture.filterMode=FilterMode.Point;
