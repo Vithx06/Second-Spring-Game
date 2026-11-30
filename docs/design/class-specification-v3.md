@@ -222,4 +222,4 @@ Các lệnh `Till`, `Plant`, `Water`, `Fertilize`, `Harvest`, `FeedPen`, `Collec
 
 `ISaveRepository.Read()` trả `SaveGame` hoặc ném lỗi đã phân loại, không dùng `null` để gộp tình huống thiếu tệp, dữ liệu hỏng và lỗi đọc. `Write(...)` trả `void`, ghi trọn bản lưu hoặc ném lỗi và giữ bản cũ. Các hàm khôi phục trạng thái cấp thấp tiếp tục kiểm tra tham số; `SaveManager` chuyển lỗi dữ liệu đó thành `InvalidSaveDataException` trước khi áp vào ván đang chơi.
 
-Các hình UML PNG hiện vẫn thể hiện giao ước trả kết quả trước khi bổ sung exception và chưa vẽ bộ exception mới. Khi đối chiếu chữ ký lệnh, sử dụng quy ước tại mục này; cấu trúc module và luật chơi vẫn theo các phần trên.
+Ảnh `Exceptions.png` mô tả bộ exception hiện hành. Các hình UML module khác vẫn thể hiện giao ước trả kết quả trước khi bổ sung exception. Khi đối chiếu chữ ký lệnh, sử dụng quy ước tại mục này; cấu trúc module và luật chơi vẫn theo các phần trên.
