@@ -1,3 +1,4 @@
+// Một ô giữ tối đa một cây. ID ổn định giúp khôi phục đúng ô khi lưu/tải.
 public class FarmPlot
 {
     private readonly int _id;

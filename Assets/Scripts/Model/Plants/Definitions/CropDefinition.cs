@@ -18,7 +18,7 @@ public sealed class CropDefinition
     public HarvestType HarvestType { get; }
     public float RegrowthDuration { get; }
 
-    // All durations are game hours, independent of the clock speed.
+    // Mọi thời lượng dùng giờ game; đổi tốc độ không làm thay đổi cấu hình của cây.
     public CropDefinition(CropType type, string name, ItemType seedItem, ItemType productItem,
         int baseYield, float stage1Duration, float stage2Duration,
         float droughtPenaltyThreshold, float droughtDeathThreshold, float rotThreshold,

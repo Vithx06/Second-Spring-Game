@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+// Danh mục tra cấu hình vật phẩm theo enum; Inventory chỉ giữ số lượng từng loại.
 public sealed class ItemCatalog : IItemCatalog
 {
     private readonly Dictionary<ItemType,ItemDefinition> _items=new Dictionary<ItemType,ItemDefinition>();

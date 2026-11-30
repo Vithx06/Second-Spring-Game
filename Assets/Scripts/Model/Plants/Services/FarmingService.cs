@@ -29,7 +29,7 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
             throw new ArgumentException("Invalid registered farming objects.");
         var ids=new HashSet<int>();
         foreach(var plot in _plots)
-            // Positive plot IDs must be unique.
+            // Các ô được đánh số phải có ID riêng để không nhầm khi lưu/tải.
             if(plot.Id>0 && !ids.Add(plot.Id))throw new ArgumentException("Duplicate plot ID.");
         _fertilizers=new Dictionary<ItemType,FertilizerDefinition>();
         foreach(var fertilizer in fertilizers??throw new ArgumentNullException(nameof(fertilizers)))
@@ -99,6 +99,7 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
         return true;
     }
 
+    // GameClock truyền giờ game tới Model; không nhân tốc độ hoặc đổi sang giây lần nữa.
     public void OnTimeElapsed(float deltaTime)
     {
         PlantTime.ValidateDelta(deltaTime);
@@ -152,7 +153,7 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
             plot.ValidateRestoredState(state,crop);
             restored.Add(crop);
         }
-        // Validate the entire farm before replacing any live plot.
+        // Kiểm tra đủ mọi ô trước khi thay trạng thái để không tải dở nửa nông trại.
         for(int i=0;i<_plots.Count;i++)_plots[i].RestoreState(byId[_plots[i].Id],restored[i]);
     }
 }
