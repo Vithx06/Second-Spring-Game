@@ -11,6 +11,7 @@ public abstract class Animal
     public AnimalDefinition Definition { get; }
     public int Age => _age;
     public int GrowthProgress => _growthProgress;
+    internal AnimalPen Owner { get; set; }
 
     protected Animal(AnimalDefinition definition)
     {
@@ -43,6 +44,7 @@ public abstract class Animal
 
     public virtual void RestoreState(AnimalSaveData data)
     {
+        if (Owner != null) throw new InvalidOperationException("Restore animals through their pen registry.");
         if (data == null) throw new ArgumentNullException(nameof(data));
         if (data.Id < 1 || data.Id == int.MaxValue || data.Age < 0
             || data.GrowthProgress < 0 || data.GrowthProgress > Definition.MaturityDays
