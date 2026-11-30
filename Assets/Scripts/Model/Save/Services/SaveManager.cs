@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Thu/khôi phục toàn ván qua các mô hình; lớp lưu trữ chỉ giữ trách nhiệm đọc và ghi một ô lưu.
+// Thu/khôi phục toàn ván qua các Model; repository chỉ giữ trách nhiệm đọc và ghi một ô lưu.
 public sealed class SaveManager
 {
     private readonly FarmingService _farming;
@@ -16,7 +16,7 @@ public sealed class SaveManager
     private readonly Action _onStateRestored;
     private bool _busy;
 
-    // Nối các mô hình đang chơi và hàm dựng lại AnimalService sau khi tải hoặc hoàn nguyên.
+    // Nối cùng các Model đang chơi; callback dựng lại AnimalService sau tải/rollback như luồng đã thống nhất.
     public SaveManager(FarmingService farming, AnimalPenRegistry animals, Inventory inventory, Wallet wallet,
         GameClock clock, MinigameManager minigames, WinConditionManager winCondition,
         ISaveRepository repository, ShopFacade shop, Action onStateRestored)
@@ -33,7 +33,7 @@ public sealed class SaveManager
         _onStateRestored = onStateRestored ?? throw new ArgumentNullException(nameof(onStateRestored));
     }
 
-    // Lưu thủ công khi còn chơi và không ở giữa trò chơi nhỏ; tạm dừng đồng hồ trong toàn bộ quá trình ghi.
+    // Lưu thủ công khi còn chơi và không ở giữa minigame; tạm dừng đồng hồ trong toàn bộ quá trình ghi.
     public bool SaveGame()
     {
         if (_busy || _clock.IsStopped || _winCondition.Status != GameStatus.Playing || _minigames.ActiveMinigame != null) return false;
@@ -68,7 +68,7 @@ public sealed class SaveManager
             restoring = true;
             RestoreState(data);
             _onStateRestored();
-            // Chỉ tiếp tục đồng hồ sau khi các mô hình đã phục hồi đủ, rồi xét lại kết quả cuối ván.
+            // Chỉ tiếp tục đồng hồ sau khi các Model đã phục hồi đủ, rồi xét lại kết quả cuối ván.
             _clock.RestoreState(data.Clock);
             _winCondition.EvaluateRestoredState();
             loaded = true;
@@ -114,14 +114,14 @@ public sealed class SaveManager
         return Validate(data) ? (data.SavedAt, data.Clock.CurrentDay, data.Balance) : ((DateTime, int, int)?)null;
     }
 
-    // Chụp bản sao từng phân hệ; bản chụp nội bộ còn dùng để hoàn nguyên khi tải giữa một lượt chơi.
+    // Chụp bản sao từng phân hệ; snapshot nội bộ còn dùng để rollback khi tải giữa một lượt minigame.
     private SaveGame CaptureState() => new SaveGame {
         SavedAt = DateTime.UtcNow, Plots = _farming.CaptureState(), Pens = _animals.CaptureState(),
         InventoryItems = _inventory.CaptureState(), Balance = _wallet.CaptureState(), Clock = _clock.CaptureState(),
         Minigame = _minigames.CapturePersistentState(), Status = _winCondition.CaptureState(), DailyOrder = _shop.CaptureState()
     };
 
-    // Kiểm tra cấu trúc và quan hệ thời gian trước khi áp; mỗi mô hình tiếp tục kiểm tra luật riêng lúc RestoreState.
+    // Kiểm tra cấu trúc và quan hệ thời gian trước khi áp; mỗi Model tiếp tục kiểm tra luật riêng lúc RestoreState.
     private bool Validate(SaveGame data)
     {
         if (data == null || data.SavedAt == default || data.Plots == null || data.Pens == null || data.InventoryItems == null
@@ -154,7 +154,7 @@ public sealed class SaveManager
         catch (ArgumentException) { return false; }
     }
 
-    // Khôi phục đồng hồ trước để các mô hình dùng đúng ngày, giữ dừng cho đến khi toàn ván đã sẵn sàng.
+    // Khôi phục đồng hồ trước để các Model dùng đúng ngày, giữ dừng cho đến khi toàn ván đã sẵn sàng.
     private void RestoreState(SaveGame data)
     {
         _clock.RestoreState(data.Clock);

@@ -36,7 +36,7 @@ public sealed class GrassCuttingMinigame : Minigame
         int cellCount = _rows * _columns;
         var cells = new int[cellCount];
         for (int i = 0; i < cellCount; i++) cells[i] = i;
-        // Xáo trộn từng phần bằng cách hoán đổi các ô: lấy 10 ô không trùng, không cần bốc lại khi gặp ô đã chọn.
+        // Xáo một phần Fisher-Yates: lấy 10 ô không trùng, không cần bốc lại khi gặp ô đã chọn.
         for (int i = 0; i < _rockCount; i++)
         {
             int chosen = _random.Next(i, cellCount);
@@ -71,7 +71,7 @@ public sealed class GrassCuttingMinigame : Minigame
     protected override MinigameStatus EvaluateResult() =>
         CutRatio >= _targetRatio ? MinigameStatus.Won : MinigameStatus.Running;
 
-    // Chọn một trong ba loại thức ăn, thưởng đúng 3 đơn vị; bộ điều phối sẽ quản lý việc nhận vào kho.
+    // Chọn một trong ba loại thức ăn, thưởng đúng 3 đơn vị; manager sẽ quản lý việc nhận vào kho.
     protected override MinigameResult BuildReward() =>
         new MinigameResult(true, _feedRewards[_random.Next(_feedRewards.Count)], RewardQuantity);
 

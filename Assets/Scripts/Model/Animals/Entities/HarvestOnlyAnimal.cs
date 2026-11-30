@@ -7,7 +7,7 @@ public sealed class HarvestOnlyAnimal : Animal
     // Nhóm này không tạo sản phẩm hằng ngày; sản lượng chỉ nhận khi thu cá thể trưởng thành.
     protected override int ProduceOneDay(bool penFed) => 0;
 
-    // Kiểm tra đúng nhóm trước khi hàm khởi tạo lớp cha cấp ID cho cá thể mới.
+    // Kiểm tra đúng nhóm trước khi constructor lớp cha cấp ID cho cá thể mới.
     private static AnimalDefinition RequireHarvestOnly(AnimalDefinition definition)
     {
         if (definition == null) throw new ArgumentNullException(nameof(definition));

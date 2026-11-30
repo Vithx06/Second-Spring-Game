@@ -1,6 +1,6 @@
 using System;
 
-// Kết quả bất biến của một lượt; bộ điều phối nhận thưởng từ đây, chưa tự cộng vào kho.
+// Kết quả bất biến của một lượt; manager nhận thưởng từ đây, chưa tự cộng vào kho.
 public sealed class MinigameResult
 {
     public bool IsWon { get; }

@@ -8,11 +8,11 @@ public sealed class AnimalPenRegistry : IAnimalQuery
     private readonly Dictionary<AnimalType, AnimalDefinition> _definitions;
     private readonly List<IAnimalCreator> _creators;
 
-    // Khởi tạo đủ năm chuồng trống với cấu hình và hai bộ tạo vật nuôi mặc định.
+    // Khởi tạo đủ năm chuồng trống với cấu hình và hai creator mặc định.
     public AnimalPenRegistry() : this(AnimalDefinition.CreateDefaults(),
         new IAnimalCreator[] { new PeriodicProductAnimalCreator(), new HarvestOnlyAnimalCreator() }) { }
 
-    // Đăng ký cấu hình các loài; mỗi loài phải có đúng một bộ tạo vật nuôi phù hợp và một chuồng.
+    // Đăng ký cấu hình các loài; mỗi loài phải có đúng một creator phù hợp và một chuồng.
     public AnimalPenRegistry(IEnumerable<AnimalDefinition> definitions, IEnumerable<IAnimalCreator> creators)
     {
         if (definitions == null) throw new ArgumentNullException(nameof(definitions));

@@ -2,11 +2,11 @@ using System;
 using System.IO;
 using System.Text.Json;
 
-// Một ô lưu JSON; đường dẫn do nơi khởi tạo cung cấp, mô hình không phụ thuộc đường dẫn hoặc thư viện Unity.
+// Một ô lưu JSON; đường dẫn do nơi khởi tạo cung cấp, Model không phụ thuộc đường dẫn hoặc API Unity.
 public sealed class JsonSaveRepository : ISaveRepository
 {
     private readonly string _filePath;
-    // Đọc cả các trường dữ liệu hiện có; hỗ trợ bảng tra cứu và giá trị có thể bỏ trống.
+    // IncludeFields giữ các DTO hiện có; serializer hỗ trợ cả dictionary và số/enum nullable.
     private readonly JsonSerializerOptions _options = new JsonSerializerOptions { IncludeFields = true, WriteIndented = true };
 
     // Chốt đường dẫn tuyệt đối của ô lưu để đọc, ghi và tệp tạm luôn ở cùng thư mục.
@@ -32,7 +32,7 @@ public sealed class JsonSaveRepository : ISaveRepository
         catch (JsonException) { return null; }
     }
 
-    // Ghi và đẩy toàn bộ dữ liệu của tệp tạm xuống thiết bị lưu trữ trước, sau đó thay bản chính; lỗi ghi không được làm mất bản lưu cũ.
+    // Ghi và flush tệp tạm trước, sau đó thay bản chính; lỗi ghi không được làm mất bản lưu cũ.
     public bool Write(SaveGame data)
     {
         if (data == null) return false;
@@ -48,7 +48,7 @@ public sealed class JsonSaveRepository : ISaveRepository
                 stream.Write(json, 0, json.Length);
                 stream.Flush(true);
             }
-            // Việc thay tệp diễn ra trong cùng thư mục để bản chính không bị ghi đè dở giữa chừng.
+            // Replace diễn ra trong cùng thư mục để bản chính không bị ghi đè dở giữa chừng.
             if (Exists()) File.Replace(temporaryPath, _filePath, null);
             else File.Move(temporaryPath, _filePath);
             return true;

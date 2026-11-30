@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
-// Điều phối lời mời theo giờ trong ván, lượt chơi theo giây thực và phần thưởng qua kho chung.
+// Điều phối lời mời theo giờ game, lượt chơi theo giây thực và phần thưởng qua kho chung.
 public sealed class MinigameManager : IGameTimeListener
 {
     private readonly int _grassCuttingHour = 6;
@@ -21,7 +21,7 @@ public sealed class MinigameManager : IGameTimeListener
     public MinigameResult LastResult { get; private set; }
     public IReadOnlyDictionary<ItemType, int> PendingRewards => _rewardsView;
 
-    // Nối kho chung và nguồn ngẫu nhiên; nơi khởi tạo sẽ đăng ký bộ điều phối với GameClock.
+    // Nối kho chung và nguồn ngẫu nhiên; nơi khởi tạo sẽ đăng ký manager với GameClock.
     public MinigameManager(IInventory inventory, Random random = null)
     {
         _inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
@@ -36,7 +36,7 @@ public sealed class MinigameManager : IGameTimeListener
         if (hour < 0 || hour > 23) throw new ArgumentOutOfRangeException(nameof(hour));
         long currentHour = (long)day * 24 + hour;
         long processedHour = (long)_lastProcessedDay * 24 + _lastProcessedHour;
-        // Không phát lại lời mời đã từ chối hoặc đã nhận khi hàm xử lý thông báo giờ bị gọi lặp.
+        // Không phát lại lời mời đã từ chối hoặc đã nhận khi callback giờ bị gọi lặp.
         if (currentHour <= processedHour) return;
         _lastProcessedDay = day;
         _lastProcessedHour = hour;
@@ -109,11 +109,11 @@ public sealed class MinigameManager : IGameTimeListener
             _pendingRewards[item] = pending + result.RewardQuantity;
         }
         LastResult = result;
-        // Bỏ tham chiếu lượt đã thu kết quả để Tick hoặc dữ liệu đầu vào tiếp theo không thể cộng lại thưởng.
+        // Bỏ tham chiếu lượt đã thu kết quả để Tick hoặc input tiếp theo không thể cộng lại thưởng.
         _activeMinigame = null;
     }
 
-    // Nhận thông báo thời gian trong ván nhưng không dùng nó để chạy bộ đếm 30 giây thực của trò chơi nhỏ.
+    // Nhận callback giờ game nhưng không dùng nó để chạy bộ đếm 30 giây thực của minigame.
     public void OnTimeElapsed(float elapsedGameHours)
     {
         if (float.IsNaN(elapsedGameHours) || float.IsInfinity(elapsedGameHours) || elapsedGameHours < 0)
@@ -134,14 +134,14 @@ public sealed class MinigameManager : IGameTimeListener
         _currentInvitation = null;
     }
 
-    // Chụp lời mời, mốc giờ và bản sao thưởng chờ nhận; không cho lưu giữa một lượt chơi.
+    // Chụp lời mời, mốc giờ và bản sao thưởng chờ nhận; không cho lưu giữa một lượt minigame.
     public MinigameSaveData CaptureState()
     {
         if (_activeMinigame != null) throw new InvalidOperationException("Cannot save during an active minigame.");
         return CapturePersistentState();
     }
 
-    // Bản chụp nội bộ để hoàn nguyên nếu tải lỗi; không ghi tiến độ lượt đang chạy vào JSON.
+    // Snapshot nội bộ để hoàn nguyên nếu tải lỗi; không ghi tiến độ lượt đang chạy vào JSON.
     internal MinigameSaveData CapturePersistentState()
     {
         return new MinigameSaveData {
@@ -153,7 +153,7 @@ public sealed class MinigameManager : IGameTimeListener
     // Giữ tham chiếu lượt hiện tại trong bộ nhớ khi tải, để dữ liệu lỗi không làm mất lượt đang chơi.
     internal (Minigame game, MinigameResult result) CaptureRuntimeState() => (_activeMinigame, LastResult);
 
-    // Chỉ phục vụ hoàn nguyên trong cùng lần tải; không dựng lượt mới hoặc phát lại thưởng.
+    // Chỉ phục vụ rollback trong cùng lần tải; không dựng lượt mới hoặc phát lại thưởng.
     internal void RestoreRuntimeState((Minigame game, MinigameResult result) state)
     {
         _activeMinigame = state.game;
@@ -175,7 +175,7 @@ public sealed class MinigameManager : IGameTimeListener
         var pending = new Dictionary<ItemType, int>();
         foreach (var pair in data.PendingRewards)
         {
-            // Chỉ thức ăn và hai loại phân là thưởng trò chơi nhỏ; loại vật phẩm khác là dữ liệu lưu lỗi.
+            // Chỉ thức ăn và hai loại phân là thưởng minigame; loại vật phẩm khác là dữ liệu lưu lỗi.
             bool allowed = pair.Key == ItemType.PoultryFeed || pair.Key == ItemType.LivestockFeed || pair.Key == ItemType.FishFeed
                 || pair.Key == ItemType.YieldBoostFertilizer || pair.Key == ItemType.GrowthBoostFertilizer;
             if (!allowed || pair.Value <= 0) throw new ArgumentException("Invalid pending minigame reward.");

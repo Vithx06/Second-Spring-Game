@@ -1,6 +1,6 @@
 using System;
 
-// Xét số dư hiện tại và hạn ngày; nơi khởi tạo nối BalanceChanged và đăng ký đối tượng nhận thông báo này trước nghiệp vụ khác.
+// Xét số dư hiện tại và hạn ngày; nơi khởi tạo nối BalanceChanged và đăng ký listener này trước nghiệp vụ khác.
 public sealed class WinConditionManager : IGameTimeListener
 {
     private readonly int _moneyGoal;
@@ -13,7 +13,7 @@ public sealed class WinConditionManager : IGameTimeListener
 
     public GameStatus Status => _status;
 
-    // Nối ví, đồng hồ và thao tác hủy trò chơi nhỏ; cho phép điều chỉnh mục tiêu khi cân bằng trò chơi.
+    // Nối ví, đồng hồ và thao tác hủy minigame; cho phép điều chỉnh mục tiêu khi cân bằng game.
     public WinConditionManager(IWallet wallet, GameClock clock, Action cancelActiveGame,
         int moneyGoal = 100000, int maxDay = 365)
     {
@@ -44,7 +44,7 @@ public sealed class WinConditionManager : IGameTimeListener
         if (!CheckFailure(day)) CheckVictory();
     }
 
-    // Nhận thông báo thời gian; điều kiện tiền/ngày không phụ thuộc số giờ trong ván đã trôi trong khoảng cập nhật.
+    // Nhận callback Observer; điều kiện tiền/ngày không phụ thuộc số giờ game đã trôi trong frame.
     public void OnTimeElapsed(float elapsedGameHours)
     {
         if (float.IsNaN(elapsedGameHours) || float.IsInfinity(elapsedGameHours) || elapsedGameHours < 0)
@@ -72,7 +72,7 @@ public sealed class WinConditionManager : IGameTimeListener
         return true;
     }
 
-    // Dừng đồng hồ và hủy trò chơi nhỏ một lần cho trạng thái kết thúc hiện tại, kể cả sau khi tải ván.
+    // Dừng đồng hồ và hủy minigame một lần cho trạng thái kết thúc hiện tại, kể cả sau khi tải ván.
     private void ApplyEndState()
     {
         if (_endApplied) return;
@@ -93,10 +93,10 @@ public sealed class WinConditionManager : IGameTimeListener
     // Đếm số ngày chơi còn lại có tính ngày hiện tại: ngày 1 còn 365, ngày 365 còn 1, ngày 366 còn 0.
     public int GetRemainingDays() => _clock.Day > _maxDay ? 0 : _maxDay - _clock.Day + 1;
 
-    // Chụp riêng trạng thái ván; ví và thời gian do các mô hình tương ứng cung cấp dữ liệu lưu.
+    // Chụp riêng trạng thái ván; ví và thời gian do các Model tương ứng cung cấp dữ liệu lưu.
     public GameStatus CaptureState() => _status;
 
-    // Khôi phục kiểu liệt kê im lặng; SaveManager sẽ gọi EvaluateRestoredState sau khi phục hồi đủ ví và đồng hồ.
+    // Khôi phục enum im lặng; SaveManager sẽ gọi EvaluateRestoredState sau khi phục hồi đủ ví và đồng hồ.
     public void RestoreState(GameStatus data)
     {
         if (!Enum.IsDefined(typeof(GameStatus), data)) throw new ArgumentException("Invalid game status.");

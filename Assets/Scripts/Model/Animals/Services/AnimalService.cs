@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Dịch vụ nối đàn với kho và đồng hồ; phía khởi tạo đăng ký dịch vụ vào GameClock.
+// Service nối đàn với kho và đồng hồ; phía khởi tạo đăng ký service vào GameClock.
 public sealed class AnimalService : IGameTimeListener
 {
     private readonly AnimalPenRegistry _pens;
@@ -9,7 +9,7 @@ public sealed class AnimalService : IGameTimeListener
     private readonly GameClock _clock;
     private int _lastSettledDay;
 
-    // Nối chuồng với kho và đồng hồ chung; khi tải ván, tạo lại dịch vụ sau khi khôi phục đàn và giờ.
+    // Nối chuồng với kho và đồng hồ chung; khi tải ván, tạo lại service sau khi khôi phục đàn và giờ.
     public AnimalService(AnimalPenRegistry pens, IInventory inventory, GameClock clock)
     {
         _pens = pens ?? throw new ArgumentNullException(nameof(pens));
@@ -83,7 +83,7 @@ public sealed class AnimalService : IGameTimeListener
         return false;
     }
 
-    // Nhận thông báo thời gian và kiểm tra thời lượng; chăn nuôi chỉ tăng trưởng ở mốc kết toán ngày.
+    // Nhận callback Observer và kiểm tra thời lượng; chăn nuôi chỉ tăng trưởng ở mốc kết toán ngày.
     public void OnTimeElapsed(float elapsedGameHours)
     {
         if (float.IsNaN(elapsedGameHours) || float.IsInfinity(elapsedGameHours) || elapsedGameHours < 0)

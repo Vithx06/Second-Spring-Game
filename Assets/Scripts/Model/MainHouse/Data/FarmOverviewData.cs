@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-// Bản tổng hợp tại thời điểm mở hoặc làm mới nhà chính; sửa dữ liệu này không thay đổi mô hình đang chơi.
+// Bản tổng hợp tại thời điểm mở/refresh nhà chính; sửa dữ liệu này không thay đổi Model đang chơi.
 public sealed class FarmOverviewData
 {
     public int Balance;

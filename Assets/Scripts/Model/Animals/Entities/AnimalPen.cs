@@ -20,10 +20,10 @@ public sealed class AnimalPen
     public int Capacity => 20;
     public int FedDay => _fedDay;
 
-    // Tạo chuồng trống cho một giống, không có kiểm tra ID liên chuồng của bộ quản lý chuồng.
+    // Tạo chuồng trống cho một giống, không có kiểm tra ID liên chuồng của registry.
     public AnimalPen(AnimalDefinition definition) : this(definition, null) { }
 
-    // Tạo chuồng thuộc bộ quản lý chung, nhận thêm hàm phát hiện ID đã tồn tại ở chuồng khác.
+    // Tạo chuồng do registry quản lý, nhận thêm hàm phát hiện ID đã tồn tại ở chuồng khác.
     internal AnimalPen(AnimalDefinition definition, Func<int, bool> idExists)
     {
         _definition = definition ?? throw new ArgumentNullException(nameof(definition));
@@ -55,7 +55,7 @@ public sealed class AnimalPen
         return true;
     }
 
-    // Đánh dấu chuồng đã ăn trong ngày; dịch vụ chịu trách nhiệm kiểm tra giờ và trừ thức ăn.
+    // Đánh dấu chuồng đã ăn trong ngày; service chịu trách nhiệm kiểm tra giờ và trừ thức ăn.
     public bool Feed(int day)
     {
         if (day < 1) throw new ArgumentOutOfRangeException(nameof(day));
@@ -64,7 +64,7 @@ public sealed class AnimalPen
         return true;
     }
 
-    // Kết toán tăng trưởng và cộng sản phẩm tồn; dịch vụ gọi đúng một lần cho ngày vừa kết thúc.
+    // Kết toán tăng trưởng và cộng sản phẩm tồn; service gọi đúng một lần cho ngày vừa kết thúc.
     public void ApplyDailyUpdate(int day)
     {
         int produced = ValidateDailyUpdate(day);
@@ -100,7 +100,7 @@ public sealed class AnimalPen
     // Cho đọc sản phẩm đang tồn bằng giao diện chỉ đọc; dữ liệu phản ánh trạng thái hiện tại của chuồng.
     public IReadOnlyDictionary<ItemType, int> GetStoredProducts() => _productsView;
 
-    // Trừ đúng lượng sản phẩm đã được dịch vụ nhập kho thành công, giữ phần chưa thu tại chuồng.
+    // Trừ đúng lượng sản phẩm đã được service nhập kho thành công, giữ phần chưa thu tại chuồng.
     public bool CollectProducts(ItemType itemType, int quantity)
     {
         if (quantity <= 0 || !_storedProducts.TryGetValue(itemType, out int stored) || quantity > stored) return false;
@@ -116,7 +116,7 @@ public sealed class AnimalPen
         return _animals.Where(animal => animal.IsAdult()).OrderBy(animal => animal.Id).Take(quantity).ToList().AsReadOnly();
     }
 
-    // Loại cả nhóm trưởng thành đã chọn sau khi dịch vụ nhập đủ thịt/cá vào kho.
+    // Loại cả nhóm trưởng thành đã chọn sau khi service nhập đủ thịt/cá vào kho.
     public bool RemoveAdults(IReadOnlyList<Animal> animals)
     {
         if (animals == null || animals.Any(animal => animal == null || !animal.IsAdult())) return false;
@@ -177,9 +177,9 @@ public sealed class AnimalPen
         foreach (var product in data.StoredProducts) _storedProducts.Add(product.Key, product.Value);
     }
 
-    // Hỗ trợ bộ quản lý chuồng kiểm tra ID trên toàn bộ chuồng mà không công khai danh sách có thể sửa.
+    // Hỗ trợ registry kiểm tra ID trên toàn bộ chuồng mà không công khai danh sách có thể sửa.
     internal bool ContainsId(int id) => _animals.Any(animal => animal.Id == id);
-    // Giải phóng đàn của chuồng cũ sau khi bộ quản lý chuồng đã dựng và kiểm tra xong trạng thái thay thế.
+    // Giải phóng đàn của chuồng cũ sau khi registry đã dựng và kiểm tra xong trạng thái thay thế.
     internal void DetachAnimals()
     {
         foreach (var animal in _animals) animal.Owner = null;

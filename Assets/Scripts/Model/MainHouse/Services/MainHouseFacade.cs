@@ -10,7 +10,7 @@ public sealed class MainHouseFacade
     private readonly WinConditionManager _winCondition;
     private readonly SaveManager _saveManager;
 
-    // Nối các mô hình đang chơi; ví và đồng hồ phải là cùng đối tượng đã dùng cho WinConditionManager.
+    // Nối các Model đang chơi; ví và đồng hồ phải là cùng đối tượng đã dùng cho WinConditionManager.
     public MainHouseFacade(IFarmingQuery farming, IAnimalQuery animals, IWallet wallet,
         GameClock clock, WinConditionManager winCondition, SaveManager saveManager)
     {
@@ -22,7 +22,7 @@ public sealed class MainHouseFacade
         _saveManager = saveManager ?? throw new ArgumentNullException(nameof(saveManager));
     }
 
-    // Chụp tổng quan tiền, ngày, cây và đàn hiện tại; không dừng đồng hồ hoặc thay tiến độ nghiệp vụ trò chơi.
+    // Chụp tổng quan tiền, ngày, cây và đàn hiện tại; không dừng đồng hồ hoặc thay tiến độ gameplay.
     public FarmOverviewData GetOverview()
     {
         var overview = new FarmOverviewData {
@@ -37,7 +37,7 @@ public sealed class MainHouseFacade
             MatureCropCount = _farming.GetMatureCropCount(),
             TotalAnimalCount = _animals.GetTotalAnimalCount()
         };
-        // Dựng bảng tra cứu mới mỗi lần gọi để giao diện sửa bản tổng hợp không làm đổi dữ liệu đàn.
+        // Dựng dictionary mới mỗi lần gọi để giao diện sửa bản tổng hợp không làm đổi dữ liệu đàn.
         foreach (AnimalType type in Enum.GetValues(typeof(AnimalType)))
         {
             overview.AnimalCounts.Add(type, _animals.GetOwnedCount(type));
@@ -54,7 +54,7 @@ public sealed class MainHouseFacade
     public bool SetSpeed(int multiplier) =>
         _winCondition.Status == GameStatus.Playing && !_clock.IsStopped && _clock.SetSpeed(multiplier);
 
-    // Yêu cầu lưu thủ công; giao diện xác nhận ghi đè trước khi gọi, SaveManager kiểm tra điều kiện của ván.
+    // Yêu cầu lưu thủ công; UI xác nhận ghi đè trước khi gọi, SaveManager kiểm tra điều kiện của ván.
     public bool SaveGame() => _saveManager.SaveGame();
 
     // Tải ô lưu và đánh giá lại ván; không tự phát giao dịch hoặc thưởng từ dữ liệu cũ.

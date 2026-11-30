@@ -11,7 +11,7 @@ public sealed class AnimalPurchaseService
     private readonly List<IAnimalCreator> _creators;
     private bool _trading;
 
-    // Nối ví, bảng giá và chuồng; kiểm tra các cấu hình dùng chung và bộ tạo vật nuôi trước khi cho phép mua.
+    // Nối ví, bảng giá và chuồng; kiểm tra các cấu hình dùng chung và creator trước khi cho phép mua.
     public AnimalPurchaseService(IWallet wallet, ShopCatalog catalog, AnimalPenRegistry penRegistry,
         IEnumerable<AnimalDefinition> definitions = null, IEnumerable<IAnimalCreator> creators = null)
     {
@@ -40,7 +40,7 @@ public sealed class AnimalPurchaseService
     // Mua trọn lô con non vào đúng chuồng/ao; trả kết quả lỗi nếu thiếu tiền, thiếu chỗ hoặc lô không hợp lệ.
     public TradeResult BuyAnimal(AnimalType type, int quantity)
     {
-        // BalanceChanged có thể gọi ngược dịch vụ; chặn giao dịch lồng nhau khi lượt hiện tại chưa kết thúc.
+        // BalanceChanged có thể gọi ngược service; chặn giao dịch lồng nhau khi lượt hiện tại chưa kết thúc.
         if (_trading) return TradeResult.TransactionFailed;
         _trading = true;
         try
@@ -57,7 +57,7 @@ public sealed class AnimalPurchaseService
             if (!pen.CanAdd(quantity)) return TradeResult.PenFull;
             var creator = ResolveCreator(definition);
             var animals = new List<Animal>(quantity);
-            // Tạo đủ lô ở ngoài chuồng trước; bộ tạo vật nuôi lỗi không được thêm dở đàn hoặc làm mất tiền.
+            // Tạo đủ lô ở ngoài chuồng trước; creator lỗi không được thêm dở đàn hoặc làm mất tiền.
             for (int i = 0; i < quantity; i++)
             {
                 var animal = creator.CreateAnimal(definition);
@@ -78,7 +78,7 @@ public sealed class AnimalPurchaseService
         finally { _trading = false; }
     }
 
-    // Tra bộ tạo vật nuôi duy nhất phù hợp nhóm sản xuất của giống đã được kiểm tra lúc khởi tạo dịch vụ.
+    // Tra creator duy nhất phù hợp nhóm sản xuất của giống đã được kiểm tra lúc khởi tạo service.
     private IAnimalCreator ResolveCreator(AnimalDefinition definition) =>
         _creators.Single(creator => creator.CanCreate(definition));
 }
