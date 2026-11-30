@@ -30,44 +30,75 @@ Với minigame đập chuột trong Second Spring:
 Ví dụ người chơi bấm ô số 4:
 
 1. View phát hiện click ở ô 4 và báo cho Controller.
-2. Controller gọi `Hit(4)` của `WhackAMoleMinigame`.
+2. Controller tạo `MinigameInput` với `CellIndex = 4`, `IsClick = true`, rồi gọi `MinigameManager.HandleInput(...)`.
 3. Model kiểm tra ô đó có chuột không và cập nhật điểm nếu đập trúng.
 4. Controller đọc trạng thái mới; View hiển thị lại điểm và hình chuột.
 
-Tương tự, Controller chuyển thời gian thực đã trôi qua cho Model bằng `Advance(...)`. Model quyết định lúc nào chuột chui xuống hoặc lượt chơi kết thúc; View hiển thị thời gian và kết quả cho người chơi.
+Tương tự, Controller gọi `MinigameManager.Tick(...)` bằng số giây thực đã trôi qua. Manager chuyển thao tác và thời gian cho lượt chơi hiện tại; Model quyết định lúc nào chuột chui xuống hoặc lượt chơi kết thúc. View hiển thị thời gian và kết quả cho người chơi.
 
-Hiện `WhackAMoleMinigame` **đã có code**, còn View và Controller cho game chính **chưa được viết**. Ví dụ trên là luồng dự kiến, chưa phải một scene đã nối xong.
+Hiện các Model minigame **đã có code**, còn View và Controller của minigame **chưa được viết**. Phần trồng trọt đã có Controller và View riêng. Chưa có luồng khởi tạo nối đầy đủ mọi module trong scene chính.
 
 ## Thư mục trong dự án
 
 ```text
 Assets/Scripts/
-├── Model/        # Dữ liệu và luật chơi
-├── Views/        # Giao diện game chính
-├── Controllers/  # Điều phối Model và View
-├── Save/         # Đọc và ghi dữ liệu lưu
-├── Shared/       # Interface và thành phần dùng chung
-└── Exceptions/   # Ngoại lệ nghiệp vụ
+├── Model/
+│   ├── Animals/
+│   ├── Economy/
+│   ├── Inventory/
+│   ├── MainHouse/
+│   ├── Minigames/
+│   ├── Plants/
+│   ├── Save/
+│   ├── Shop/
+│   └── Time/
+├── Controllers/
+│   ├── FarmPlotController.cs
+│   └── PlantSystemController.cs
+└── Views/        # Các file View hiện đặt trực tiếp tại đây
 ```
 
-Trong `Model/` có các thư mục theo chức năng như `Animals`, `Plants`, `Minigames` và `Achievements`. Các lớp như `AnimalService` vẫn thuộc Model vì chúng xử lý nghiệp vụ, dù tên không có chữ “Model”.
+`Model/` chia theo chín module nghiệp vụ. Trong mỗi module, các thư mục con được tạo theo thành phần thực tế như `Entities`, `Definitions`, `Services`, `Contracts`, `Enums`, `Data`, `Factories` hoặc `Repositories`. Các lớp như `AnimalService`, `ShopFacade` và `SaveManager` vẫn thuộc Model vì chúng xử lý nghiệp vụ, dù tên không có chữ “Model”.
 
-`Assets/Prototypes/VinhPrototype/` và `Assets/Prototypes/VuPrototype/` là các bản thử riêng. Chuyển thư mục nghiệp vụ sang `Model/` không tự nối prototype với View và Controller của game chính.
+Interface nằm trong module định nghĩa hợp đồng đó: `IInventory` ở `Inventory/Contracts`, `IWallet` ở `Economy/Contracts`, `IGameTimeListener` ở `Time/Contracts`. Module khác sử dụng trực tiếp các hợp đồng này. Lưu/tải nằm trong `Model/Save`; kiến trúc hiện tại không có module thành tựu.
 
 ## Viết và gắn vào Unity như thế nào?
 
 1. **Viết Model:** đặt luật trong `Model/<chức năng>/` và kiểm thử bằng dữ liệu giả. Ví dụ, kiểm tra đập trúng thì điểm tăng và hết mạng thì thua.
-2. **Tạo View:** dựng bảng, nút, hình và chữ trong Unity hoặc tạo bằng code. Script View đặt trong `Views/<chức năng>/`.
-3. **Viết Controller:** đặt trong `Controllers/<chức năng>/`; Controller gọi Model khi View báo thao tác, sau đó cập nhật View.
+2. **Tạo View:** dựng bảng, nút, hình và chữ trong Unity hoặc tạo bằng code. Script View hiện đặt trực tiếp trong `Views/`.
+3. **Viết Controller:** hiện đặt trực tiếp trong `Controllers/`; Controller gọi Model khi View báo thao tác, sau đó cập nhật View.
 4. **Gắn component:** nếu script View hoặc Controller kế thừa `MonoBehaviour`, có thể gắn nó lên GameObject. Kéo các nút, hình, chữ vào các trường tương ứng trong Inspector khi script đã khai báo những trường đó.
 5. **Chạy thử:** mở scene và kiểm tra người chơi bấm được, Model xử lý đúng và View hiển thị đúng.
 
 Các lớp C# thuần trong `Model/` **không kéo trực tiếp lên GameObject**. Chúng được tạo bằng code hoặc nhận từ một nơi khởi tạo chung. Chỉ đặt file vào `Views/` hay `Controllers/` cũng không tự làm script kéo thả được; class cần được viết phù hợp với Unity.
 
-Khi nhiều chức năng cần cùng ví, kho hoặc đồng hồ, chúng phải dùng cùng đối tượng tương ứng, không tự tạo bản riêng. Khi di chuyển asset hoặc script, giữ file `.meta` để Unity giữ liên kết.
+Khi di chuyển asset hoặc script, giữ file `.meta` để Unity giữ liên kết.
+
+## Phối hợp giữa các Model
+
+- **Dùng chung dữ liệu:** các dịch vụ của một ván nhận cùng kho, ví, đồng hồ và registry chuồng. `ShopFacade` gọi trực tiếp `AnimalPurchaseService` để mua con giống; dịch vụ mua xử lý tiền và đàn. Nhà chính lấy số liệu qua `IFarmingQuery` và `IAnimalQuery`.
+- **Giữ cấu hình thống nhất:** bộ `CropDefinition` đăng ký cho `FarmingService` cũng là bộ dùng khi gieo và tải. Mỗi ô đất có ID duy nhất. Cấu hình vật nuôi dùng chung với chuồng tương ứng.
+- **Nhận thời gian:** nơi khởi tạo đăng ký các `IGameTimeListener` vào `GameClock`. Controller chuyển giây thực cho `GameClock.Advance(...)`; đồng hồ đổi sang giờ game rồi thông báo cho các dịch vụ. Minigame nhận giây thực riêng qua `Tick(...)`, không nhân tốc độ nông trại.
+- **Xét kết thúc ván:** nối `Wallet.BalanceChanged` với `WinConditionManager.OnBalanceChanged` và đăng ký `WinConditionManager` trước các listener nghiệp vụ khác. Khi kết thúc ván, đồng hồ dừng, lượt minigame bị hủy và các dịch vụ từ chối thao tác gameplay.
+- **Lưu và tải:** `SaveManager` kiểm tra dữ liệu của từng module trước khi khôi phục. Đọc thông tin bản lưu không thay đổi ván đang chơi. Callback sau tải hoặc rollback thay `AnimalService` cũ bằng service mới và đăng ký lại listener để kết toán đúng ngày. Nếu rollback thất bại, đồng hồ được giữ dừng.
+
+Phần khởi tạo và đăng ký các đối tượng thuộc phía Controller. Model giữ luật nghiệp vụ và các phụ thuộc cần thiết để thực hiện luật đó.
 
 ## MVC và các mẫu thiết kế khác
 
 MVC chia trách nhiệm giữa dữ liệu, giao diện và điều phối. Nó không thay thế những mẫu đã dùng trong nghiệp vụ: minigame vẫn có thể dùng **Template Method**, còn đồng hồ và các hệ thống nhận thông báo thời gian vẫn có thể dùng **Observer**.
 
-Kiểm thử C# trong `Tools/` giúp kiểm tra luật Model; vẫn cần chạy Unity để kiểm tra scene, Inspector và thao tác thực tế.
+## Kiểm thử
+
+```text
+Assets/Tests/
+├── Unit/
+├── Integration/
+└── System/
+```
+
+- **Unit:** kiểm tra luật của một thành phần, ví dụ tính thức ăn, sản lượng hoặc điều kiện thắng.
+- **Integration:** kiểm tra các Model phối hợp, ví dụ mua vật nuôi thay đổi đúng ví và chuồng, hoặc lưu/tải giữ đúng trạng thái cây, đàn và đơn hàng.
+- **System:** kiểm tra luồng chơi hoàn chỉnh trên scene chính, gồm thao tác, hiển thị, thời gian và kết thúc ván.
+
+Các thư mục trên hiện mới được chuẩn bị, chưa có bộ kiểm thử Unity trong đó. Kiểm tra logic C# cần được bổ sung bằng chạy Unity để xác nhận scene, Inspector và thao tác thực tế.
