@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="20" result="Passed" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:33Z" duration="0,2220164">
+  <test-suite type="TestSuite" id="1000" name="FarmGame" fullname="FarmGame" runstate="Runnable" testcasecount="40" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:33Z" duration="0.222016" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1023" name="SecondSpring.Tests.Integration.dll" fullname="C:/Users/Admin/.codex/worktrees/plant-model-v3/Second-Spring-Game/Library/ScriptAssemblies/SecondSpring.Tests.Integration.dll" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:33Z" duration="0.176897" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="30596" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1024" name="SecondSpring" fullname="SecondSpring" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:33Z" duration="0.175445" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1025" name="Tests" fullname="SecondSpring.Tests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:33Z" duration="0.174475" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1026" name="Integration" fullname="SecondSpring.Tests.Integration" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:33Z" duration="0.173457" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1012" name="VuIntegrationTests" fullname="SecondSpring.Tests.Integration.VuIntegrationTests" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:33Z" duration="0.170397" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Vu" />
+                <property name="Category" value="Integration" />
+              </properties>
+              <test-case id="1018" name="ClockDrivenHarvest_AddsProductsAndLeavesResidue" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.ClockDrivenHarvest_AddsProductsAndLeavesResidue" methodname="ClockDrivenHarvest_AddsProductsAndLeavesResidue" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="1937001239" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:32Z" duration="0.096812" asserts="0">
+                <properties>
+                  <property name="Description" value="Đồng hồ phát triển cây qua hai giai đoạn đã tưới; thu hoạch nhập đúng sản lượng và để lại bã thân." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1021" name="DailyOrder_AcceptsPurchasedGoodsAndPaysOnlyOnce" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.DailyOrder_AcceptsPurchasedGoodsAndPaysOnlyOnce" methodname="DailyOrder_AcceptsPurchasedGoodsAndPaysOnlyOnce" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="1518046601" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:32Z" duration="0.008326" asserts="0">
+                <properties>
+                  <property name="Description" value="Mua 10 trứng hết 80, giao đơn nhận 100; không thể nhận thưởng đơn lần hai." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="Fertilizing_ConsumesOneItemAndRejectsSecondApplication" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.Fertilizing_ConsumesOneItemAndRejectsSecondApplication" methodname="Fertilizing_ConsumesOneItemAndRejectsSecondApplication" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="351321839" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:32Z" duration="0.003270" asserts="0">
+                <properties>
+                  <property name="Description" value="Bón phân lấy đúng một vật phẩm khỏi kho; bón lần hai bị từ chối và không mất thêm phân." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1019" name="FullInventory_KeepsCommittedYieldAcrossFailedHarvestAndRestore" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.FullInventory_KeepsCommittedYieldAcrossFailedHarvestAndRestore" methodname="FullInventory_KeepsCommittedYieldAcrossFailedHarvestAndRestore" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="37567773" result="Passed" start-time="2026-11-30 23:07:32Z" end-time="2026-11-30 23:07:33Z" duration="0.009674" asserts="0">
+                <properties>
+                  <property name="Description" value="Sản lượng 4,5 đã chốt thành 5 phải giữ qua thu thất bại và khôi phục; đủ chỗ mới nhập trọn lượt." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="MinigameFertilizerReward_CanBeUsedByFarmingService" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.MinigameFertilizerReward_CanBeUsedByFarmingService" methodname="MinigameFertilizerReward_CanBeUsedByFarmingService" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="1027999418" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.010320" asserts="0">
+                <properties>
+                  <property name="Description" value="Phân thưởng từ minigame thật được nhận vào kho chung và bón cho cây, không dùng bản sao vật phẩm riêng." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1022" name="PaymentFailure_RollsBackInventoryAndReleasesTradeGuard" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.PaymentFailure_RollsBackInventoryAndReleasesTradeGuard" methodname="PaymentFailure_RollsBackInventoryAndReleasesTradeGuard" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="870824930" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.002561" asserts="0">
+                <properties>
+                  <property name="Description" value="Ví từ chối thanh toán thì chợ hoàn lại kho; giao dịch tiếp theo vẫn chạy sau khi lỗi được xử lý." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="Planting_ConsumesExactlyOneMatchingSeed" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.Planting_ConsumesExactlyOneMatchingSeed" methodname="Planting_ConsumesExactlyOneMatchingSeed" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="1382258397" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.001099" asserts="0">
+                <properties>
+                  <property name="Description" value="Gieo trên đất đã xới tiêu hao đúng một hạt cùng loại, không lấy nhầm hạt giống khác." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="Planting_WithoutSeedKeepsReadyPlotEmpty" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.Planting_WithoutSeedKeepsReadyPlotEmpty" methodname="Planting_WithoutSeedKeepsReadyPlotEmpty" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="1613365807" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.001476" asserts="0">
+                <properties>
+                  <property name="Description" value="Thiếu hạt thì gieo báo InsufficientItemsException và ô đất vẫn sẵn sàng, không tạo cây dở dang." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="SeedPurchase_InsufficientMoneyKeepsInventoryAndBalanceUnchanged" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.SeedPurchase_InsufficientMoneyKeepsInventoryAndBalanceUnchanged" methodname="SeedPurchase_InsufficientMoneyKeepsInventoryAndBalanceUnchanged" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="624013688" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.001549" asserts="0">
+                <properties>
+                  <property name="Description" value="Chợ báo đúng lỗi thiếu tiền, giữ nguyên ví và không nhập hàng vào kho." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="SeedPurchase_RespectsInventoryLimitWithoutChargingRejectedBatch" fullname="SecondSpring.Tests.Integration.VuIntegrationTests.SeedPurchase_RespectsInventoryLimitWithoutChargingRejectedBatch" methodname="SeedPurchase_RespectsInventoryLimitWithoutChargingRejectedBatch" classname="SecondSpring.Tests.Integration.VuIntegrationTests" runstate="Runnable" seed="1112848494" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.000964" asserts="0">
+                <properties>
+                  <property name="Description" value="Mua đủ 50 hạt vào kho, yêu cầu mua thêm bị từ chối và không trừ thêm tiền." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1049" name="SecondSpring.Tests.Unit.dll" fullname="C:/Users/Admin/.codex/worktrees/plant-model-v3/Second-Spring-Game/Library/ScriptAssemblies/SecondSpring.Tests.Unit.dll" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.028220" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="30596" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1050" name="SecondSpring" fullname="SecondSpring" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.026732" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1051" name="Tests" fullname="SecondSpring.Tests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.025758" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1052" name="Unit" fullname="SecondSpring.Tests.Unit" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.024754" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1038" name="VuUnitTests" fullname="SecondSpring.Tests.Unit.VuUnitTests" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.023729" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Vu" />
+                <property name="Category" value="Unit" />
+              </properties>
+              <test-case id="1046" name="Crop_CommittedYieldIsRolledOnceAndPreservedByRestore" fullname="SecondSpring.Tests.Unit.VuUnitTests.Crop_CommittedYieldIsRolledOnceAndPreservedByRestore" methodname="Crop_CommittedYieldIsRolledOnceAndPreservedByRestore" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="749415297" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.002952" asserts="0">
+                <properties>
+                  <property name="Description" value="Sản lượng 4,5 chỉ bốc làm tròn một lần; khôi phục cây chín phải dùng đúng số nguyên đã chốt." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1040" name="Crop_DroughtPenaltyAtTwelveHoursAndDeathAtTwentyFour" fullname="SecondSpring.Tests.Unit.VuUnitTests.Crop_DroughtPenaltyAtTwelveHoursAndDeathAtTwentyFour" methodname="Crop_DroughtPenaltyAtTwelveHoursAndDeathAtTwentyFour" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="952807725" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.001458" asserts="0">
+                <properties>
+                  <property name="Description" value="Hai ngưỡng hạn cùng tính từ lúc chờ nước: 12 giờ phạt năng suất, 24 giờ làm cây chết." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="Crop_ExtraWaterDoesNotAccelerateAndFifthWaterKills" fullname="SecondSpring.Tests.Unit.VuUnitTests.Crop_ExtraWaterDoesNotAccelerateAndFifthWaterKills" methodname="Crop_ExtraWaterDoesNotAccelerateAndFifthWaterKills" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="252583300" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.003183" asserts="0">
+                <properties>
+                  <property name="Description" value="Tưới thêm không tăng tốc; tưới lần thứ năm trong cùng giai đoạn làm cây chết." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1047" name="Crop_RotsAtExactlyFortyEightRipeHours" fullname="SecondSpring.Tests.Unit.VuUnitTests.Crop_RotsAtExactlyFortyEightRipeHours" methodname="Crop_RotsAtExactlyFortyEightRipeHours" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="427265653" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.001038" asserts="0">
+                <properties>
+                  <property name="Description" value="Cây còn thu được trước mốc 48 giờ chín, nhưng thối ngay khi đã chín đủ hai ngày game." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1048" name="DailyOrder_RequiresCurrentDayAndPreservesCompletionAfterRestore" fullname="SecondSpring.Tests.Unit.VuUnitTests.DailyOrder_RequiresCurrentDayAndPreservesCompletionAfterRestore" methodname="DailyOrder_RequiresCurrentDayAndPreservesCompletionAfterRestore" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="352296687" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.001223" asserts="0">
+                <properties>
+                  <property name="Description" value="Đơn chỉ nhận đủ hàng đúng ngày; trạng thái đã giao giữ qua khôi phục và không thể hoàn thành lần hai." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="GrowthFertilizer_ShortensNextRipeningButNotFollowingRegrowth" fullname="SecondSpring.Tests.Unit.VuUnitTests.GrowthFertilizer_ShortensNextRipeningButNotFollowingRegrowth" methodname="GrowthFertilizer_ShortensNextRipeningButNotFollowingRegrowth" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="1974267759" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.001215" asserts="0">
+                <properties>
+                  <property name="Description" value="Phân chín nhanh giảm 25% thời gian còn lại của cả hai giai đoạn, lứa tái sinh vẫn dùng thời gian gốc." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="Inventory_InvalidRestoreDoesNotApplyValidEntriesPartially" fullname="SecondSpring.Tests.Unit.VuUnitTests.Inventory_InvalidRestoreDoesNotApplyValidEntriesPartially" methodname="Inventory_InvalidRestoreDoesNotApplyValidEntriesPartially" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="217197112" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.001777" asserts="0">
+                <properties>
+                  <property name="Description" value="Một mục vượt trần trong dữ liệu khôi phục phải khiến toàn bộ lượt bị từ chối, không đổi kho đang có." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1044" name="Inventory_RejectsOverCapacityBatchAndRemovesEmptyStack" fullname="SecondSpring.Tests.Unit.VuUnitTests.Inventory_RejectsOverCapacityBatchAndRemovesEmptyStack" methodname="Inventory_RejectsOverCapacityBatchAndRemovesEmptyStack" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="247569190" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.001604" asserts="0">
+                <properties>
+                  <property name="Description" value="Kho áp trần riêng từng loại, không nhập dở lô vượt trần và xóa mục khi số lượng về 0." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1039" name="Plot_BecomesReadyOnlyAfterFullTillingHour" fullname="SecondSpring.Tests.Unit.VuUnitTests.Plot_BecomesReadyOnlyAfterFullTillingHour" methodname="Plot_BecomesReadyOnlyAfterFullTillingHour" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="1854010488" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.000567" asserts="0">
+                <properties>
+                  <property name="Description" value="Xới đất cần đủ một giờ game, không được gieo hoặc xới trùng khi lượt xới chưa xong." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1043" name="Wallet_RejectedTransactionsDoNotChangeBalanceOrEmitEvents" fullname="SecondSpring.Tests.Unit.VuUnitTests.Wallet_RejectedTransactionsDoNotChangeBalanceOrEmitEvents" methodname="Wallet_RejectedTransactionsDoNotChangeBalanceOrEmitEvents" classname="SecondSpring.Tests.Unit.VuUnitTests" runstate="Runnable" seed="2018371949" result="Passed" start-time="2026-11-30 23:07:33Z" end-time="2026-11-30 23:07:33Z" duration="0.000891" asserts="0">
+                <properties>
+                  <property name="Description" value="Ví từ chối chi vượt số dư và cộng tràn số; giao dịch thất bại không phát BalanceChanged." />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Admin/AppData/LocalLow/DefaultCompany/FarmGame\TestResults.xml
+Saving results to: C:/Users/Admin/AppData/LocalLow/DefaultCompany/FarmGame\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
