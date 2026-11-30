@@ -41,66 +41,102 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
         }
     }
 
-    private bool Owns(FarmPlot plot) => plot!=null && _plots.Contains(plot);
-    public bool Till(FarmPlot plot) => !_clock.IsStopped && Owns(plot) && plot.StartTilling();
-
-    public bool Plant(FarmPlot plot,CropDefinition definition)
+    // Kiểm tra ván và quyền quản lý ô đất trước mọi thao tác của người chơi.
+    private void RequirePlot(FarmPlot plot,string action)
     {
-        if(_clock.IsStopped || !Owns(plot) || !plot.CanPlant() || definition==null)return false;
+        if(_clock.IsStopped)throw new GameNotRunningException(action);
+        if(plot==null || !_plots.Contains(plot))throw new InvalidActionException(action,"Ô đất không thuộc nông trại.");
+    }
+
+    // Bắt đầu xới một ô hợp lệ; không nhận thêm lượt xới trên ô đang xử lý hoặc đang có cây.
+    public void Till(FarmPlot plot)
+    {
+        RequirePlot(plot,"xới đất");
+        if(!plot.StartTilling())throw new InvalidActionException("xới đất","Ô đất đang xới, đã sẵn sàng gieo hoặc đang có cây.");
+    }
+
+    // Gieo đúng cấu hình đã đăng ký và chỉ tiêu hao một hạt sau khi cây mới được kiểm tra.
+    public void Plant(FarmPlot plot,CropDefinition definition)
+    {
+        RequirePlot(plot,"gieo hạt");
+        if(!plot.CanPlant())throw new InvalidActionException("gieo hạt","Ô đất chưa sẵn sàng gieo.");
+        if(definition==null)throw new ArgumentNullException(nameof(definition));
         // Gieo và tải dùng đúng cấu hình đã đăng ký, tránh đổi thông số cây sau khi tải.
-        if(!_definitions.TryGetValue(definition.Type,out var registered) || !ReferenceEquals(definition,registered))return false;
+        if(!_definitions.TryGetValue(definition.Type,out var registered) || !ReferenceEquals(definition,registered))
+            throw new InvalidActionException("gieo hạt","Giống cây chưa được đăng ký cho nông trại.");
         ItemDefinition seed=_items.FindItem(definition.SeedItem);
-        if(seed==null || _items.FindItem(definition.ProductItem)==null || _inventory.GetQuantity(definition.SeedItem)<1)return false;
+        if(seed==null || _items.FindItem(definition.ProductItem)==null)throw new InvalidOperationException("Missing crop item configuration.");
+        int available=_inventory.GetQuantity(definition.SeedItem);
+        if(available<1)throw new InsufficientItemsException(definition.SeedItem,1,available);
         ICropCreator creator=_creators.Find(c=>c.CanCreate(definition));
-        if(creator==null)return false;
+        if(creator==null)throw new InvalidOperationException("Missing crop creator.");
         Crop crop=creator.CreateCrop(definition);
         // Kiểm tra cây trước khi trừ hạt. Creator lỗi không được làm mất hạt giống.
-        if(crop==null || crop.Owner!=null || crop.State!=CropState.Stage1 || crop.Definition!=definition)return false;
-        if(!_inventory.TryRemove(definition.SeedItem,1))return false;
+        if(crop==null || crop.Owner!=null || crop.State!=CropState.Stage1 || crop.Definition!=definition)
+            throw new InvalidOperationException("Invalid crop creator result.");
+        if(!_inventory.TryRemove(definition.SeedItem,1))
+            throw new InsufficientItemsException(definition.SeedItem,1,_inventory.GetQuantity(definition.SeedItem));
         if(!plot.Plant(crop))
         {
-            if(!_inventory.TryAdd(definition.SeedItem,1))throw new InvalidOperationException("Seed rollback failed.");
-            return false;
+            RequireRollback(_inventory.TryAdd(definition.SeedItem,1),"gieo hạt");
+            throw new InvalidActionException("gieo hạt","Ô đất không thể nhận cây mới.");
         }
-        return true;
     }
 
-    public bool Water(FarmPlot plot)
+    // Tưới cây đang phát triển; lượt tưới thứ năm vẫn làm cây chết theo luật.
+    public void Water(FarmPlot plot)
     {
-        if(_clock.IsStopped || !Owns(plot) || plot.CurrentCrop==null)return false;
-        bool result=plot.CurrentCrop.Water();
+        RequirePlot(plot,"tưới nước");
+        if(plot.CurrentCrop==null || !plot.CurrentCrop.Water())
+            throw new InvalidActionException("tưới nước","Ô đất không có cây đang phát triển.");
         RemoveDeadCrop(plot);
-        return result;
     }
 
-    public bool Fertilize(FarmPlot plot,ItemType fertilizerItem)
+    // Bón một lần trong đời cây; hoàn lại phân nếu cây từ chối sau khi đã lấy phân khỏi kho.
+    public void Fertilize(FarmPlot plot,ItemType fertilizerItem)
     {
-        if(_clock.IsStopped || !Owns(plot) || plot.CurrentCrop==null || !plot.CurrentCrop.CanFertilize()
-            || !_fertilizers.TryGetValue(fertilizerItem,out var fertilizer))return false;
+        RequirePlot(plot,"bón phân");
+        if(plot.CurrentCrop==null || !plot.CurrentCrop.CanFertilize())
+            throw new InvalidActionException("bón phân","Cây chưa thể bón hoặc đã được bón phân.");
+        if(!_fertilizers.TryGetValue(fertilizerItem,out var fertilizer))
+            throw new InvalidActionException("bón phân","Vật phẩm không phải loại phân được hỗ trợ.");
         ItemDefinition item=_items.FindItem(fertilizerItem);
-        if(item==null || !_inventory.TryRemove(fertilizerItem,fertilizer.RequiredQuantity))return false;
-        if(plot.CurrentCrop.Fertilize(fertilizer))return true;
+        if(item==null)throw new InvalidOperationException("Missing fertilizer item configuration.");
+        if(!_inventory.TryRemove(fertilizerItem,fertilizer.RequiredQuantity))
+            throw new InsufficientItemsException(fertilizerItem,fertilizer.RequiredQuantity,_inventory.GetQuantity(fertilizerItem));
+        if(plot.CurrentCrop.Fertilize(fertilizer))return;
         // Nếu bón không thành công thì hoàn lại đúng số lượng phân đã trừ.
-        if(!_inventory.TryAdd(fertilizerItem,fertilizer.RequiredQuantity))throw new InvalidOperationException("Fertilizer rollback failed.");
-        return false;
+        RequireRollback(_inventory.TryAdd(fertilizerItem,fertilizer.RequiredQuantity),"bón phân");
+        throw new InvalidActionException("bón phân","Cây không thể nhận loại phân này.");
     }
 
-    public bool Harvest(FarmPlot plot)
+    // Nhập đủ sản lượng đã chốt rồi mới thu cây; thiếu chỗ kho giữ nguyên cây và sản lượng.
+    public void Harvest(FarmPlot plot)
     {
-        if(_clock.IsStopped || !Owns(plot) || plot.CurrentCrop==null || !plot.CurrentCrop.CanHarvest())return false;
+        RequirePlot(plot,"thu hoạch");
+        if(plot.CurrentCrop==null || !plot.CurrentCrop.CanHarvest())
+            throw new InvalidActionException("thu hoạch","Ô đất không có cây chín.");
         Crop crop=plot.CurrentCrop;
         ItemDefinition item=_items.FindItem(crop.Definition.ProductItem);
-        if(item==null)return false;
+        if(item==null)throw new InvalidOperationException("Missing crop product configuration.");
         // Chỉ lấy kết quả làm tròn một lần; kiểm tra kho và cộng kho dùng cùng con số.
         int amount=crop.CalculateYield();
-        if(!_inventory.CanAdd(crop.Definition.ProductItem,amount) || !_inventory.TryAdd(crop.Definition.ProductItem,amount))return false;
+        if(!_inventory.CanAdd(crop.Definition.ProductItem,amount) || !_inventory.TryAdd(crop.Definition.ProductItem,amount))
+            throw new InventoryFullException(crop.Definition.ProductItem,amount,_inventory.GetRemainingCapacity(crop.Definition.ProductItem));
         if(!crop.Harvest())
         {
-            if(!_inventory.TryRemove(crop.Definition.ProductItem,amount))throw new InvalidOperationException("Harvest rollback failed.");
-            return false;
+            RequireRollback(_inventory.TryRemove(crop.Definition.ProductItem,amount),"thu hoạch cây");
+            throw new InvalidActionException("thu hoạch","Cây không thể hoàn tất lượt thu.");
         }
         if(crop.State==CropState.Harvested)plot.RemoveCrop(ResidueType.CropRemains);
-        return true;
+    }
+
+    // Dừng ván trước khi báo lỗi nghiêm trọng nếu giao dịch không thể hoàn nguyên.
+    private void RequireRollback(bool restored,string action)
+    {
+        if(restored)return;
+        _clock.Stop();
+        throw new TransactionRollbackException(action);
     }
 
     // GameClock truyền giờ game tới Model; không nhân tốc độ hoặc đổi sang giây lần nữa.

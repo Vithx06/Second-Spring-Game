@@ -51,8 +51,11 @@ public sealed class MainHouseFacade
     public int GetSpeedMultiplier() => _clock.SpeedMultiplier;
 
     // Đổi tốc độ khi ván còn hoạt động; GameClock chỉ chấp nhận các mức x1, x2 và x5.
-    public bool SetSpeed(int multiplier) =>
-        _winCondition.Status == GameStatus.Playing && !_clock.IsStopped && _clock.SetSpeed(multiplier);
+    public void SetSpeed(int multiplier)
+    {
+        if (_winCondition.Status != GameStatus.Playing || _clock.IsStopped) throw new GameNotRunningException("đổi tốc độ");
+        if (!_clock.SetSpeed(multiplier)) throw new InvalidActionException("đổi tốc độ", "Chỉ hỗ trợ các mức x1, x2 và x5.");
+    }
 
     // Yêu cầu lưu thủ công; UI xác nhận ghi đè trước khi gọi, SaveManager kiểm tra điều kiện của ván.
     public bool SaveGame() => _saveManager.SaveGame();

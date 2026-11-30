@@ -87,20 +87,51 @@ public sealed class PlantSystemController : MonoBehaviour
     public bool Work(FarmPlotController plot,PlantTool tool)
     {
         if(Clock.IsStopped || Array.IndexOf(_plots,plot)<0)return false;
-        bool success;
-        switch(tool)
+        try
         {
-            case PlantTool.Hoe:success=Farming.Till(plot.Model);break;
-            case PlantTool.Sow:success=Farming.Plant(plot.Model,Crops.First(c=>c.Type==SelectedCrop));break;
-            case PlantTool.Water:success=Farming.Water(plot.Model);break;
-            case PlantTool.Harvest:success=Farming.Harvest(plot.Model);break;
-            case PlantTool.YieldFertilizer:success=Farming.Fertilize(plot.Model,ItemType.YieldBoostFertilizer);break;
-            case PlantTool.GrowthFertilizer:success=Farming.Fertilize(plot.Model,ItemType.GrowthBoostFertilizer);break;
-            default:return false;
+            switch(tool)
+            {
+                case PlantTool.Hoe:Farming.Till(plot.Model);break;
+                case PlantTool.Sow:Farming.Plant(plot.Model,Crops.First(c=>c.Type==SelectedCrop));break;
+                case PlantTool.Water:Farming.Water(plot.Model);break;
+                case PlantTool.Harvest:Farming.Harvest(plot.Model);break;
+                case PlantTool.YieldFertilizer:Farming.Fertilize(plot.Model,ItemType.YieldBoostFertilizer);break;
+                case PlantTool.GrowthFertilizer:Farming.Fertilize(plot.Model,ItemType.GrowthBoostFertilizer);break;
+                default:return false;
+            }
+            // Model hoàn tất lệnh mà không ném lỗi nghĩa là thao tác đã thành công.
+            Notice=plot.name+" · Đã thực hiện.";
+            return true;
         }
-        // Controller chỉ thông báo kết quả. Luật và việc trừ/cộng kho nằm trong FarmingService.
-        Notice=plot.name+" · "+(success?"Đã thực hiện.":"Chưa đủ điều kiện hoặc thiếu vật phẩm.");
-        return success;
+        catch(BusinessException error)
+        {
+            Notice=plot.name+" · "+DescribeBusinessError(error);
+            return false;
+        }
+        catch(TransactionRollbackException error)
+        {
+            // Không tiếp tục thao tác khi Model không thể bảo toàn dữ liệu sau lỗi.
+            Clock.Stop();
+            Notice="Không thể khôi phục giao dịch. Ván đã dừng; hãy tải lại bản lưu.";
+            Debug.LogException(error,this);
+            return false;
+        }
+    }
+
+    // Dùng tên hiển thị trong catalog thay cho tên enum khi thông báo lỗi vật phẩm.
+    private string DescribeBusinessError(BusinessException error)
+    {
+        if(error is InsufficientItemsException missing)
+        {
+            string item=Catalog.FindItem(missing.ItemType)?.Name??"vật phẩm";
+            return $"Không đủ {item}: cần {missing.RequiredQuantity}, hiện có {missing.AvailableQuantity}.";
+        }
+        if(error is InventoryFullException full)
+        {
+            string item=Catalog.FindItem(full.ItemType)?.Name??"vật phẩm";
+            return $"Kho không đủ chỗ cho {full.RequestedQuantity} {item}; còn chứa được {full.RemainingCapacity}.";
+        }
+        return error.Message;
     }
     public void CloseTools() { Selected=null;ActiveTool=null; }
     public void OpenWarehouse(bool open) { WarehouseOpen=open;_hasPointer=false; }
@@ -130,6 +161,7 @@ public sealed class PlantSystemController : MonoBehaviour
                     var plot=collider.GetComponent<FarmPlotController>();
                     if(!plot || Array.IndexOf(_plots,plot)<0 || !_visited.Add(plot))continue;
                     Select(plot);if(ActiveTool.HasValue)Work(plot,ActiveTool.Value);
+                    if(Clock.IsStopped)return;
                 }
         _lastPointer=point;_hasPointer=true;
     }

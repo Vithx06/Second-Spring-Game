@@ -49,62 +49,60 @@ public sealed class ShopFacade : IGameTimeListener
         return price.HasValue ? Total(price.Value, quantity) : null;
     }
 
-    public TradeResult Buy(ItemType itemType, int quantity)
+    // Mua đủ số hàng yêu cầu; báo rõ lỗi nghiệp vụ trước khi đổi kho và ví.
+    public void Buy(ItemType itemType, int quantity)
     {
-        if (!BeginTrade()) return TradeResult.TransactionFailed;
+        BeginTrade("mua hàng");
         try
         {
-            if (quantity <= 0) return TradeResult.InvalidQuantity;
+            if (quantity <= 0) throw new InvalidQuantityException(quantity);
             var offer = _catalog.FindOffer(itemType);
-            if (offer == null) return TradeResult.OfferNotFound;
-            if (!offer.CanBuy) return TradeResult.NotBuyable;
+            if (offer == null) throw new OfferNotFoundException(itemType);
+            if (!offer.CanBuy) throw new TradeNotAllowedException(itemType, isBuying: true);
             var total = Total(offer.BuyPrice, quantity);
-            if (!total.HasValue) return TradeResult.TransactionFailed;
-            if (!_wallet.CanAfford(total.Value)) return TradeResult.NotEnoughMoney;
-            if (!_inventory.CanAdd(itemType, quantity)) return TradeResult.InventoryFull;
-            if (!_inventory.TryAdd(itemType, quantity)) return TradeResult.TransactionFailed;
+            if (!total.HasValue) throw new InvalidQuantityException(quantity);
+            if (!_wallet.CanAfford(total.Value)) throw new InsufficientMoneyException(total.Value, _wallet.Balance);
+            if (!_inventory.CanAdd(itemType, quantity) || !_inventory.TryAdd(itemType, quantity))
+                throw new InventoryFullException(itemType, quantity, _inventory.GetRemainingCapacity(itemType));
             // Đổi kho trước, ví sau: khi BalanceChanged phát ra, người đọc thấy giao dịch đầy đủ.
-            if (_wallet.TrySpend(total.Value)) return TradeResult.Success;
-            RequireRollback(_inventory.TryRemove(itemType, quantity));
-            return TradeResult.TransactionFailed;
+            if (_wallet.TrySpend(total.Value)) return;
+            RequireRollback(_inventory.TryRemove(itemType, quantity), "mua hàng");
+            throw new InvalidActionException("mua hàng", "Ví không thể hoàn tất thanh toán.");
         }
         finally { _trading = false; }
     }
 
-    public TradeResult Sell(ItemType itemType, int quantity)
+    // Bán trọn số hàng và chỉ cộng tiền sau khi lấy hàng khỏi kho; hoàn lại hàng nếu ví từ chối.
+    public void Sell(ItemType itemType, int quantity)
     {
-        if (!BeginTrade()) return TradeResult.TransactionFailed;
+        BeginTrade("bán hàng");
         try
         {
-            if (quantity <= 0) return TradeResult.InvalidQuantity;
+            if (quantity <= 0) throw new InvalidQuantityException(quantity);
             var offer = _catalog.FindOffer(itemType);
-            if (offer == null) return TradeResult.OfferNotFound;
-            if (!offer.CanSell) return TradeResult.NotSellable;
+            if (offer == null) throw new OfferNotFoundException(itemType);
+            if (!offer.CanSell) throw new TradeNotAllowedException(itemType, isBuying: false);
             var total = Total(offer.SellPrice, quantity);
-            if (!total.HasValue || total.Value > int.MaxValue - _wallet.Balance)
-                return TradeResult.TransactionFailed;
-            if (_inventory.GetQuantity(itemType) < quantity) return TradeResult.NotEnoughItems;
-            if (!_inventory.TryRemove(itemType, quantity)) return TradeResult.TransactionFailed;
-            if (_wallet.TryEarn(total.Value)) return TradeResult.Success;
-            RequireRollback(_inventory.TryAdd(itemType, quantity));
-            return TradeResult.TransactionFailed;
+            if (!total.HasValue) throw new InvalidQuantityException(quantity);
+            if (total.Value > int.MaxValue - _wallet.Balance)
+                throw new InvalidActionException("bán hàng", "Số dư sau giao dịch vượt giới hạn lưu trữ.");
+            if (!_inventory.TryRemove(itemType, quantity))
+                throw new InsufficientItemsException(itemType, quantity, _inventory.GetQuantity(itemType));
+            if (_wallet.TryEarn(total.Value)) return;
+            RequireRollback(_inventory.TryAdd(itemType, quantity), "bán hàng");
+            throw new InvalidActionException("bán hàng", "Ví không thể nhận tiền bán hàng.");
         }
         finally { _trading = false; }
     }
 
     // Chuyển yêu cầu mua con giống sang AnimalPurchaseService sau khi kiểm tra giao dịch tại chợ.
-    public TradeResult BuyAnimal(AnimalType type, int quantity)
+    public void BuyAnimal(AnimalType type, int quantity)
     {
-        if (!BeginTrade()) return TradeResult.TransactionFailed;
+        BeginTrade("mua vật nuôi");
         try
         {
-            if (quantity <= 0) return TradeResult.InvalidQuantity;
-            if (!_catalog.GetAnimalPrice(type).HasValue) return TradeResult.OfferNotFound;
-            var total = GetAnimalBuyTotal(type, quantity);
-            if (!total.HasValue) return TradeResult.TransactionFailed;
-            if (!_wallet.CanAfford(total.Value)) return TradeResult.NotEnoughMoney;
             // Service xử lý cả tiền và đàn; ShopFacade không trừ tiền lần nữa hoặc thêm con giống vào kho.
-            return _animalPurchaseService.BuyAnimal(type, quantity);
+            _animalPurchaseService.BuyAnimal(type, quantity);
         }
         finally { _trading = false; }
     }
@@ -127,29 +125,30 @@ public sealed class ShopFacade : IGameTimeListener
         _currentOrder = new DailyOrder(day, offer.Item.Type, reward.Value);
     }
 
-    public TradeResult CompleteDailyOrder()
+    // Giao đủ đơn một lần; lỗi thanh toán phải hoàn lại cả hàng và trạng thái đơn.
+    public void CompleteDailyOrder()
     {
-        if (!BeginTrade()) return TradeResult.TransactionFailed;
+        BeginTrade("giao đơn hàng");
         try
         {
             var order = _currentOrder;
             if (order == null || order.Day != _clock.Day || order.IsCompleted)
-                return TradeResult.OrderUnavailable;
+                throw new DailyOrderUnavailableException("Đơn không tồn tại, đã giao hoặc đã hết hạn.");
             var offer = _catalog.FindOffer(order.ItemType);
             if (offer == null || !offer.CanSell
                 || Total(offer.SellPrice, 2 * order.RequiredQuantity) != order.RewardAmount)
-                return TradeResult.OrderUnavailable;
-            if (_inventory.GetQuantity(order.ItemType) < order.RequiredQuantity)
-                return TradeResult.NotEnoughItems;
-            if (order.RewardAmount > int.MaxValue - _wallet.Balance) return TradeResult.TransactionFailed;
-            if (!_inventory.TryRemove(order.ItemType, order.RequiredQuantity)) return TradeResult.TransactionFailed;
+                throw new DailyOrderUnavailableException("Nội dung đơn không còn phù hợp với danh mục chợ.");
+            if (order.RewardAmount > int.MaxValue - _wallet.Balance)
+                throw new InvalidActionException("giao đơn hàng", "Số dư sau khi nhận thưởng vượt giới hạn lưu trữ.");
+            if (!_inventory.TryRemove(order.ItemType, order.RequiredQuantity))
+                throw new InsufficientItemsException(order.ItemType, order.RequiredQuantity, _inventory.GetQuantity(order.ItemType));
             // Đánh dấu trước khi phát thay đổi số dư để không thể nhận thưởng lặp từ callback.
             var before = order.CaptureState();
             order.MarkCompleted();
-            if (_wallet.TryEarn(order.RewardAmount)) return TradeResult.Success;
+            if (_wallet.TryEarn(order.RewardAmount)) return;
             order.RestoreState(before);
-            RequireRollback(_inventory.TryAdd(order.ItemType, order.RequiredQuantity));
-            return TradeResult.TransactionFailed;
+            RequireRollback(_inventory.TryAdd(order.ItemType, order.RequiredQuantity), "giao đơn hàng");
+            throw new InvalidActionException("giao đơn hàng", "Ví không thể nhận tiền thưởng.");
         }
         finally { _trading = false; }
     }
@@ -184,11 +183,12 @@ public sealed class ShopFacade : IGameTimeListener
         return restored;
     }
 
-    private bool BeginTrade()
+    // Chặn giao dịch sau khi ván dừng và giao dịch lồng nhau từ callback thay đổi số dư.
+    private void BeginTrade(string action)
     {
-        if (_trading || _clock.IsStopped) return false;
+        if (_clock.IsStopped) throw new GameNotRunningException(action);
+        if (_trading) throw new InvalidActionException(action, "Một giao dịch khác đang được xử lý.");
         _trading = true;
-        return true;
     }
 
     private static int? Total(int price, int quantity)
@@ -198,8 +198,11 @@ public sealed class ShopFacade : IGameTimeListener
         return total > 0 && total <= int.MaxValue ? (int?)total : null;
     }
 
-    private static void RequireRollback(bool restored)
+    // Không cho nghiệp vụ chạy tiếp nếu kho và ví không thể được hoàn nguyên đồng bộ.
+    private void RequireRollback(bool restored, string operation)
     {
-        if (!restored) throw new InvalidOperationException("Trade rollback failed: shared model contract violated.");
+        if (restored) return;
+        _clock.Stop();
+        throw new TransactionRollbackException(operation);
     }
 }

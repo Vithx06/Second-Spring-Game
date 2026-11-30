@@ -52,25 +52,27 @@ public sealed class MinigameManager : IGameTimeListener
     // Từ chối lời mời hiện tại mà không thay mốc giờ đã xử lý hoặc phần thưởng chờ nhận.
     public void DeclineInvitation()
     {
-        if (!_clock.IsStopped) _currentInvitation = null;
+        if (_clock.IsStopped) throw new GameNotRunningException("từ chối minigame");
+        _currentInvitation = null;
     }
 
     // Chỉ bắt đầu đúng trò đang được mời và không mở hai lượt đồng thời.
-    public bool StartSelected(MinigameType type)
+    public void StartSelected(MinigameType type)
     {
-        if (_clock.IsStopped || _activeMinigame != null || _currentInvitation != type) return false;
+        if (_clock.IsStopped) throw new GameNotRunningException("bắt đầu minigame");
+        if (_activeMinigame != null) throw new MinigameUnavailableException(type, "Một lượt minigame khác đang diễn ra.");
+        if (_currentInvitation != type) throw new MinigameUnavailableException(type, "Không có lời mời phù hợp hoặc lời mời đã hết hạn.");
         Minigame game;
         switch (type)
         {
             case MinigameType.GrassCutting: game = new GrassCuttingMinigame(_random); break;
             case MinigameType.WhackAMole: game = new WhackAMoleMinigame(_random); break;
-            default: return false;
+            default: throw new MinigameUnavailableException(type, "Loại minigame không được hỗ trợ.");
         }
         game.StartGame();
         _activeMinigame = game;
         _currentInvitation = null;
         LastResult = null;
-        return true;
     }
 
     // Cập nhật lượt bằng giây thực; thu kết quả ngay khi lượt kết thúc do thời gian hoặc mất mạng.
@@ -93,14 +95,16 @@ public sealed class MinigameManager : IGameTimeListener
     }
 
     // Nhận tối đa phần kho còn chứa của một loại thưởng, giữ phần dư để nhận ở lần sau.
-    public bool ClaimReward(ItemType itemType)
+    public void ClaimReward(ItemType itemType)
     {
-        if (_clock.IsStopped || !_pendingRewards.TryGetValue(itemType, out int pending)) return false;
+        if (_clock.IsStopped) throw new GameNotRunningException("nhận thưởng minigame");
+        if (!_pendingRewards.TryGetValue(itemType, out int pending))
+            throw new InvalidActionException("nhận thưởng minigame", "Không có phần thưởng loại này đang chờ nhận.");
         int quantity = Math.Min(pending, _inventory.GetRemainingCapacity(itemType));
-        if (quantity <= 0 || !_inventory.TryAdd(itemType, quantity)) return false;
+        if (quantity <= 0 || !_inventory.TryAdd(itemType, quantity))
+            throw new InventoryFullException(itemType, pending, _inventory.GetRemainingCapacity(itemType));
         if (quantity == pending) _pendingRewards.Remove(itemType);
         else _pendingRewards[itemType] = pending - quantity;
-        return true;
     }
 
     // Ghi nhận một kết quả duy nhất; chỉ cộng thưởng khi thắng và không tự chuyển thưởng vào kho.
