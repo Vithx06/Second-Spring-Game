@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Ảnh chụp toàn ván; không giữ tham chiếu tới entity đang chơi và không tính thời gian ngoài game.
+// Ảnh chụp toàn ván; không giữ tham chiếu tới thực thể đang chơi và không tính thời gian ngoài trò chơi.
 [Serializable]
 public sealed class SaveGame
 {

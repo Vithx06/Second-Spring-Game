@@ -36,7 +36,7 @@ public sealed class WhackAMoleMinigame : Minigame
         _targetRemainingSeconds = 0;
     }
 
-    // Đi qua từng mốc sinh/hết hạn trong frame để thời gian cập nhật dài không bỏ sót lần mất mạng.
+    // Đi qua từng mốc sinh/hết hạn trong khoảng cập nhật để thời gian cập nhật dài không bỏ sót lần mất mạng.
     protected override void PlayCore(float realDeltaSeconds)
     {
         float remaining = realDeltaSeconds;

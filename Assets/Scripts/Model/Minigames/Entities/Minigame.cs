@@ -1,6 +1,6 @@
 using System;
 
-// Template Method: lớp cha giữ vòng đời, lớp con chỉ cài luật chơi và cách chọn thưởng.
+// Mẫu phương thức khuôn: lớp cha giữ vòng đời, lớp con chỉ cài luật chơi và cách chọn thưởng.
 public abstract class Minigame
 {
     private readonly float _durationSeconds = 30;
@@ -30,7 +30,7 @@ public abstract class Minigame
         if (float.IsNaN(realDeltaSeconds) || float.IsInfinity(realDeltaSeconds) || realDeltaSeconds < 0)
             throw new ArgumentOutOfRangeException(nameof(realDeltaSeconds));
         if (_status != MinigameStatus.Running || realDeltaSeconds == 0) return;
-        // Frame dài chỉ được xử lý phần thời gian còn lại, không sinh mục tiêu sau giây thứ 30.
+        // Khoảng cập nhật dài chỉ được xử lý phần thời gian còn lại, không sinh mục tiêu sau giây thứ 30.
         float elapsed = Math.Min(realDeltaSeconds, _remainingSeconds);
         _remainingSeconds = Math.Max(0, _remainingSeconds - elapsed);
         PlayCore(elapsed);
@@ -55,7 +55,7 @@ public abstract class Minigame
         if (status != MinigameStatus.Running && status != MinigameStatus.Won && status != MinigameStatus.Lost)
             throw new InvalidOperationException("A running minigame must evaluate to running, won or lost.");
         if (_lives == 0) status = MinigameStatus.Lost;
-        // Đạt mục tiêu trong phần thời gian hợp lệ của frame cuối vẫn được tính thắng.
+        // Đạt mục tiêu trong phần thời gian hợp lệ của khoảng cập nhật cuối vẫn được tính thắng.
         else if (_remainingSeconds == 0 && status == MinigameStatus.Running) status = MinigameStatus.Lost;
         if (status == MinigameStatus.Running) return;
         var result = status == MinigameStatus.Won ? BuildReward() : new MinigameResult(false, null, 0);
@@ -77,7 +77,7 @@ public abstract class Minigame
     // Khởi tạo bàn chơi và các bộ đếm riêng trước khi lượt chuyển sang Running.
     protected abstract void Setup();
 
-    // Cập nhật mục tiêu và sự kiện nội bộ theo phần giây thực hợp lệ của frame.
+    // Cập nhật mục tiêu và sự kiện nội bộ theo phần giây thực hợp lệ của khoảng cập nhật.
     protected abstract void PlayCore(float realDeltaSeconds);
 
     // Xử lý ô và thao tác đầu vào; lớp con kiểm tra giới hạn ô theo kích thước bàn của mình.
