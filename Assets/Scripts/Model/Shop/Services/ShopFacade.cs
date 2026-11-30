@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Facade điều phối kho, ví và đơn hàng. Controller sau này chỉ cần gửi yêu cầu tới đây.
+// Facade điều phối kho, ví, mua vật nuôi và đơn hàng. Controller sau này chỉ cần gửi yêu cầu tới đây.
 public sealed class ShopFacade : IGameTimeListener
 {
     private readonly IInventory _inventory;
@@ -9,20 +9,18 @@ public sealed class ShopFacade : IGameTimeListener
     private readonly ShopCatalog _catalog;
     private readonly GameClock _clock;
     private readonly Func<int, int> _chooseOrderIndex;
-    private readonly Func<AnimalType, int, TradeResult> _buyAnimal;
+    private readonly AnimalPurchaseService _animalPurchaseService;
     private DailyOrder _currentOrder;
     private bool _trading;
 
     public ShopFacade(IInventory inventory, IWallet wallet, ShopCatalog catalog, GameClock clock,
-        Func<AnimalType, int, TradeResult> buyAnimal = null, Func<int, int> chooseOrderIndex = null)
+        AnimalPurchaseService animalPurchaseService, Func<int, int> chooseOrderIndex = null)
     {
         _inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
         _wallet = wallet ?? throw new ArgumentNullException(nameof(wallet));
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _clock = clock ?? throw new ArgumentNullException(nameof(clock));
-        // Điểm nối với AnimalPurchaseService.BuyAnimal của Vinh khi Model chăn nuôi hoàn tất.
-        // Dịch vụ đó chịu trách nhiệm cả tiền và đàn; ShopFacade không trừ tiền lần nữa.
-        _buyAnimal = buyAnimal;
+        _animalPurchaseService = animalPurchaseService ?? throw new ArgumentNullException(nameof(animalPurchaseService));
         var random = new Random();
         _chooseOrderIndex = chooseOrderIndex ?? random.Next;
         GenerateDailyOrder(clock.Day);
@@ -94,6 +92,7 @@ public sealed class ShopFacade : IGameTimeListener
         finally { _trading = false; }
     }
 
+    // Chuyển yêu cầu mua con giống sang AnimalPurchaseService sau khi kiểm tra giao dịch tại chợ.
     public TradeResult BuyAnimal(AnimalType type, int quantity)
     {
         if (!BeginTrade()) return TradeResult.TransactionFailed;
@@ -104,8 +103,8 @@ public sealed class ShopFacade : IGameTimeListener
             var total = GetAnimalBuyTotal(type, quantity);
             if (!total.HasValue) return TradeResult.TransactionFailed;
             if (!_wallet.CanAfford(total.Value)) return TradeResult.NotEnoughMoney;
-            // Chưa nối dịch vụ nuôi thì từ chối, tuyệt đối không mua con giống vào kho.
-            return _buyAnimal != null ? _buyAnimal(type, quantity) : TradeResult.TransactionFailed;
+            // Service xử lý cả tiền và đàn; ShopFacade không trừ tiền lần nữa hoặc thêm con giống vào kho.
+            return _animalPurchaseService.BuyAnimal(type, quantity);
         }
         finally { _trading = false; }
     }
