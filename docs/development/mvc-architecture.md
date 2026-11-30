@@ -112,4 +112,6 @@ Assets/Tests/
 - **Integration:** kiểm tra các Model phối hợp, ví dụ mua vật nuôi thay đổi đúng ví và chuồng, hoặc lưu/tải giữ đúng trạng thái cây, đàn và đơn hàng.
 - **System:** kiểm tra luồng chơi hoàn chỉnh trên scene chính, gồm thao tác, hiển thị, thời gian và kết thúc ván.
 
-Các thư mục trên hiện mới được chuẩn bị, chưa có bộ kiểm thử Unity trong đó. Kiểm tra logic C# cần được bổ sung bằng chạy Unity để xác nhận scene, Inspector và thao tác thực tế.
+Bộ test được đưa lên repository hiện gồm 10 Unit Test và 10 Integration Test của Vinh. Hai assembly kiểm thử chạy ở Edit Mode, tham chiếu `SecondSpring.Runtime` và dùng NUnit có sẵn của Unity. Mở **Window > General > Test Runner**, chọn **EditMode** để chạy; có thể lọc theo category `Vinh`, `Unit` hoặc `Integration`.
+
+`System/` chưa có bài kiểm thử. Các test Model cần được bổ sung bằng kiểm tra scene, Inspector và thao tác thực tế trong Unity.

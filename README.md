@@ -16,7 +16,7 @@ Dự án đang phát triển theo đặc tả v3. Scene chính là `Assets/Scene
 
 Các phân hệ còn lại đã có khung thư mục và file trong Model để triển khai tiếp. Game chưa có luồng chơi hoàn chỉnh từ mua giống đến bán sản phẩm; kho khởi đầu trống và chợ chưa được nối vào scene chính. Lưu/tải toàn bộ ván cũng chưa hoàn thành.
 
-Các bản prototype được giữ riêng để tham khảo và thử nghiệm. Chức năng chạy được trong prototype không đồng nghĩa với việc đã được tích hợp vào game chính. Hiện chưa có bộ kiểm thử tự động trong `Assets/Tests`.
+Các bản prototype được giữ riêng để tham khảo và thử nghiệm. Chức năng chạy được trong prototype không đồng nghĩa với việc đã được tích hợp vào game chính. `Assets/Tests` trên repository hiện có 10 Unit Test và 10 Integration Test của Vinh cho Model, chạy bằng NUnit ở Edit Mode.
 
 ## Mở và chạy dự án
 
@@ -69,7 +69,7 @@ Second-Spring-Game/
 │   │   │   └── Time/
 │   │   └── Views/                # Các file View và helper hiển thị
 │   ├── Settings/                 # Cấu hình đồ họa, input và build của Unity
-│   └── Tests/                    # Khung kiểm thử, chưa có test
+│   └── Tests/                    # Unit và Integration dùng NUnit; System chưa có test
 │       ├── Unit/
 │       ├── Integration/
 │       └── System/
