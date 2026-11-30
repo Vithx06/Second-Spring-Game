@@ -1,6 +1,6 @@
 using System;
 
-public sealed partial class ItemDefinition
+public sealed class ItemDefinition
 {
     public ItemType Type { get; }
     public string Name { get; }

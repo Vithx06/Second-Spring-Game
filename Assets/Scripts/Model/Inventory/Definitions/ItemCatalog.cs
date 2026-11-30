@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-public sealed partial class ItemCatalog : IItemCatalog
+public sealed class ItemCatalog : IItemCatalog
 {
     private readonly Dictionary<ItemType,ItemDefinition> _items=new Dictionary<ItemType,ItemDefinition>();
     public ItemCatalog(IEnumerable<ItemDefinition> items)

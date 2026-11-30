@@ -270,7 +270,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
 --- !u!1 &364981754
 GameObject:
   m_ObjectHideFlags: 0

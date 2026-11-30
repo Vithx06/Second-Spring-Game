@@ -1517,7 +1517,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a2e0af8aaa057e4d9a18574c06210fd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinhPrototypeView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::VinhPrototypeView
   mapCamera: {fileID: 1984318513}
   house: {fileID: 626585556}
   pond: {fileID: 806607352}
@@ -2635,7 +2635,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 69edc2df3e5d40b4966983ad9a8c7a37, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VuFarmMapView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::VuFarmMapView
 --- !u!4 &1862502264
 Transform:
   m_ObjectHideFlags: 0
@@ -3080,7 +3080,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 01"
   _realSecondsPerDay: 300
@@ -3243,7 +3243,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 02"
   _realSecondsPerDay: 300
@@ -3406,7 +3406,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 03"
   _realSecondsPerDay: 300
@@ -3569,7 +3569,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 04"
   _realSecondsPerDay: 300
@@ -3732,7 +3732,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 05"
   _realSecondsPerDay: 300
@@ -3895,7 +3895,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 06"
   _realSecondsPerDay: 300
@@ -4058,7 +4058,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 07"
   _realSecondsPerDay: 300
@@ -4221,7 +4221,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 08"
   _realSecondsPerDay: 300
@@ -4384,7 +4384,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 09"
   _realSecondsPerDay: 300
@@ -4547,7 +4547,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 10"
   _realSecondsPerDay: 300
@@ -4710,7 +4710,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 11"
   _realSecondsPerDay: 300
@@ -4873,7 +4873,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 12"
   _realSecondsPerDay: 300
@@ -5036,7 +5036,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 13"
   _realSecondsPerDay: 300
@@ -5199,7 +5199,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 14"
   _realSecondsPerDay: 300
@@ -5362,7 +5362,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 15"
   _realSecondsPerDay: 300
@@ -5525,7 +5525,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 16"
   _realSecondsPerDay: 300
@@ -5688,7 +5688,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 17"
   _realSecondsPerDay: 300
@@ -5851,7 +5851,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 18"
   _realSecondsPerDay: 300
@@ -6014,7 +6014,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 19"
   _realSecondsPerDay: 300
@@ -6177,7 +6177,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 20"
   _realSecondsPerDay: 300
@@ -6340,7 +6340,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 21"
   _realSecondsPerDay: 300
@@ -6503,7 +6503,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 22"
   _realSecondsPerDay: 300
@@ -6666,7 +6666,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 23"
   _realSecondsPerDay: 300
@@ -6829,7 +6829,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 24"
   _realSecondsPerDay: 300
@@ -6992,7 +6992,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 25"
   _realSecondsPerDay: 300
@@ -7155,7 +7155,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 26"
   _realSecondsPerDay: 300
@@ -7318,7 +7318,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 27"
   _realSecondsPerDay: 300
@@ -7481,7 +7481,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 28"
   _realSecondsPerDay: 300
@@ -7644,7 +7644,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 29"
   _realSecondsPerDay: 300
@@ -7807,7 +7807,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 30"
   _realSecondsPerDay: 300
@@ -7970,7 +7970,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 31"
   _realSecondsPerDay: 300
@@ -8133,7 +8133,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 32"
   _realSecondsPerDay: 300
@@ -8296,7 +8296,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 33"
   _realSecondsPerDay: 300
@@ -8459,7 +8459,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 34"
   _realSecondsPerDay: 300
@@ -8622,7 +8622,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3ba978c2c49df49a36e0d67eeb7576, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::FarmPlotView
   _mapMode: 1
   _mapPlotName: "Ô đất 35"
   _realSecondsPerDay: 300

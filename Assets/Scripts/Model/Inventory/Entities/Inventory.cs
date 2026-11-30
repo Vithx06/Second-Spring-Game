@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-public partial class Inventory : IInventory,IItemCatalog
+public class Inventory : IInventory,IItemCatalog
 {
     private readonly Dictionary<ItemType,int> _items=new Dictionary<ItemType,int>();
     private readonly IItemCatalog _catalog;

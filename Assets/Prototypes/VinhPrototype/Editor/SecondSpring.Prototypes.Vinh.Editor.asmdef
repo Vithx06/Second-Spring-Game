@@ -1,0 +1,10 @@
+{
+  "name": "SecondSpring.Prototypes.Vinh.Editor",
+  "references": [
+    "SecondSpring.Prototypes"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false
+}

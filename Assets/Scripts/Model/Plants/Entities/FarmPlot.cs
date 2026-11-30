@@ -1,4 +1,4 @@
-public partial class FarmPlot
+public class FarmPlot
 {
     private readonly int _id;
     private FarmPlotStatus _status;

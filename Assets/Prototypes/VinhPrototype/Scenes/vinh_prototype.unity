@@ -1517,7 +1517,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a2e0af8aaa057e4d9a18574c06210fd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinhPrototypeView
+  m_EditorClassIdentifier: SecondSpring.Prototypes::VinhPrototypeView
   mapCamera: {fileID: 1984318513}
   house: {fileID: 626585556}
   pond: {fileID: 806607352}

@@ -1,6 +1,6 @@
 using System;
 
-public sealed partial class CropDefinition
+public sealed class CropDefinition
 {
     // Enum xác định loại cây; Name chỉ dùng để hiển thị tiếng Việt.
     public CropType Type { get; }
