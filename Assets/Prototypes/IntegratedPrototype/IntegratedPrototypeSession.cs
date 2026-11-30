@@ -1,8 +1,12 @@
+using DemoAnimal = SecondSpring.IntegratedPrototype.Legacy.Animal;
+using DemoMinigameType = SecondSpring.IntegratedPrototype.LegacyGames.MinigameType;
+using DemoMinigameManager = SecondSpring.IntegratedPrototype.LegacyGames.MinigameManager;
+using DemoMoleGame = SecondSpring.IntegratedPrototype.LegacyGames.WhackAMoleMinigame;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SecondSpring.Minigames;
-using SecondSpring.Prototype;
+using SecondSpring.IntegratedPrototype.LegacyGames;
+using SecondSpring.IntegratedPrototype.Legacy;
 
 namespace SecondSpring.IntegratedPrototype
 {
@@ -10,56 +14,63 @@ namespace SecondSpring.IntegratedPrototype
 
     internal sealed class IntegratedPrototypeSession
     {
-        internal const string YieldFertilizer = "fertilizer.yield";
-        internal const string GrowthFertilizer = "fertilizer.growth";
+        internal const ItemType YieldFertilizer = ItemType.YieldBoostFertilizer;
+        internal const ItemType GrowthFertilizer = ItemType.GrowthBoostFertilizer;
         internal static readonly string[] Pens = { "Chuồng gà", "Chuồng vịt", "Chuồng lợn", "Chuồng bò", "Ao cá" };
         internal static readonly string[] Animals = { "Gà", "Vịt", "Lợn", "Bò", "Cá rô", "Cá chép", "Cá tầm" };
-        internal static readonly string[] FeedItems = { "feed.poultry", "feed.livestock", "feed.fish" };
-        private static readonly string[] Products = { "animal.chicken-egg", "animal.duck-egg", "", "animal.milk" };
-        private static readonly string[] Meat = { "animal.chicken-meat", "animal.duck-meat", "animal.pork", "animal.beef" };
+        internal static readonly ItemType[] FeedItems = { ItemType.PoultryFeed, ItemType.LivestockFeed, ItemType.FishFeed };
+        private static readonly ItemType[] Products = { ItemType.ChickenEgg, ItemType.DuckEgg, ItemType.PigMeat, ItemType.Milk };
+        private static readonly ItemType[] Meat = { ItemType.ChickenMeat, ItemType.DuckMeat, ItemType.PigMeat, ItemType.CowMeat };
         private static readonly int[] MeatYields = { 2, 3, 6, 8 };
-        private static readonly string[] FishItems = { "fish.perch", "fish.carp", "fish.sturgeon" };
+        // Kho v3 gom sản phẩm cá vào ItemType.Fish; loài cá vẫn do ao/minigame giữ.
+        private static readonly ItemType[] FishItems = { ItemType.Fish, ItemType.Fish, ItemType.Fish };
         private static readonly int[] AnimalPrices = { 20, 25, 100, 200, 10, 10, 10 };
 
         internal GameClock Clock { get; } = new GameClock();
-        internal Inventory Inventory { get; } = new Inventory();
+        internal Inventory Inventory { get; }
+        internal ItemCatalog Items { get; } = ItemCatalog.CreateDefault();
         internal Wallet Wallet { get; } = new Wallet(1000);
         internal CropDefinition[] Crops { get; } = CropGameRules.CreateDefinitions();
         internal Farm Livestock { get; }
         internal ShopCatalog Catalog { get; }
         internal ShopFacade Market { get; }
-        internal MinigameManager Invitations { get; }
+        internal DemoMinigameManager Invitations { get; }
         internal IMinigame Game { get; private set; }
         internal string GameResult { get; private set; }
 
         private readonly FarmingService _farming;
         private readonly Random _random;
-        private readonly Dictionary<string, int> _pendingFertilizer = new Dictionary<string, int>();
+        private readonly Dictionary<ItemType, int> _pendingFertilizer = new Dictionary<ItemType, int>();
         internal int PendingFertilizer => _pendingFertilizer.Values.Sum();
 
         internal IntegratedPrototypeSession(IEnumerable<FarmPlot> plots, Random random = null)
         {
             _random = random ?? new Random();
+            // Toàn bộ ruộng, chợ và chuồng/ao dùng chung một kho, ví, đồng hồ.
+            Inventory = new Inventory(Items);
             Livestock = new Farm(Clock);
-            Catalog = BuildCatalog();
-            Market = new ShopFacade(Inventory, Wallet, Catalog);
+            Catalog = ShopCatalog.CreateDefault(Items);
+            Market = new ShopFacade(Inventory, Wallet, Catalog, Clock);
             _farming = new FarmingService(Inventory, plots, Inventory,
                 new ICropCreator[] { new SingleHarvestCropCreator(), new RegrowingCropCreator() },
-                FertilizerDefinition.CreateDefaults());
-            Invitations = new MinigameManager(() => Game != null && !Game.IsFinished ? .5d : _random.NextDouble(),
+                FertilizerDefinition.CreateDefaults(), Crops);
+            Invitations = new DemoMinigameManager(() => Game != null && !Game.IsFinished ? .5d : _random.NextDouble(),
                 CreateGame);
             Clock.Subscribe(_farming);
+            Clock.Subscribe(Market);
             Clock.Subscribe(Invitations);
 
-            foreach (var crop in Crops) Add(crop.SeedItemId, 5);
-            foreach (string feed in FeedItems) Add(feed, 5);
+            foreach (var crop in Crops) Add(crop.SeedItem, 5);
+            foreach (ItemType feed in FeedItems) Add(feed, 5);
             Add(YieldFertilizer, 3);
             Add(GrowthFertilizer, 3);
         }
 
         internal void Tick(double realSeconds, int speed)
         {
-            Clock.Advance(realSeconds * speed);
+            // Chỉ GameClock quy đổi tốc độ; minigame vẫn chạy theo giây thực.
+            Clock.SetSpeed(speed);
+            Clock.Advance(realSeconds);
             if (Game != null && !Game.IsFinished) Game.Advance(realSeconds);
         }
 
@@ -96,11 +107,10 @@ namespace SecondSpring.IntegratedPrototype
             if (target.FedDay == Clock.Day) return "Đàn đã được cho ăn hôm nay.";
             if (Clock.Hour < Farm.StartHour(pen)) return $"Có thể cho ăn từ {Farm.StartHour(pen):00}:00.";
             int food = Livestock.FeedType(pen);
-            string item = FeedItems[food];
+            ItemType item = FeedItems[food];
             int required = target.FeedRequired;
             if (!Inventory.TryRemove(item, required)) return "Thiếu thức ăn. Có thể mua thêm ở chợ.";
-            // Vinh's prototype keeps its own feed array. Give it just this meal
-            // so the shared inventory is the only stock the player can spend.
+            // Adapter chỉ nhận đúng khẩu phần vừa trừ; kho v3 là nguồn thức ăn duy nhất.
             Livestock.Feed[food] = required;
             if (Livestock.FeedPen(pen)) return $"Đã cho đàn ăn {required} đơn vị thức ăn.";
             Livestock.Feed[food] = 0;
@@ -113,19 +123,19 @@ namespace SecondSpring.IntegratedPrototype
             var target = Livestock.Pens[pen];
             int quantity = pen == 3 ? target.Milk : target.Eggs;
             if (quantity == 0) return "Chưa có sản phẩm để thu.";
-            string item = Products[pen];
+            ItemType item = Products[pen];
             if (!Add(item, quantity)) return "Kho đầy. Sản phẩm vẫn ở chuồng.";
             if (pen == 3) target.Milk = 0;
             else target.Eggs = 0;
             return $"Đã đưa {quantity} × {Inventory.FindItem(item).Name} vào kho.";
         }
 
-        internal string CollectMeat(int pen, Animal animal)
+        internal string CollectMeat(int pen, DemoAnimal animal)
         {
             var target = Livestock.Pens[pen];
             if (pen == 4 || !animal.Adult || !target.Animals.Contains(animal)) return "Chỉ lấy thịt từ con trưởng thành trong chuồng.";
             int quantity = MeatYields[pen];
-            string id = Meat[pen];
+            ItemType id = Meat[pen];
             if (!Add(id, quantity)) return "Kho đầy. Vật nuôi vẫn ở chuồng.";
             target.Animals.Remove(animal);
             return $"Đã đưa {quantity} × {Inventory.FindItem(id).Name} vào kho.";
@@ -138,7 +148,7 @@ namespace SecondSpring.IntegratedPrototype
             return true;
         }
 
-        internal void StartGame(MinigameType type)
+        internal void StartGame(DemoMinigameType type)
         {
             if (Game != null && !Game.IsFinished) return;
             Invitations.DismissInvitation();
@@ -159,9 +169,9 @@ namespace SecondSpring.IntegratedPrototype
             Game = null;
         }
 
-        private IMinigame CreateGame(MinigameType type)
+        private IMinigame CreateGame(DemoMinigameType type)
         {
-            if (type == MinigameType.WhackAMole) return new WhackAMoleMinigame(_random.Next);
+            if (type == DemoMinigameType.WhackAMole) return new DemoMoleGame(_random.Next);
             var adultFish = Livestock.Pens[4].Animals.Where(animal => animal.Adult)
                 .Select(animal => (FishingCatch)((int)animal.Species - (int)Species.Perch));
             return new FishingMinigame(adultFish, _random.NextDouble());
@@ -177,10 +187,10 @@ namespace SecondSpring.IntegratedPrototype
         private void RewardGame()
         {
             Game.Completed -= RewardGame;
-            if (Game is WhackAMoleMinigame mole)
+            if (Game is DemoMoleGame mole)
             {
                 if (!mole.Result.IsWon) { GameResult = $"Hết lượt. Bạn đập được {mole.Result.Hits} con."; return; }
-                string fertilizer = mole.Result.Fertilizer == MoleFertilizer.YieldBoost ? YieldFertilizer : GrowthFertilizer;
+                ItemType fertilizer = mole.Result.Fertilizer == MoleFertilizer.YieldBoost ? YieldFertilizer : GrowthFertilizer;
                 int quantity = mole.Result.Quantity;
                 if (Add(fertilizer, quantity)) GameResult = $"Đã đưa {quantity} × {Inventory.FindItem(fertilizer).Name} vào kho.";
                 else
@@ -196,7 +206,7 @@ namespace SecondSpring.IntegratedPrototype
             if (result.Outcome == FishingOutcome.Miss) { GameResult = "Lượt này chưa câu được cá."; return; }
             if (result.Outcome == FishingOutcome.Trash) { GameResult = "Bạn câu phải rác và đã bỏ đi."; return; }
             int index = (int)result.Catch.Value;
-            string fish = FishItems[index];
+            ItemType fish = FishItems[index];
             if (!Add(fish, 1)) { GameResult = "Kho đầy. Cá vẫn ở trong ao."; return; }
             if (!Livestock.Catch((Species)((int)Species.Perch + index)))
             {
@@ -219,39 +229,7 @@ namespace SecondSpring.IntegratedPrototype
             return count;
         }
 
-        private bool Add(string id, int quantity) => Inventory.TryAdd(Inventory.FindItem(id), quantity);
+        private bool Add(ItemType id, int quantity) => Inventory.TryAdd(id, quantity);
 
-        private ShopCatalog BuildCatalog()
-        {
-            var offers = new List<ShopOffer>();
-            void Offer(string id, string name, int buy, int sell)
-            {
-                var item = new ItemDefinition(id, name, int.MaxValue);
-                Inventory.Register(item);
-                offers.Add(new ShopOffer(item, buy, sell));
-            }
-
-            int[] seedPrices = { 10, 15, 20, 60, 120, 120, 20, 35 };
-            int[] cropPrices = { 8, 12, 16, 14, 20, 20, 18, 30 };
-            for (int i = 0; i < Crops.Length; i++)
-            {
-                Offer(Crops[i].SeedItemId, "Giống " + Crops[i].Name, seedPrices[i], 0);
-                Offer(Crops[i].ProductItemId, Crops[i].Name, 0, cropPrices[i]);
-            }
-            Offer(YieldFertilizer, "Phân tăng năng suất", 5, 0);
-            Offer(GrowthFertilizer, "Phân chín nhanh", 5, 0);
-            Offer(FeedItems[0], "Thức ăn gia cầm", 5, 0);
-            Offer(FeedItems[1], "Thức ăn gia súc", 5, 0);
-            Offer(FeedItems[2], "Thức ăn cho cá", 5, 0);
-            Offer(Products[0], "Trứng gà", 10, 5);
-            Offer(Products[1], "Trứng vịt", 10, 5);
-            Offer(Products[3], "Sữa bò", 25, 20);
-            Offer(Meat[0], "Thịt gà", 100, 70);
-            Offer(Meat[1], "Thịt vịt", 120, 85);
-            Offer(Meat[2], "Thịt lợn", 200, 150);
-            Offer(Meat[3], "Thịt bò", 350, 250);
-            Offer("fish.product", "Cá", 50, 35);
-            return new ShopCatalog(offers);
-        }
     }
 }

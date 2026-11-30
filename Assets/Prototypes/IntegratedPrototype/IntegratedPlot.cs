@@ -11,9 +11,9 @@ namespace SecondSpring.IntegratedPrototype
         private SpriteRenderer _cropArt;
         private int _cropIndex;
 
-        internal void Initialize()
+        internal void Initialize(int id)
         {
-            Model = new FarmPlot(1f/6f);
+            Model = new FarmPlot(id, CropGameRules.TillingHours);
             Soil = GetComponent<SpriteRenderer>();
             var child = new GameObject("Hình cây").transform;
             child.SetParent(transform, false);

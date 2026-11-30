@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4dee307302ed4c698ca99607c3c65288, type: 3}
   m_Name: Artwork
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.IntegratedPrototype.IntegratedPrototypeArt
+  m_EditorClassIdentifier: SecondSpring.Integration::SecondSpring.IntegratedPrototype.IntegratedPrototypeArt
   calendar: {fileID: 2800000, guid: 790a39c60c584e6ca76f87b98d557453, type: 3}
   hole: {fileID: 2800000, guid: e6e6d8c4f94540dcb3ad93cd9d22d464, type: 3}
   moleArt: {fileID: 2800000, guid: 5128b130577548d18bcf3dae36b9222a, type: 3}

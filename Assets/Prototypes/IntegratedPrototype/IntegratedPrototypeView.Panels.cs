@@ -1,7 +1,11 @@
+using DemoAnimal = SecondSpring.IntegratedPrototype.Legacy.Animal;
+using DemoMinigameType = SecondSpring.IntegratedPrototype.LegacyGames.MinigameType;
+using DemoMinigameManager = SecondSpring.IntegratedPrototype.LegacyGames.MinigameManager;
+using DemoMoleGame = SecondSpring.IntegratedPrototype.LegacyGames.WhackAMoleMinigame;
 using System;
 using System.Linq;
-using SecondSpring.Minigames;
-using SecondSpring.Prototype;
+using SecondSpring.IntegratedPrototype.LegacyGames;
+using SecondSpring.IntegratedPrototype.Legacy;
 using UnityEngine;
 
 namespace SecondSpring.IntegratedPrototype
@@ -17,7 +21,7 @@ namespace SecondSpring.IntegratedPrototype
         private int _quantity = 1;
         private ShopOffer _selectedOffer;
         private Species _selectedAnimal;
-        private Animal _meatConfirmation;
+        private DemoAnimal _meatConfirmation;
 
         private void DrawPanel()
         {
@@ -96,7 +100,7 @@ namespace SecondSpring.IntegratedPrototype
                 GUI.EndScrollView();
             }
 
-            string feedId = IntegratedPrototypeSession.FeedItems[farm.FeedType(_pen)];
+            ItemType feedId = IntegratedPrototypeSession.FeedItems[farm.FeedType(_pen)];
             int stock = _session.Inventory.GetQuantity(feedId);
             int feedHour = Farm.StartHour(_pen);
             Label(new Rect(730, 213, 344, 38), "Chăm sóc", _body);
@@ -119,7 +123,7 @@ namespace SecondSpring.IntegratedPrototype
                     if (Button(new Rect(731, 365 + 42 * i, 347, 36), $"Thả {IntegratedPrototypeSession.Animals[(int)species]} · {IntegratedPrototypeSession.Price(species)} xu"))
                         _panelNotice = _session.BuyAnimal(_pen, species, 1);
                 }
-                if (Button(new Rect(731, 501, 347, 43), "Ra câu cá", true)) EnterGame(MinigameType.Fishing);
+                if (Button(new Rect(731, 501, 347, 43), "Ra câu cá", true)) EnterGame(DemoMinigameType.Fishing);
             }
             else
             {
@@ -149,7 +153,7 @@ namespace SecondSpring.IntegratedPrototype
                 var stack = items[i];
                 var r = new Rect(i % 6 * 145, i / 6 * 120, 135, 111);
                 Fill(r, Cream);
-                DrawItem(new Rect(r.x + 39, r.y + 6, 57, 57), stack.Item.Id);
+                DrawItem(new Rect(r.x + 39, r.y + 6, 57, 57), stack.Item.Type);
                 Label(new Rect(r.x + 8, r.y + 60, 122, 32), stack.Item.Name, _small);
                 Label(new Rect(r.x + 8, r.y + 88, 122, 19), "× " + stack.Quantity.ToString("N0"), _small);
             }
@@ -177,8 +181,8 @@ namespace SecondSpring.IntegratedPrototype
             else
             {
                 bool buy = _marketMode == 0;
-                var offers = _session.Catalog.Offers.Where(offer => buy ? offer.CanBuy
-                    : offer.CanSell && _session.Inventory.GetQuantity(offer.Item.Id) > 0).ToArray();
+                var offers = (buy ? _session.Catalog.GetBuyOffers() : _session.Catalog.GetSellOffers())
+                    .Where(offer => buy || _session.Inventory.GetQuantity(offer.Item.Type) > 0).ToArray();
                 if (offers.Length == 0) Label(new Rect(209, 278, 486, 34), "Kho chưa có sản phẩm để bán.", _body);
                 _scroll = GUI.BeginScrollView(new Rect(202, 270, 518, 341), _scroll,
                     new Rect(0, 0, 498, Math.Max(340, offers.Length * 50)));
@@ -187,7 +191,7 @@ namespace SecondSpring.IntegratedPrototype
                     ShopOffer offer = offers[i];
                     float y = i * 50;
                     if (Button(new Rect(0, y, 496, 45), "", _selectedOffer == offer)) { _selectedOffer = offer; _quantity = 1; _panelNotice = ""; }
-                    DrawItem(new Rect(8, y + 4, 38, 37), offer.Item.Id);
+                    DrawItem(new Rect(8, y + 4, 38, 37), offer.Item.Type);
                     var style = _selectedOffer == offer ? _light : _button;
                     Label(new Rect(51, y + 4, 280, 37), offer.Item.Name, style);
                     Label(new Rect(339, y + 4, 150, 37), $"{(buy ? offer.BuyPrice : offer.SellPrice)} xu", style);
@@ -207,19 +211,19 @@ namespace SecondSpring.IntegratedPrototype
             }
             ShopOffer offer = _selectedOffer;
             int price = buy ? offer.BuyPrice : offer.SellPrice;
-            int stock = _session.Inventory.GetQuantity(offer.Item.Id);
-            DrawItem(new Rect(877, 274, 77, 77), offer.Item.Id);
+            int stock = _session.Inventory.GetQuantity(offer.Item.Type);
+            DrawItem(new Rect(877, 274, 77, 77), offer.Item.Type);
             Label(new Rect(767, 358, 298, 36), offer.Item.Name, _body);
             Label(new Rect(767, 399, 299, 27), $"Trong kho: {stock:N0}  ·  Đơn giá: {price} xu", _small);
             Quantity(446, buy ? 999 : Math.Max(1, Math.Min(999, stock)));
             Label(new Rect(767, 498, 300, 31), $"Tổng: {price * _quantity:N0} xu", _body);
             if (!Button(new Rect(767, 549, 299, 45), buy ? "Mua" : "Bán", true, buy || stock >= _quantity)) return;
-            TradeResult result = buy ? _session.Market.Buy(offer.Item.Id, _quantity) : _session.Market.Sell(offer.Item.Id, _quantity);
+            TradeResult result = buy ? _session.Market.Buy(offer.Item.Type, _quantity) : _session.Market.Sell(offer.Item.Type, _quantity);
             switch (result)
             {
                 case TradeResult.Success:
                     _panelNotice = $"Đã {(buy ? "mua" : "bán")} {_quantity:N0} × {offer.Item.Name}.";
-                    if (!buy && _session.Inventory.GetQuantity(offer.Item.Id) == 0) _selectedOffer = null;
+                    if (!buy && _session.Inventory.GetQuantity(offer.Item.Type) == 0) _selectedOffer = null;
                     break;
                 case TradeResult.NotEnoughMoney: _panelNotice = "Ví không đủ xu."; break;
                 case TradeResult.InventoryFull: _panelNotice = "Kho không đủ chỗ."; break;
@@ -266,22 +270,21 @@ namespace SecondSpring.IntegratedPrototype
             if (Button(new Rect(997, y, 68, 38), "+10", false, _quantity < max)) _quantity = Math.Min(max, _quantity + 10);
         }
 
-        private void DrawItem(Rect rect, string id)
+        private void DrawItem(Rect rect, ItemType id)
         {
             for (int i = 0; i < _session.Crops.Length; i++)
             {
                 var crop = _session.Crops[i];
-                bool seed = crop.SeedItemId == id;
-                if (!seed && crop.ProductItemId != id) continue;
+                bool seed = crop.SeedItem == id;
+                if (!seed && crop.ProductItem != id) continue;
                 _plantArt.DrawItem(rect, i, seed);
                 return;
             }
             int feed = Array.IndexOf(IntegratedPrototypeSession.FeedItems, id);
             if (feed >= 0) { Picture(rect, _art.feedTextures[feed]); return; }
-            if (id.StartsWith("fish.", StringComparison.Ordinal))
+            if (id == ItemType.Fish)
             {
-                int fish = Array.IndexOf(FishArtNames, id.Substring(5));
-                if (fish >= 0) Picture(rect, _art.fishTextures[fish]);
+                Picture(rect, _art.fishTextures[0]);
                 return;
             }
             var icon = id == IntegratedPrototypeSession.YieldFertilizer ? _art.toolIcons[(int)CropTool.Yield]
@@ -302,7 +305,7 @@ namespace SecondSpring.IntegratedPrototype
             if (Button(new Rect(212, 348, 381, 38), _clickSounds ? "Âm click: bật" : "Âm click: tắt", _clickSounds))
                 _clickSounds = !_clickSounds;
             Label(new Rect(212, 410, 370, 28), "Tốc độ thử nghiệm", _body);
-            int[] speeds = { 1, 10, 50 };
+            int[] speeds = { 1, 2, 5 };
             for (int i = 0; i < speeds.Length; i++)
                 if (Button(new Rect(212 + i * 130, 450, 120, 39), $"×{speeds[i]}", _clockSpeed == speeds[i])) _clockSpeed = speeds[i];
             Label(new Rect(212, 503, 384, 69), "Ở ×1, một ngày game dài 5 phút thực. Tốc độ chỉ áp dụng cho đồng hồ nông trại.", _small);
@@ -325,16 +328,16 @@ namespace SecondSpring.IntegratedPrototype
             var invitation = _session.Invitations.Invitation;
             if (!invitation.HasValue) return;
             Board(InvitationArea);
-            Label(new Rect(850, 87, 394, 34), invitation == MinigameType.Fishing ? "Lời mời câu cá" : "Lời mời đập chuột", _body);
+            Label(new Rect(850, 87, 394, 34), invitation == DemoMinigameType.Fishing ? "Lời mời câu cá" : "Lời mời đập chuột", _body);
             if (Button(new Rect(850, 130, 203, 36), "Chơi", true) && _session.AcceptInvitation())
-                Open(invitation == MinigameType.Fishing ? Page.Fishing : Page.Mole);
+                Open(invitation == DemoMinigameType.Fishing ? Page.Fishing : Page.Mole);
             if (Button(new Rect(1062, 130, 182, 36), "Bỏ qua")) _session.Invitations.DismissInvitation();
         }
 
-        private void EnterGame(MinigameType type)
+        private void EnterGame(DemoMinigameType type)
         {
             _session.StartGame(type);
-            Open(type == MinigameType.Fishing ? Page.Fishing : Page.Mole);
+            Open(type == DemoMinigameType.Fishing ? Page.Fishing : Page.Mole);
         }
 
         private void DrawGames()
@@ -348,8 +351,8 @@ namespace SecondSpring.IntegratedPrototype
             Label(new Rect(675, 419, 385, 35), "Đập chuột", _body);
             Label(new Rect(219, 459, 375, 61), "Giật cần trong vùng xanh. Cá bắt được sẽ vào kho.", _small);
             Label(new Rect(675, 459, 385, 61), "Đập đủ 20 con trong 30 giây để nhận 3 đơn vị phân.", _small);
-            if (Button(new Rect(215, 539, 386, 43), "Câu cá", true)) EnterGame(MinigameType.Fishing);
-            if (Button(new Rect(672, 539, 389, 43), "Đập chuột", true)) EnterGame(MinigameType.WhackAMole);
+            if (Button(new Rect(215, 539, 386, 43), "Câu cá", true)) EnterGame(DemoMinigameType.Fishing);
+            if (Button(new Rect(672, 539, 389, 43), "Đập chuột", true)) EnterGame(DemoMinigameType.WhackAMole);
         }
 
         private void DrawFishing()
@@ -369,13 +372,13 @@ namespace SecondSpring.IntegratedPrototype
             Fill(new Rect(left + (float)game.ZoneStart * span, 461, (float)game.ZoneWidth * span, 18), Leaf);
             Fill(new Rect(left + (float)game.MarkerPosition * span - 3, 451, 6, 38), Color.white);
             if (!Button(new Rect(505, 531, 270, 52), game.IsFinished ? "Câu lại" : "Giật cần", true)) return;
-            if (game.IsFinished) EnterGame(MinigameType.Fishing);
+            if (game.IsFinished) EnterGame(DemoMinigameType.Fishing);
             else game.Pull();
         }
 
         private void DrawMole()
         {
-            var game = (WhackAMoleMinigame)_session.Game;
+            var game = (DemoMoleGame)_session.Game;
             PanelTitle("Đập chuột", "Đập ít nhất 20 con và giữ ít nhất 1 mạng đến hết lượt.");
             for (int i = 0; i < 9; i++)
             {
@@ -384,12 +387,12 @@ namespace SecondSpring.IntegratedPrototype
                 Picture(new Rect(r.x + 3, r.y + 3, r.width - 6, r.height - 6), game.ActiveHole == i ? _art.moleArt : _art.hole);
             }
             Fill(new Rect(678, 228, 399, 324), Cream);
-            Label(new Rect(705, 248, 345, 43), $"Thời gian  {Mathf.CeilToInt((float)(WhackAMoleMinigame.DurationSeconds - game.ElapsedSeconds))} giây", _body);
+            Label(new Rect(705, 248, 345, 43), $"Thời gian  {Mathf.CeilToInt((float)(DemoMoleGame.DurationSeconds - game.ElapsedSeconds))} giây", _body);
             Label(new Rect(705, 296, 345, 43), $"Mạng  {game.Lives}/3", _body);
-            Label(new Rect(705, 344, 345, 43), $"Điểm  {game.Hits}/{WhackAMoleMinigame.TargetHits}", _body);
+            Label(new Rect(705, 344, 345, 43), $"Điểm  {game.Hits}/{DemoMoleGame.TargetHits}", _body);
             if (!game.IsFinished) return;
             Label(new Rect(705, 397, 345, 71), _session.GameResult, _small);
-            if (Button(new Rect(705, 484, 345, 43), "Chơi lại", true)) EnterGame(MinigameType.WhackAMole);
+            if (Button(new Rect(705, 484, 345, 43), "Chơi lại", true)) EnterGame(DemoMinigameType.WhackAMole);
         }
     }
 }

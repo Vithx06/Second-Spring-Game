@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Prototypes/IntegratedPrototype/Scenes/integrated_prototype.unity
+    guid: e0d82f1232b74586bc2bade9eb5ac2e9
+  - enabled: 1
     path: Assets/Prototypes/VinhPrototype/Scenes/vinh_prototype.unity
     guid: 94a973c86696e3b45b4778a03fe0f094
   m_configObjects:

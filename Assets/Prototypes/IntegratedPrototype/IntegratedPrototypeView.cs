@@ -1,7 +1,11 @@
+using DemoAnimal = SecondSpring.IntegratedPrototype.Legacy.Animal;
+using DemoMinigameType = SecondSpring.IntegratedPrototype.LegacyGames.MinigameType;
+using DemoMinigameManager = SecondSpring.IntegratedPrototype.LegacyGames.MinigameManager;
+using DemoMoleGame = SecondSpring.IntegratedPrototype.LegacyGames.WhackAMoleMinigame;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SecondSpring.Prototype;
+using SecondSpring.IntegratedPrototype.Legacy;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -66,7 +70,8 @@ namespace SecondSpring.IntegratedPrototype
             _plantArt = new IntegratedPlantArt(_art.soilAndCropAtlas, _art.seedAndProduceAtlas);
             _plots = FindObjectsByType<IntegratedPlot>().Where(plot => plot.gameObject.scene == gameObject.scene)
                 .OrderBy(plot => plot.PlotName, StringComparer.Ordinal).ToArray();
-            foreach (var plot in _plots) plot.Initialize();
+            // Session tạo một Model chung; mỗi ô có ID riêng để không nhầm khi lưu/tải.
+            for (int i = 0; i < _plots.Length; i++) _plots[i].Initialize(i + 1);
             _scenery = gameObject.AddComponent<IntegratedScenery>();
             _scenery.Initialize(_art, _world, _nightSky);
             SetupAnimals();
@@ -357,7 +362,7 @@ namespace SecondSpring.IntegratedPrototype
             for (int i = 0; i < _session.Crops.Length; i++)
             {
                 var crop = _session.Crops[i];
-                int stock = _session.Inventory.GetQuantity(crop.SeedItemId);
+                int stock = _session.Inventory.GetQuantity(crop.SeedItem);
                 var rect = new Rect(37 + i * 76, 578, 69, 78);
                 bool selected = _tool == CropTool.Seed && _seed == i && stock > 0;
                 if (Button(rect, "", selected, stock > 0)) { SetTool(CropTool.Seed); _seed = i; }

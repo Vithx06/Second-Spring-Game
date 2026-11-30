@@ -1,0 +1,7 @@
+{
+  "name": "SecondSpring.Runtime",
+  "references": [
+    "Unity.InputSystem"
+  ],
+  "autoReferenced": true
+}
