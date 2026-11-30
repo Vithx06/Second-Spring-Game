@@ -138,10 +138,26 @@ public sealed class MinigameManager : IGameTimeListener
     public MinigameSaveData CaptureState()
     {
         if (_activeMinigame != null) throw new InvalidOperationException("Cannot save during an active minigame.");
+        return CapturePersistentState();
+    }
+
+    // Snapshot nội bộ để hoàn nguyên nếu tải lỗi; không ghi tiến độ lượt đang chạy vào JSON.
+    internal MinigameSaveData CapturePersistentState()
+    {
         return new MinigameSaveData {
             CurrentInvitation = _currentInvitation, LastProcessedDay = _lastProcessedDay,
             LastProcessedHour = _lastProcessedHour, PendingRewards = new Dictionary<ItemType, int>(_pendingRewards)
         };
+    }
+
+    // Giữ tham chiếu lượt hiện tại trong bộ nhớ khi tải, để dữ liệu lỗi không làm mất lượt đang chơi.
+    internal (Minigame game, MinigameResult result) CaptureRuntimeState() => (_activeMinigame, LastResult);
+
+    // Chỉ phục vụ rollback trong cùng lần tải; không dựng lượt mới hoặc phát lại thưởng.
+    internal void RestoreRuntimeState((Minigame game, MinigameResult result) state)
+    {
+        _activeMinigame = state.game;
+        LastResult = state.result;
     }
 
     // Kiểm tra toàn bộ dữ liệu rồi khôi phục im lặng, không phát lại lời mời hoặc cộng thưởng từ kết quả cũ.
