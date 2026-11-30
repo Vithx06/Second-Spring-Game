@@ -131,7 +131,19 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
     public int GetMatureCropCount() => _plots.FindAll(plot=>plot.CurrentCrop!=null && plot.CurrentCrop.CanHarvest()).Count;
 
     public List<FarmPlotSaveData> CaptureState() => _plots.ConvertAll(plot=>plot.CaptureState());
+
+    // Kiểm tra bản lưu bằng các cây chưa thuộc ô đất; không thay trạng thái nông trại đang chơi.
+    internal void ValidateState(IReadOnlyList<FarmPlotSaveData> data) => PrepareRestoredState(data);
+
     public void RestoreState(IReadOnlyList<FarmPlotSaveData> data)
+    {
+        var restored=PrepareRestoredState(data);
+        // Kiểm tra đủ mọi ô trước khi thay trạng thái để không tải dở nửa nông trại.
+        for(int i=0;i<_plots.Count;i++)_plots[i].RestoreState(restored[i].state,restored[i].crop);
+    }
+
+    // Dùng cùng một bước kiểm tra cho SaveManager và thao tác khôi phục thực sự.
+    private List<(FarmPlotSaveData state,Crop crop)> PrepareRestoredState(IReadOnlyList<FarmPlotSaveData> data)
     {
         if(data==null || data.Count!=_plots.Count)throw new ArgumentException("Invalid farming state.");
         var byId=new Dictionary<int,FarmPlotSaveData>();
@@ -140,7 +152,7 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
             if(state==null || byId.ContainsKey(state.Id))throw new ArgumentException("Duplicate or null plot state.");
             byId.Add(state.Id,state);
         }
-        var restored=new List<Crop>();
+        var restored=new List<(FarmPlotSaveData state,Crop crop)>();
         var uniqueCrops=new HashSet<Crop>();
         foreach(var plot in _plots)
         {
@@ -156,9 +168,8 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
                 crop.RestoreState(state.CurrentCrop);
             }
             plot.ValidateRestoredState(state,crop);
-            restored.Add(crop);
+            restored.Add((state,crop));
         }
-        // Kiểm tra đủ mọi ô trước khi thay trạng thái để không tải dở nửa nông trại.
-        for(int i=0;i<_plots.Count;i++)_plots[i].RestoreState(byId[_plots[i].Id],restored[i]);
+        return restored;
     }
 }

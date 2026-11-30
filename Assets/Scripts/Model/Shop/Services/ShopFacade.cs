@@ -166,14 +166,22 @@ public sealed class ShopFacade : IGameTimeListener
     public void RestoreState(DailyOrderSaveData data)
     {
         if (_trading) throw new InvalidOperationException("Cannot restore during a trade.");
-        if (data == null || data.Day != _clock.Day) throw new ArgumentException("Order does not match restored clock.");
+        _currentOrder = PrepareRestoredOrder(data, _clock.Day);
+    }
+
+    // Kiểm tra theo ngày của bản lưu, không đổi đơn hiện tại hoặc dùng nhầm ngày của ván đang chơi.
+    internal void ValidateState(DailyOrderSaveData data, int day) => PrepareRestoredOrder(data, day);
+
+    private DailyOrder PrepareRestoredOrder(DailyOrderSaveData data, int day)
+    {
+        if (data == null || data.Day != day) throw new ArgumentException("Order does not match restored clock.");
         var offer = _catalog.FindOffer(data.ItemType);
         if (offer == null || !offer.CanSell || Total(offer.SellPrice, 2 * DailyOrder.QuantityPerOrder) != data.RewardAmount)
             throw new ArgumentException("Invalid restored order item or reward.");
         // Không bốc ngẫu nhiên và không phát giao dịch khi tải lại.
         var restored = new DailyOrder(data.Day, data.ItemType, data.RewardAmount);
         restored.RestoreState(data);
-        _currentOrder = restored;
+        return restored;
     }
 
     private bool BeginTrade()

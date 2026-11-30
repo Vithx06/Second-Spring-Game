@@ -65,8 +65,8 @@ public sealed class AnimalPenRegistry : IAnimalQuery
     public List<AnimalPenSaveData> CaptureState() => _pens.OrderBy(pair => pair.Key)
         .Select(pair => pair.Value.CaptureState()).ToList();
 
-    // Kiểm tra đủ chuồng và ID duy nhất, dựng đàn riêng rồi thay toàn bộ trạng thái khi dữ liệu hợp lệ.
-    public void RestoreState(List<AnimalPenSaveData> data)
+    // Kiểm tra đủ chuồng, trạng thái cá thể và ID duy nhất mà không tạo con mới hoặc thay đàn đang chơi.
+    internal void ValidateState(List<AnimalPenSaveData> data)
     {
         if (data == null || data.Count != _pens.Count) throw new ArgumentException("Save must contain every pen.");
         var types = new HashSet<AnimalType>();
@@ -80,7 +80,14 @@ public sealed class AnimalPenRegistry : IAnimalQuery
                 throw new ArgumentException("Invalid saved pen.");
             foreach (var animal in savedPen.Animals)
                 if (animal == null || !ids.Add(animal.Id)) throw new ArgumentException("Animal IDs must be unique across pens.");
+            _pens[savedPen.AnimalType].ValidateState(savedPen);
         }
+    }
+
+    // Kiểm tra đủ chuồng và ID duy nhất, dựng đàn riêng rồi thay toàn bộ trạng thái khi dữ liệu hợp lệ.
+    public void RestoreState(List<AnimalPenSaveData> data)
+    {
+        ValidateState(data);
         // Dựng đàn mới riêng; dữ liệu lỗi không thay đàn hoặc sản phẩm đang chơi.
         var restored = CreatePens();
         foreach (var savedPen in data)

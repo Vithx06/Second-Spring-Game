@@ -30,12 +30,7 @@ public sealed class PeriodicProductAnimal : Animal
     // Kiểm tra chu kỳ sản xuất trước khi khôi phục cả trạng thái chung và tiến độ sản xuất.
     public override void RestoreState(AnimalSaveData data)
     {
-        if (data == null) throw new ArgumentNullException(nameof(data));
-        if (!data.ProductionProgress.HasValue || data.ProductionProgress.Value < 0
-            || data.ProductionProgress.Value >= Definition.ProductionCycleDays
-            || (data.GrowthProgress < Definition.MaturityDays && data.ProductionProgress.Value != 0))
-            throw new ArgumentException("Invalid animal production progress.");
-        // Con non chưa được tích sản xuất; dữ liệu lỗi phải bị từ chối trước khi đổi ID hoặc tuổi.
+        // Lớp cha kiểm tra cả tiến độ sản xuất trước khi đổi ID hoặc tuổi.
         base.RestoreState(data);
         _productionProgress = data.ProductionProgress.Value;
     }

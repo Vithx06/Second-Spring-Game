@@ -55,17 +55,27 @@ public abstract class Animal
     public virtual void RestoreState(AnimalSaveData data)
     {
         if (Owner != null) throw new InvalidOperationException("Restore animals through their pen registry.");
-        if (data == null) throw new ArgumentNullException(nameof(data));
-        if (data.Id < 1 || data.Id == int.MaxValue || data.Age < 0
-            || data.GrowthProgress < 0 || data.GrowthProgress > Definition.MaturityDays
-            || data.GrowthProgress > data.Age
-            || (!Definition.IsPeriodicProducer && data.ProductionProgress.HasValue))
-            throw new ArgumentException("Invalid animal state.");
+        ValidateState(data, Definition);
         // Dữ liệu đã hợp lệ trước khi thay cá thể hoặc cập nhật bộ cấp ID.
         EnsureNextId(data.Id + 1);
         _id = data.Id;
         _age = data.Age;
         _growthProgress = data.GrowthProgress;
+    }
+
+    // Kiểm tra bản ghi mà không tạo cá thể hay cấp ID mới khi SaveManager đọc thông tin ô lưu.
+    internal static void ValidateState(AnimalSaveData data, AnimalDefinition definition)
+    {
+        if (data == null) throw new ArgumentNullException(nameof(data));
+        if (data.Id < 1 || data.Id == int.MaxValue || data.Age < 0
+            || data.GrowthProgress < 0 || data.GrowthProgress > definition.MaturityDays
+            || data.GrowthProgress > data.Age
+            || (!definition.IsPeriodicProducer && data.ProductionProgress.HasValue))
+            throw new ArgumentException("Invalid animal state.");
+        if (definition.IsPeriodicProducer && (!data.ProductionProgress.HasValue || data.ProductionProgress.Value < 0
+            || data.ProductionProgress.Value >= definition.ProductionCycleDays
+            || (data.GrowthProgress < definition.MaturityDays && data.ProductionProgress.Value != 0)))
+            throw new ArgumentException("Invalid animal production progress.");
     }
 
     // Nâng bộ cấp ID sau khi tải; không hạ xuống để tránh tái sử dụng ID đã cấp.

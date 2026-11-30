@@ -149,13 +149,8 @@ public sealed class AnimalPen
     // Khôi phục chuồng từ dữ liệu và các cá thể đã dựng; chỉ thay trạng thái sau khi kiểm tra toàn bộ.
     public void RestoreState(AnimalPenSaveData data, List<Animal> animals)
     {
-        if (data == null || data.AnimalType != AnimalType || data.FedDay < 0
-            || data.StoredProducts == null || data.Animals == null || animals == null
-            || animals.Count > Capacity || animals.Count != data.Animals.Count)
-            throw new ArgumentException("Invalid pen state.");
-        foreach (var product in data.StoredProducts)
-            if (product.Key != _definition.ProductItem || product.Value <= 0)
-                throw new ArgumentException("Invalid stored product.");
+        ValidateState(data);
+        if (animals == null || animals.Count != data.Animals.Count) throw new ArgumentException("Invalid pen animals.");
         var ids = new HashSet<int>();
         // Danh sách được dựng phải khớp từng bản ghi lưu, kể cả tiến độ sản xuất và thứ tự cá thể.
         for (int i = 0; i < animals.Count; i++)
@@ -175,6 +170,23 @@ public sealed class AnimalPen
         _fedDay = data.FedDay;
         _storedProducts.Clear();
         foreach (var product in data.StoredProducts) _storedProducts.Add(product.Key, product.Value);
+    }
+
+    // Kiểm tra dữ liệu chuồng và từng cá thể trước khi dựng đàn; chưa thay đàn, sản phẩm hoặc bộ cấp ID.
+    internal void ValidateState(AnimalPenSaveData data)
+    {
+        if (data == null || data.AnimalType != AnimalType || data.FedDay < 0
+            || data.StoredProducts == null || data.Animals == null || data.Animals.Count > Capacity)
+            throw new ArgumentException("Invalid pen state.");
+        foreach (var product in data.StoredProducts)
+            if (product.Key != _definition.ProductItem || product.Value <= 0)
+                throw new ArgumentException("Invalid stored product.");
+        var ids = new HashSet<int>();
+        foreach (var animal in data.Animals)
+        {
+            Animal.ValidateState(animal, _definition);
+            if (!ids.Add(animal.Id)) throw new ArgumentException("Duplicate animal ID.");
+        }
     }
 
     // Hỗ trợ registry kiểm tra ID trên toàn bộ chuồng mà không công khai danh sách có thể sửa.

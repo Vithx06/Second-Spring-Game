@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 
 // Thu/khôi phục toàn ván qua các Model; repository chỉ giữ trách nhiệm đọc và ghi một ô lưu.
 public sealed class SaveManager
@@ -57,7 +56,7 @@ public sealed class SaveManager
         bool wasStopped = _clock.IsStopped;
         var minigameBefore = _minigames.CaptureRuntimeState();
         SaveGame before = null;
-        bool restoring = false, loaded = false;
+        bool restoring = false, loaded = false, rollbackFailed = false;
         _busy = true;
         _clock.Stop();
         try
@@ -86,6 +85,7 @@ public sealed class SaveManager
                 }
                 catch (Exception rollbackError)
                 {
+                    rollbackFailed = true;
                     // Không báo tải thất bại bình thường nếu không thể bảo toàn ván đang chơi.
                     throw new InvalidOperationException("Save load rollback failed.", new AggregateException(error, rollbackError));
                 }
@@ -97,7 +97,8 @@ public sealed class SaveManager
             if (!loaded)
             {
                 _clock.RestoreState(clockBefore);
-                if (wasStopped) _clock.Stop();
+                // Chỉ chạy tiếp khi ván cũ đã được bảo toàn; rollback lỗi phải giữ đồng hồ dừng.
+                if (wasStopped || rollbackFailed) _clock.Stop();
             }
             _busy = false;
         }
@@ -121,7 +122,7 @@ public sealed class SaveManager
         Minigame = _minigames.CapturePersistentState(), Status = _winCondition.CaptureState(), DailyOrder = _shop.CaptureState()
     };
 
-    // Kiểm tra cấu trúc và quan hệ thời gian trước khi áp; mỗi Model tiếp tục kiểm tra luật riêng lúc RestoreState.
+    // Kiểm tra đầy đủ từng Model và quan hệ thời gian trước khi thay bất kỳ dữ liệu nào của ván đang chơi.
     private bool Validate(SaveGame data)
     {
         if (data == null || data.SavedAt == default || data.Plots == null || data.Pens == null || data.InventoryItems == null
@@ -132,22 +133,19 @@ public sealed class SaveManager
             var clock = new GameClock(); clock.RestoreState(data.Clock);
             var inventory = new Inventory(_inventory); inventory.RestoreState(data.InventoryItems);
             var minigames = new MinigameManager(inventory, clock); minigames.RestoreState(data.Minigame);
+            _farming.ValidateState(data.Plots);
+            _animals.ValidateState(data.Pens);
+            _shop.ValidateState(data.DailyOrder, clock.Day);
             long savedHour = (long)data.Clock.CurrentDay * 24 + data.Clock.CurrentHour;
             long invitationHour = (long)data.Minigame.LastProcessedDay * 24 + data.Minigame.LastProcessedHour;
             if (invitationHour > savedHour || (data.Minigame.CurrentInvitation.HasValue && invitationHour != savedHour)
                 || data.DailyOrder.Day != data.Clock.CurrentDay || data.Plots.Count != _farming.GetTotalPlotCount()
                 || data.Pens.Count != Enum.GetValues(typeof(AnimalType)).Length) return false;
-            var plots = new HashSet<int>();
-            foreach (var plot in data.Plots) if (plot == null || !plots.Add(plot.Id)) return false;
-            var types = new HashSet<AnimalType>();
-            var ids = new HashSet<int>();
             foreach (var pen in data.Pens)
             {
-                if (pen == null || !Enum.IsDefined(typeof(AnimalType), pen.AnimalType) || !types.Add(pen.AnimalType)
-                    || pen.Animals == null || pen.StoredProducts == null || pen.FedDay < 0 || pen.FedDay > data.Clock.CurrentDay) return false;
+                if (pen.FedDay > data.Clock.CurrentDay) return false;
                 var definition = _animals.GetPen(pen.AnimalType).Definition;
                 if (pen.FedDay == data.Clock.CurrentDay && data.Clock.CurrentHour < definition.FeedStartHour) return false;
-                foreach (var animal in pen.Animals) if (animal == null || !ids.Add(animal.Id)) return false;
             }
             return true;
         }
