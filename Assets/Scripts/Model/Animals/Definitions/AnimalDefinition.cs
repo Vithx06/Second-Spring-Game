@@ -15,6 +15,7 @@ public sealed class AnimalDefinition
     public int HarvestYield { get; }
     public bool IsPeriodicProducer => ProductItem.HasValue;
 
+    // Tạo cấu hình giống và kiểm tra lịch ăn, thời gian lớn, sản phẩm và sản lượng hợp lệ.
     public AnimalDefinition(string name, AnimalType type, AnimalCategory category,
         int feedStartHour, int maturityDays, int productionCycleDays,
         ItemType? productItem, int productUnits, ItemType harvestItem, int harvestYield)
@@ -27,6 +28,7 @@ public sealed class AnimalDefinition
         if (feedStartHour < 0 || feedStartHour > 23) throw new ArgumentOutOfRangeException(nameof(feedStartHour));
         if (maturityDays < 1) throw new ArgumentOutOfRangeException(nameof(maturityDays));
         if (harvestYield < 1) throw new ArgumentOutOfRangeException(nameof(harvestYield));
+        // Loài có trứng/sữa phải có chu kỳ và sản lượng dương; loài chỉ thu thịt/cá để cả hai bằng 0.
         if (productionCycleDays < 0 || productUnits < 0
             || (productItem.HasValue && (productionCycleDays == 0 || productUnits == 0))
             || (!productItem.HasValue && (productionCycleDays != 0 || productUnits != 0)))
@@ -44,6 +46,7 @@ public sealed class AnimalDefinition
         HarvestYield = harvestYield;
     }
 
+    // Tạo cấu hình mặc định của năm loài theo đặc tả v3; không tạo cá thể vật nuôi.
     public static AnimalDefinition[] CreateDefaults() => new[] {
         new AnimalDefinition("Gà", AnimalType.Chicken, AnimalCategory.Poultry, 7, 3, 1, ItemType.ChickenEgg, 1, ItemType.ChickenMeat, 2),
         new AnimalDefinition("Vịt", AnimalType.Duck, AnimalCategory.Poultry, 9, 4, 2, ItemType.DuckEgg, 1, ItemType.DuckMeat, 3),

@@ -11,8 +11,11 @@ public abstract class Animal
     public AnimalDefinition Definition { get; }
     public int Age => _age;
     public int GrowthProgress => _growthProgress;
+
+    // Chuồng giữ quyền sở hữu để một cá thể không thể được thêm vào hai đàn cùng lúc.
     internal AnimalPen Owner { get; set; }
 
+    // Gắn cấu hình giống và cấp ID mới cho một cá thể bắt đầu từ tuổi, tiến độ bằng 0.
     protected Animal(AnimalDefinition definition)
     {
         Definition = definition ?? throw new ArgumentNullException(nameof(definition));
@@ -20,9 +23,13 @@ public abstract class Animal
         _id = _nextId++;
     }
 
+    // Xác định trưởng thành bằng số ngày nuôi đủ ăn đã tích lũy, không dựa riêng vào tuổi.
     public bool IsAdult() => _growthProgress >= Definition.MaturityDays;
+
+    // Trả sản lượng thịt/cá của cá thể trưởng thành; chưa nhập kho hoặc loại con khỏi đàn.
     public int GetHarvestYield() => IsAdult() ? Definition.HarvestYield : 0;
 
+    // Kết toán một ngày: luôn tăng tuổi, chỉ tăng trưởng hoặc sản xuất khi chuồng đã ăn.
     public int AdvanceOneDay(bool penFed)
     {
         if (_age == int.MaxValue) throw new InvalidOperationException("Animal age limit reached.");
@@ -36,12 +43,15 @@ public abstract class Animal
         return ProduceOneDay(penFed);
     }
 
+    // Để từng nhóm vật nuôi tính sản lượng định kỳ khi cá thể đã trưởng thành từ đầu ngày.
     protected abstract int ProduceOneDay(bool penFed);
 
+    // Chụp bản sao trạng thái cá thể để lưu, không mang theo tham chiếu tới chuồng hoặc cấu hình.
     public virtual AnimalSaveData CaptureState() => new AnimalSaveData {
         Id = _id, Age = _age, GrowthProgress = _growthProgress
     };
 
+    // Khôi phục cá thể chưa thuộc chuồng sau khi kiểm tra ID, tuổi và tiến độ sinh trưởng.
     public virtual void RestoreState(AnimalSaveData data)
     {
         if (Owner != null) throw new InvalidOperationException("Restore animals through their pen registry.");
@@ -58,6 +68,7 @@ public abstract class Animal
         _growthProgress = data.GrowthProgress;
     }
 
+    // Nâng bộ cấp ID sau khi tải; không hạ xuống để tránh tái sử dụng ID đã cấp.
     public static void EnsureNextId(int nextId)
     {
         if (nextId < 1) throw new ArgumentOutOfRangeException(nameof(nextId));

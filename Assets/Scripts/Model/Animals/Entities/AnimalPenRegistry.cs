@@ -8,9 +8,11 @@ public sealed class AnimalPenRegistry : IAnimalQuery
     private readonly Dictionary<AnimalType, AnimalDefinition> _definitions;
     private readonly List<IAnimalCreator> _creators;
 
+    // Khởi tạo đủ năm chuồng trống với cấu hình và hai creator mặc định.
     public AnimalPenRegistry() : this(AnimalDefinition.CreateDefaults(),
         new IAnimalCreator[] { new PeriodicProductAnimalCreator(), new HarvestOnlyAnimalCreator() }) { }
 
+    // Đăng ký cấu hình các loài; mỗi loài phải có đúng một creator phù hợp và một chuồng.
     public AnimalPenRegistry(IEnumerable<AnimalDefinition> definitions, IEnumerable<IAnimalCreator> creators)
     {
         if (definitions == null) throw new ArgumentNullException(nameof(definitions));
@@ -32,33 +34,43 @@ public sealed class AnimalPenRegistry : IAnimalQuery
         _pens = CreatePens();
     }
 
+    // Dựng bộ chuồng trống có kiểm tra ID liên chuồng, dùng lúc bắt đầu ván và lúc tải dữ liệu.
     private Dictionary<AnimalType, AnimalPen> CreatePens()
     {
         var pens = new Dictionary<AnimalType, AnimalPen>();
+        // Hàm kiểm tra giữ tham chiếu tới đúng bộ chuồng đang dựng, không lẫn với bộ chuồng của ván cũ.
         foreach (var definition in _definitions.Values)
             pens.Add(definition.Type, new AnimalPen(definition,
                 id => pens.Any(pair => pair.Key != definition.Type && pair.Value.ContainsId(id))));
         return pens;
     }
 
+    // Tra chuồng hoặc ao theo loài; từ chối loại không được đăng ký.
     public AnimalPen GetPen(AnimalType type)
     {
         if (!_pens.TryGetValue(type, out var pen)) throw new ArgumentOutOfRangeException(nameof(type));
         return pen;
     }
 
+    // Đếm cả con non và trưởng thành của loài được yêu cầu.
     public int GetOwnedCount(AnimalType type) => GetPen(type).AnimalCount;
+    // Đếm các con của loài đã đủ điều kiện thu thịt/cá.
     public int GetAdultCount(AnimalType type) => GetPen(type).AdultCount;
+    // Trả sức chứa tối đa, không phải số chỗ trống còn lại.
     public int GetCapacity(AnimalType type) => GetPen(type).Capacity;
+    // Đếm tổng đàn của tất cả năm chuồng và ao.
     public int GetTotalAnimalCount() => _pens.Values.Sum(pen => pen.AnimalCount);
 
+    // Chụp toàn bộ chuồng theo thứ tự loài ổn định để lưu ván.
     public List<AnimalPenSaveData> CaptureState() => _pens.OrderBy(pair => pair.Key)
         .Select(pair => pair.Value.CaptureState()).ToList();
 
+    // Kiểm tra đủ chuồng và ID duy nhất, dựng đàn riêng rồi thay toàn bộ trạng thái khi dữ liệu hợp lệ.
     public void RestoreState(List<AnimalPenSaveData> data)
     {
         if (data == null || data.Count != _pens.Count) throw new ArgumentException("Save must contain every pen.");
         var types = new HashSet<AnimalType>();
+        // Dùng một tập ID cho toàn bản lưu để bắt cả trường hợp hai loài khác nhau bị trùng ID.
         var ids = new HashSet<int>();
         foreach (var savedPen in data)
         {
@@ -84,6 +96,7 @@ public sealed class AnimalPenRegistry : IAnimalQuery
             }
             restored[savedPen.AnimalType].RestoreState(savedPen, animals);
         }
+        // Chỉ thay bộ chuồng ở bước cuối; phía sử dụng cần tra lại GetPen sau khi khôi phục.
         foreach (var pen in _pens.Values) pen.DetachAnimals();
         _pens = restored;
     }
