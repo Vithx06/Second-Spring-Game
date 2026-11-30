@@ -58,6 +58,19 @@ public sealed class AnimalPen
     // Service gọi đúng một lần cho mỗi ngày vừa kết thúc, sau khi kiểm tra đồng hồ chung.
     public void ApplyDailyUpdate(int day)
     {
+        int produced = ValidateDailyUpdate(day);
+        foreach (var animal in _animals) animal.AdvanceOneDay(_fedDay == day);
+        if (produced > 0)
+        {
+            ItemType item = _definition.ProductItem.Value;
+            _storedProducts.TryGetValue(item, out int stored);
+            _storedProducts[item] = stored + produced;
+        }
+    }
+
+    // Service kiểm tra tất cả chuồng trước khi kết toán bất kỳ chuồng nào.
+    internal int ValidateDailyUpdate(int day)
+    {
         if (day < 1 || day < _fedDay) throw new ArgumentOutOfRangeException(nameof(day));
         bool fed = _fedDay == day;
         long produced = 0;
@@ -70,8 +83,7 @@ public sealed class AnimalPen
         }
         int stored = _definition.ProductItem.HasValue && _storedProducts.TryGetValue(_definition.ProductItem.Value, out int count) ? count : 0;
         if (produced + stored > int.MaxValue) throw new OverflowException("Stored product count is too large.");
-        foreach (var animal in _animals) animal.AdvanceOneDay(fed);
-        if (produced > 0) _storedProducts[_definition.ProductItem.Value] = stored + (int)produced;
+        return (int)produced;
     }
 
     public IReadOnlyDictionary<ItemType, int> GetStoredProducts() => _productsView;
