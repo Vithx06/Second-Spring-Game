@@ -104,10 +104,17 @@ public sealed class AnimalPen
 
     public bool RemoveAdults(IReadOnlyList<Animal> animals)
     {
+        if (animals == null || animals.Any(animal => animal == null || !animal.IsAdult())) return false;
+        return RemoveAnimals(animals);
+    }
+
+    // Hoàn nguyên lô con non khi ví từ chối giao dịch; không phải thao tác bán vật nuôi.
+    internal bool RemoveAnimals(IReadOnlyList<Animal> animals)
+    {
         if (animals == null || animals.Count == 0) return false;
         var selected = new HashSet<Animal>();
         foreach (var animal in animals)
-            if (animal == null || !animal.IsAdult() || !_animals.Contains(animal) || !selected.Add(animal)) return false;
+            if (animal == null || !_animals.Contains(animal) || !selected.Add(animal)) return false;
         foreach (var animal in animals)
         {
             _animals.Remove(animal);
