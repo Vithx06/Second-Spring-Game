@@ -45,6 +45,7 @@ Assets/Scripts/
 ├── Model/
 │   ├── Animals/
 │   ├── Economy/
+│   ├── Exceptions/
 │   ├── Inventory/
 │   ├── MainHouse/
 │   ├── Minigames/
@@ -58,7 +59,7 @@ Assets/Scripts/
 └── Views/        # Các file View hiện đặt trực tiếp tại đây
 ```
 
-`Model/` chia theo chín module nghiệp vụ. Trong mỗi module, các thư mục con được tạo theo thành phần thực tế như `Entities`, `Definitions`, `Services`, `Contracts`, `Enums`, `Data`, `Factories` hoặc `Repositories`. Các lớp như `AnimalService`, `ShopFacade` và `SaveManager` vẫn thuộc Model vì chúng xử lý nghiệp vụ, dù tên không có chữ “Model”.
+`Model/` chia theo chín module nghiệp vụ và có thêm `Exceptions/` dùng chung. Trong mỗi module, các thư mục con được tạo theo thành phần thực tế như `Entities`, `Definitions`, `Services`, `Contracts`, `Enums`, `Data`, `Factories` hoặc `Repositories`. Các lớp như `AnimalService`, `ShopFacade` và `SaveManager` vẫn thuộc Model vì chúng xử lý nghiệp vụ, dù tên không có chữ “Model”.
 
 Interface nằm trong module định nghĩa hợp đồng đó: `IInventory` ở `Inventory/Contracts`, `IWallet` ở `Economy/Contracts`, `IGameTimeListener` ở `Time/Contracts`. Module khác sử dụng trực tiếp các hợp đồng này. Lưu/tải nằm trong `Model/Save`; kiến trúc hiện tại không có module thành tựu.
 
@@ -83,6 +84,16 @@ Khi di chuyển asset hoặc script, giữ file `.meta` để Unity giữ liên 
 - **Lưu và tải:** `SaveManager` kiểm tra dữ liệu của từng module trước khi khôi phục. Đọc thông tin bản lưu không thay đổi ván đang chơi. Callback sau tải hoặc rollback thay `AnimalService` cũ bằng service mới và đăng ký lại listener để kết toán đúng ngày. Nếu rollback thất bại, đồng hồ được giữ dừng.
 
 Phần khởi tạo và đăng ký các đối tượng thuộc phía Controller. Model giữ luật nghiệp vụ và các phụ thuộc cần thiết để thực hiện luật đó.
+
+## Báo lỗi nghiệp vụ
+
+Các lệnh ở `FarmingService`, `AnimalService`, `AnimalPurchaseService`, `ShopFacade`, cùng thao tác bắt đầu/nhận thưởng minigame và đổi tốc độ tại nhà chính, dùng exception để báo thất bại. Lệnh hoàn tất mà không ném lỗi nghĩa là đã thành công. Controller bắt `BusinessException` để thông báo lý do; có thể đọc các thuộc tính như loại vật phẩm, lượng cần và lượng hiện có để dùng tên hiển thị phù hợp.
+
+`Inventory.TryAdd`, `TryRemove`, `Wallet.TrySpend`, `TryEarn` và các hàm kiểm tra `Can...` vẫn trả `bool`. Các truy vấn vẫn trả dữ liệu phù hợp, ví dụ giá dự tính có thể là `null` khi không hỗ trợ giao dịch. Trạng thái cây, ô đất và chuồng được thao tác thông qua dịch vụ tương ứng để áp dụng đủ kiểm tra nghiệp vụ.
+
+`SaveManager.SaveGame()`, `LoadGame()` và các hàm tương ứng ở `MainHouseFacade` trả `void`. `ISaveRepository.Write(...)` cũng trả `void`. Không có bản lưu thì tải báo `SaveNotFoundException`; dữ liệu lỗi báo `InvalidSaveDataException`; lỗi đọc/ghi hoặc tải không hoàn tất báo `SaveOperationException`. `GetSaveInfo()` chỉ trả `null` khi chưa có bản lưu, các lỗi khác được chuyển tới nơi gọi. `HasSaveGame()` vẫn là truy vấn `bool` và trả `false` trong lúc manager bận.
+
+`TransactionRollbackException` và `SaveRecoveryException` kế thừa trực tiếp `Exception`, được xử lý riêng với `BusinessException`. Model giữ đồng hồ dừng khi không thể bảo toàn dữ liệu. Controller cần giữ trạng thái dừng, thông báo lỗi nghiêm trọng và cho người chơi tải lại một bản lưu hợp lệ. `SaveRecoveryException` giữ riêng lỗi tải và lỗi rollback, đồng thời đưa cả hai vào `InnerException`.
 
 ## MVC và các mẫu thiết kế khác
 

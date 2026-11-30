@@ -148,7 +148,7 @@ public sealed class MinigameManager : IGameTimeListener
     // Chụp lời mời, mốc giờ và bản sao thưởng chờ nhận; không cho lưu giữa một lượt minigame.
     public MinigameSaveData CaptureState()
     {
-        if (_activeMinigame != null) throw new InvalidOperationException("Cannot save during an active minigame.");
+        if (_activeMinigame != null) throw new SaveNotAllowedException("Một lượt minigame đang diễn ra.");
         return CapturePersistentState();
     }
 

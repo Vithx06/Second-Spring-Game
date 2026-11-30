@@ -58,14 +58,14 @@ public sealed class MainHouseFacade
     }
 
     // Yêu cầu lưu thủ công; UI xác nhận ghi đè trước khi gọi, SaveManager kiểm tra điều kiện của ván.
-    public bool SaveGame() => _saveManager.SaveGame();
+    public void SaveGame() => _saveManager.SaveGame();
 
     // Tải ô lưu và đánh giá lại ván; không tự phát giao dịch hoặc thưởng từ dữ liệu cũ.
-    public bool LoadGame() => _saveManager.LoadGame();
+    public void LoadGame() => _saveManager.LoadGame();
 
     // Cho giao diện biết có tệp lưu để bật thao tác tải hoặc hỏi xác nhận ghi đè.
     public bool HasSaveGame() => _saveManager.HasSaveGame();
 
-    // Lấy thông tin ô lưu để hiển thị thời điểm, ngày và số tiền trước khi ghi đè hoặc tải.
+    // Lấy thông tin ô lưu; null khi chưa có bản lưu, lỗi đọc hoặc dữ liệu lỗi được chuyển tới nơi gọi.
     public (DateTime savedAt, int day, int balance)? GetSaveInfo() => _saveManager.GetSaveInfo();
 }

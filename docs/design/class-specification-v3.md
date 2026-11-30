@@ -1,6 +1,6 @@
 # 1. Sơ đồ lớp tổng thể
 
-Trang **Models Overview — Simplified** thể hiện 57 lớp, interface và kiểu dữ liệu. Trang **Models Overview — Full** mô tả thuộc tính, phương thức và 15 enum. Chín phân hệ gồm trồng trọt, chăn nuôi, kho, tiền tệ, chợ, thời gian, minigame, nhà chính và điều kiện thắng thua, lưu/tải.
+Trang **Models Overview — Simplified** thể hiện các lớp, interface và kiểu dữ liệu chính. Trang **Models Overview — Full** mô tả thuộc tính, phương thức và enum. Chín phân hệ gồm trồng trọt, chăn nuôi, kho, tiền tệ, chợ, thời gian, minigame, nhà chính và điều kiện thắng thua, lưu/tải. Code hiện tại bổ sung các exception nghiệp vụ và phục hồi dùng chung; quy ước API hiện hành được ghi tại mục 12.
 
 | Thành phần | Trách nhiệm |
 | - | - |
@@ -119,7 +119,7 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 - **Được giao hàng mua từ chợ.** Mua 10 trứng gà hết 80 $, giao đơn trứng gà nhận 100 $, ví tăng ròng 20 $. Kho chỉ cần nhận diện loại hàng và số lượng.
 
-- `TradeResult` phân biệt các tình huống như thiếu hàng, thiếu tiền, đầy chuồng, kho đầy hoặc đơn đã giao.
+- Các lệnh giao dịch báo lỗi bằng exception cụ thể như thiếu hàng, thiếu tiền, đầy chuồng, kho đầy hoặc đơn đã giao. Giao dịch thành công hoàn tất lệnh, không trả mã kết quả.
 
 # 7. Đồng hồ và nhà chính
 
@@ -153,6 +153,10 @@ Minigame dùng **30 giây thực, 3 mạng**. Mỗi lời mời tồn tại 1 gi
 - `SaveManager` thu trạng thái qua `CaptureState()`. `JsonSaveRepository` ghi tệp tạm trước khi thay bản chính. Khi tải, kiểm tra dữ liệu trước khi phục hồi. Nếu lỗi giữa chừng thì hoàn nguyên. Khôi phục im lặng, tránh phát lại giao dịch, kết toán ngày hay tặng lại thưởng.
 
 - Sau tải, khôi phục tốc độ, đồng bộ ID vật nuôi để con mua sau có ID mới và gọi `EvaluateRestoredState()` để đánh giá trạng thái ván.
+
+- Không được lưu thì báo `SaveNotAllowedException`. Tải khi chưa có bản lưu báo `SaveNotFoundException`; JSON hoặc trạng thái các phân hệ không hợp lệ báo `InvalidSaveDataException`. Lỗi đọc/ghi và lỗi tải đã hoàn nguyên an toàn báo `SaveOperationException`, có giữ nguyên nhân gốc.
+
+- Nếu tải thất bại và rollback cũng thất bại, giữ đồng hồ dừng và ném `SaveRecoveryException` chứa cả hai nguyên nhân. Đọc thông tin ô lưu chỉ trả `null` khi chưa có bản lưu; bản lưu hỏng hoặc không đọc được phải được báo lỗi cụ thể.
 
 | Nhóm dữ liệu | Trạng thái phải giữ |
 | - | - |
@@ -204,3 +208,18 @@ Giống cây chỉ mua. Nông sản chỉ bán. Phân tăng năng suất và ph�
 | Tải lúc 10:00 rồi cho gà ăn | Chuồng chưa ăn được cho ăn ngay. Chuồng đã ăn bị từ chối mà không mất thức ăn. |
 | Giao 10 trứng mua ở chợ rồi tải lại bản lưu sau giao | Đơn ghi đã hoàn thành. Không thể nhận tiền lần hai. |
 | Qua 00:00 ngày 366 khi chưa đủ tiền | Kết thúc ván trước nghiệp vụ ngày mới. |
+
+# 12. Exception và giao ước API hiện hành
+
+Các file trong `Model/Exceptions/` gồm lớp cha trừu tượng `BusinessException`, 15 lớp lỗi nghiệp vụ và 2 lớp lỗi nghiêm trọng. Controller bắt lỗi nghiệp vụ để thông báo; dữ liệu trong exception giúp xác định đúng mặt hàng, số lượng và lý do bị từ chối.
+
+- **Tài nguyên:** `InsufficientMoneyException`, `InsufficientItemsException`, `InventoryFullException`, `PenFullException`.
+- **Thao tác:** `InvalidQuantityException`, `InvalidActionException`, `OfferNotFoundException`, `TradeNotAllowedException`, `DailyOrderUnavailableException`, `GameNotRunningException`, `MinigameUnavailableException`.
+- **Lưu/tải:** `SaveNotAllowedException`, `SaveNotFoundException`, `InvalidSaveDataException`, `SaveOperationException`.
+- **Không thể phục hồi an toàn:** `TransactionRollbackException` và `SaveRecoveryException` kế thừa trực tiếp `Exception`, được xử lý riêng; Model giữ đồng hồ dừng trước khi chuyển lỗi tới nơi gọi.
+
+Các lệnh `Till`, `Plant`, `Water`, `Fertilize`, `Harvest`, `FeedPen`, `CollectProducts`, `HarvestAnimals`, `Buy`, `Sell`, `BuyAnimal`, `CompleteDailyOrder`, `StartSelected`, `ClaimReward`, `SetSpeed`, `SaveGame`, `LoadGame` ở các dịch vụ/facade trả `void`. Lệnh bị từ chối ném exception tương ứng; các thao tác kiểm tra và các hàm `Try...` cấp thấp vẫn giữ `bool`. Hàm `SetSpeed` cấp thấp của `GameClock` cũng giữ `bool`.
+
+`ISaveRepository.Read()` trả `SaveGame` hoặc ném lỗi đã phân loại, không dùng `null` để gộp tình huống thiếu tệp, dữ liệu hỏng và lỗi đọc. `Write(...)` trả `void`, ghi trọn bản lưu hoặc ném lỗi và giữ bản cũ. Các hàm khôi phục trạng thái cấp thấp tiếp tục kiểm tra tham số; `SaveManager` chuyển lỗi dữ liệu đó thành `InvalidSaveDataException` trước khi áp vào ván đang chơi.
+
+Các hình UML PNG hiện vẫn thể hiện giao ước trả kết quả trước khi bổ sung exception và chưa vẽ bộ exception mới. Khi đối chiếu chữ ký lệnh, sử dụng quy ước tại mục này; cấu trúc module và luật chơi vẫn theo các phần trên.

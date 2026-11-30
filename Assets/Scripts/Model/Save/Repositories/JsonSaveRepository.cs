@@ -24,23 +24,33 @@ public sealed class JsonSaveRepository : ISaveRepository
     {
         try
         {
-            if (!Exists()) return null;
-            return JsonSerializer.Deserialize<SaveGame>(File.ReadAllText(_filePath), _options);
+            var data = JsonSerializer.Deserialize<SaveGame>(File.ReadAllText(_filePath), _options);
+            if (data == null) throw new InvalidSaveDataException("Bản lưu không có nội dung.");
+            return data;
         }
-        catch (IOException) { return null; }
-        catch (UnauthorizedAccessException) { return null; }
-        catch (JsonException) { return null; }
+        // Đọc trực tiếp để phân biệt tệp không tồn tại với lỗi quyền truy cập hoặc lỗi đọc.
+        catch (FileNotFoundException error) { throw new SaveNotFoundException(error); }
+        catch (DirectoryNotFoundException error) { throw new SaveNotFoundException(error); }
+        catch (IOException error) { throw new SaveOperationException("đọc", error); }
+        catch (UnauthorizedAccessException error) { throw new SaveOperationException("đọc", error); }
+        catch (JsonException error) { throw new InvalidSaveDataException("Nội dung JSON bị lỗi.", error); }
     }
 
     // Ghi và flush tệp tạm trước, sau đó thay bản chính; lỗi ghi không được làm mất bản lưu cũ.
-    public bool Write(SaveGame data)
+    public void Write(SaveGame data)
     {
-        if (data == null) return false;
+        if (data == null) throw new InvalidSaveDataException("Không có dữ liệu để ghi.");
+        byte[] json;
+        // Chuyển dữ liệu trước khi mở tệp để lỗi JSON không làm thay đổi bản lưu hoặc tệp tạm.
+        try { json = JsonSerializer.SerializeToUtf8Bytes(data, _options); }
+        catch (Exception error) when (error is JsonException || error is ArgumentException || error is NotSupportedException)
+        {
+            throw new InvalidSaveDataException("Dữ liệu không thể chuyển sang JSON.", error);
+        }
         string temporaryPath = _filePath + ".tmp";
         bool createdTemporary = false;
         try
         {
-            byte[] json = JsonSerializer.SerializeToUtf8Bytes(data, _options);
             Directory.CreateDirectory(Path.GetDirectoryName(_filePath));
             using (var stream = new FileStream(temporaryPath, FileMode.Create, FileAccess.Write, FileShare.None))
             {
@@ -51,12 +61,9 @@ public sealed class JsonSaveRepository : ISaveRepository
             // Replace diễn ra trong cùng thư mục để bản chính không bị ghi đè dở giữa chừng.
             if (Exists()) File.Replace(temporaryPath, _filePath, null);
             else File.Move(temporaryPath, _filePath);
-            return true;
         }
-        catch (IOException) { return false; }
-        catch (UnauthorizedAccessException) { return false; }
-        catch (JsonException) { return false; }
-        catch (ArgumentException) { return false; }
+        catch (IOException error) { throw new SaveOperationException("ghi", error); }
+        catch (UnauthorizedAccessException error) { throw new SaveOperationException("ghi", error); }
         finally
         {
             if (createdTemporary)

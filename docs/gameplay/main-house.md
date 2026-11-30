@@ -21,7 +21,7 @@ Theo đặc tả thiết kế v3, mục 3, 7 và 9. Gameplay hiện hành không
 
 - Thắng ngay khi số dư hiện tại trong ví đạt ít nhất **100.000 $** trong thời hạn **365 ngày game**.
 - Nếu chưa thắng thì thất bại lúc **00:00 ngày 366**, trước các nghiệp vụ của ngày mới.
-- Kết quả ván gồm đang chơi (`InProgress`), thắng (`Won`) và thua (`Lost`).
+- Kết quả ván gồm đang chơi (`Playing`), thắng (`Won`) và thua (`Lost`).
 - Khi ván kết thúc: dừng đồng hồ, hủy lượt minigame đang chơi và chặn thao tác gameplay tiếp theo.
 - Chặn lưu sau khi ván kết thúc.
 - Sau khi tải, đánh giá lại trạng thái ván theo số dư, thời gian và kết quả đã khôi phục.

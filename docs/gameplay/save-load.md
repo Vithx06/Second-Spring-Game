@@ -26,6 +26,13 @@ Theo đặc tả thiết kế v3, mục 9.
 - Khôi phục trạng thái im lặng, tránh phát lại giao dịch, kết toán ngày hoặc tặng lại thưởng.
 - Khôi phục tốc độ và đồng bộ ID để vật nuôi mua sau có ID mới.
 - Đánh giá lại kết quả ván sau khôi phục.
+- Nếu tải thất bại và không thể phục hồi ván cũ, giữ game dừng và thông báo để người chơi tải lại một bản lưu hợp lệ.
+
+## Thông báo khi thất bại
+
+- Phân biệt rõ chưa có bản lưu, bản lưu hỏng, không đọc/ghi được và chưa được phép lưu ở trạng thái hiện tại.
+- Bản lưu hỏng không được hiển thị như chưa có bản lưu. Kiểm tra thông tin ô lưu cũng phải báo lỗi nếu dữ liệu hỏng hoặc không đọc được.
+- Lệnh lưu/tải thất bại phải giữ nguyên ván đang chơi khi có thể hoàn nguyên; lỗi ghi không được làm mất bản lưu cũ.
 
 ## Trường hợp cần giữ đúng
 
