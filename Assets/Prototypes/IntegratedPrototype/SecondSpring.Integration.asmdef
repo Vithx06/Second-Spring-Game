@@ -1,7 +1,0 @@
-{
-  "name": "SecondSpring.Integration",
-  "references": [
-    "SecondSpring.Runtime"
-  ],
-  "autoReferenced": false
-}
