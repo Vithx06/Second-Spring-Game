@@ -14,9 +14,6 @@
 /.idea/
 /.vscode/
 *.csproj
-!/Tools/AnimalLogicTests/AnimalCheck.csproj
-/Tools/AnimalLogicTests/bin/
-/Tools/AnimalLogicTests/obj/
 *.sln
 *.slnx
 *.suo
