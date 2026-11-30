@@ -25,7 +25,7 @@ public sealed class AnimalService : IGameTimeListener
     // Cho cả chuồng ăn một lần/ngày từ giờ quy định, chỉ đánh dấu đã ăn khi trừ đủ thức ăn.
     public bool FeedPen(AnimalType type)
     {
-        if (!Enum.IsDefined(typeof(AnimalType), type)) return false;
+        if (_clock.IsStopped || !Enum.IsDefined(typeof(AnimalType), type)) return false;
         var pen = _pens.GetPen(type);
         int day = _clock.Day;
         if (_clock.Hour < pen.Definition.FeedStartHour || pen.FedDay >= day || pen.AnimalCount == 0) return false;
@@ -53,7 +53,7 @@ public sealed class AnimalService : IGameTimeListener
     // Thu trứng/sữa tối đa theo chỗ trống của kho, giữ sản phẩm còn dư trong chuồng.
     public bool CollectProducts(AnimalType type, ItemType itemType)
     {
-        if (!Enum.IsDefined(typeof(AnimalType), type)) return false;
+        if (_clock.IsStopped || !Enum.IsDefined(typeof(AnimalType), type)) return false;
         var pen = _pens.GetPen(type);
         if (pen.Definition.ProductItem != itemType || !pen.GetStoredProducts().TryGetValue(itemType, out int stored)) return false;
         // Thu sản phẩm định kỳ được phép nhận một phần, khác với lượt thu thịt/cá phải đủ toàn bộ.
@@ -67,7 +67,7 @@ public sealed class AnimalService : IGameTimeListener
     // Thu số con trưởng thành được chọn theo ID; phải nhập đủ sản lượng vào kho mới xóa khỏi đàn.
     public bool HarvestAnimals(AnimalType type, int quantity)
     {
-        if (!Enum.IsDefined(typeof(AnimalType), type) || quantity <= 0) return false;
+        if (_clock.IsStopped || !Enum.IsDefined(typeof(AnimalType), type) || quantity <= 0) return false;
         var pen = _pens.GetPen(type);
         var selected = pen.SelectAdults(quantity);
         if (selected.Count != quantity) return false;
@@ -97,6 +97,7 @@ public sealed class AnimalService : IGameTimeListener
     public void OnDayChanged(int day)
     {
         if (day < 1 || day != _clock.Day) throw new ArgumentOutOfRangeException(nameof(day));
+        if (_clock.IsStopped) return;
         // Callback mang ngày mới, còn thức ăn và sản xuất thuộc ngày cũ vừa đi qua 00:00.
         int finishedDay = day - 1;
         if (finishedDay <= _lastSettledDay) return;

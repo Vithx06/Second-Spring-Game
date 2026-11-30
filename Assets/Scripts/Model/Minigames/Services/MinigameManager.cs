@@ -12,6 +12,7 @@ public sealed class MinigameManager : IGameTimeListener
     private readonly Dictionary<ItemType, int> _pendingRewards = new Dictionary<ItemType, int>();
     private readonly IReadOnlyDictionary<ItemType, int> _rewardsView;
     private readonly IInventory _inventory;
+    private readonly GameClock _clock;
     private readonly Random _random;
     private int _lastProcessedDay;
     private int _lastProcessedHour = -1;
@@ -21,10 +22,11 @@ public sealed class MinigameManager : IGameTimeListener
     public MinigameResult LastResult { get; private set; }
     public IReadOnlyDictionary<ItemType, int> PendingRewards => _rewardsView;
 
-    // Nối kho chung và nguồn ngẫu nhiên; nơi khởi tạo sẽ đăng ký manager với GameClock.
-    public MinigameManager(IInventory inventory, Random random = null)
+    // Nối kho, đồng hồ chung và nguồn ngẫu nhiên; không xử lý gameplay khi đồng hồ đã dừng.
+    public MinigameManager(IInventory inventory, GameClock clock, Random random = null)
     {
         _inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
+        _clock = clock ?? throw new ArgumentNullException(nameof(clock));
         _random = random ?? new Random();
         _rewardsView = new ReadOnlyDictionary<ItemType, int>(_pendingRewards);
     }
@@ -34,6 +36,7 @@ public sealed class MinigameManager : IGameTimeListener
     {
         if (day < 1) throw new ArgumentOutOfRangeException(nameof(day));
         if (hour < 0 || hour > 23) throw new ArgumentOutOfRangeException(nameof(hour));
+        if (_clock.IsStopped) return;
         long currentHour = (long)day * 24 + hour;
         long processedHour = (long)_lastProcessedDay * 24 + _lastProcessedHour;
         // Không phát lại lời mời đã từ chối hoặc đã nhận khi callback giờ bị gọi lặp.
@@ -47,12 +50,15 @@ public sealed class MinigameManager : IGameTimeListener
     }
 
     // Từ chối lời mời hiện tại mà không thay mốc giờ đã xử lý hoặc phần thưởng chờ nhận.
-    public void DeclineInvitation() => _currentInvitation = null;
+    public void DeclineInvitation()
+    {
+        if (!_clock.IsStopped) _currentInvitation = null;
+    }
 
     // Chỉ bắt đầu đúng trò đang được mời và không mở hai lượt đồng thời.
     public bool StartSelected(MinigameType type)
     {
-        if (_activeMinigame != null || _currentInvitation != type) return false;
+        if (_clock.IsStopped || _activeMinigame != null || _currentInvitation != type) return false;
         Minigame game;
         switch (type)
         {
@@ -72,7 +78,7 @@ public sealed class MinigameManager : IGameTimeListener
     {
         if (float.IsNaN(realDeltaSeconds) || float.IsInfinity(realDeltaSeconds) || realDeltaSeconds < 0)
             throw new ArgumentOutOfRangeException(nameof(realDeltaSeconds));
-        if (_activeMinigame == null) return;
+        if (_clock.IsStopped || _activeMinigame == null) return;
         _activeMinigame.Tick(realDeltaSeconds);
         if (_activeMinigame.Result != null) ApplyResult(_activeMinigame.Result);
     }
@@ -81,7 +87,7 @@ public sealed class MinigameManager : IGameTimeListener
     public void HandleInput(MinigameInput input)
     {
         if (input == null) throw new ArgumentNullException(nameof(input));
-        if (_activeMinigame == null) return;
+        if (_clock.IsStopped || _activeMinigame == null) return;
         _activeMinigame.HandleInput(input);
         if (_activeMinigame.Result != null) ApplyResult(_activeMinigame.Result);
     }
@@ -89,7 +95,7 @@ public sealed class MinigameManager : IGameTimeListener
     // Nhận tối đa phần kho còn chứa của một loại thưởng, giữ phần dư để nhận ở lần sau.
     public bool ClaimReward(ItemType itemType)
     {
-        if (!_pendingRewards.TryGetValue(itemType, out int pending)) return false;
+        if (_clock.IsStopped || !_pendingRewards.TryGetValue(itemType, out int pending)) return false;
         int quantity = Math.Min(pending, _inventory.GetRemainingCapacity(itemType));
         if (quantity <= 0 || !_inventory.TryAdd(itemType, quantity)) return false;
         if (quantity == pending) _pendingRewards.Remove(itemType);
@@ -124,6 +130,7 @@ public sealed class MinigameManager : IGameTimeListener
     public void OnDayChanged(int day)
     {
         if (day < 1) throw new ArgumentOutOfRangeException(nameof(day));
+        if (_clock.IsStopped) return;
         if (day > _lastProcessedDay) _currentInvitation = null;
     }
 

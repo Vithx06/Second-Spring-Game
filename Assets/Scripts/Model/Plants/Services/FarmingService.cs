@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public sealed class FarmingService : IGameTimeListener,IFarmingQuery
 {
     private readonly IInventory _inventory;
+    private readonly GameClock _clock;
     private readonly List<FarmPlot> _plots;
     private readonly List<ICropCreator> _creators;
     private readonly Dictionary<ItemType,FertilizerDefinition> _fertilizers;
@@ -13,9 +14,10 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
 
     public FarmingService(IInventory inventory,IEnumerable<FarmPlot> plots,IItemCatalog items,
         IEnumerable<ICropCreator> creators,IEnumerable<FertilizerDefinition> fertilizers,
-        IEnumerable<CropDefinition> definitions=null)
+        GameClock clock,IEnumerable<CropDefinition> definitions=null)
     {
         _inventory=inventory??throw new ArgumentNullException(nameof(inventory));
+        _clock=clock??throw new ArgumentNullException(nameof(clock));
         _items=items??throw new ArgumentNullException(nameof(items));
         _plots=new List<FarmPlot>(plots??throw new ArgumentNullException(nameof(plots)));
         _creators=new List<ICropCreator>(creators??throw new ArgumentNullException(nameof(creators)));
@@ -29,8 +31,8 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
             throw new ArgumentException("Invalid registered farming objects.");
         var ids=new HashSet<int>();
         foreach(var plot in _plots)
-            // Các ô được đánh số phải có ID riêng để không nhầm khi lưu/tải.
-            if(plot.Id>0 && !ids.Add(plot.Id))throw new ArgumentException("Duplicate plot ID.");
+            // Mọi ô, kể cả ID 0, phải có ID riêng để lưu và tải lại đúng vị trí.
+            if(!ids.Add(plot.Id))throw new ArgumentException("Duplicate plot ID.");
         _fertilizers=new Dictionary<ItemType,FertilizerDefinition>();
         foreach(var fertilizer in fertilizers??throw new ArgumentNullException(nameof(fertilizers)))
         {
@@ -40,11 +42,13 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
     }
 
     private bool Owns(FarmPlot plot) => plot!=null && _plots.Contains(plot);
-    public bool Till(FarmPlot plot) => Owns(plot) && plot.StartTilling();
+    public bool Till(FarmPlot plot) => !_clock.IsStopped && Owns(plot) && plot.StartTilling();
 
     public bool Plant(FarmPlot plot,CropDefinition definition)
     {
-        if(!Owns(plot) || !plot.CanPlant() || definition==null)return false;
+        if(_clock.IsStopped || !Owns(plot) || !plot.CanPlant() || definition==null)return false;
+        // Gieo và tải dùng đúng cấu hình đã đăng ký, tránh đổi thông số cây sau khi tải.
+        if(!_definitions.TryGetValue(definition.Type,out var registered) || !ReferenceEquals(definition,registered))return false;
         ItemDefinition seed=_items.FindItem(definition.SeedItem);
         if(seed==null || _items.FindItem(definition.ProductItem)==null || _inventory.GetQuantity(definition.SeedItem)<1)return false;
         ICropCreator creator=_creators.Find(c=>c.CanCreate(definition));
@@ -63,7 +67,7 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
 
     public bool Water(FarmPlot plot)
     {
-        if(!Owns(plot) || plot.CurrentCrop==null)return false;
+        if(_clock.IsStopped || !Owns(plot) || plot.CurrentCrop==null)return false;
         bool result=plot.CurrentCrop.Water();
         RemoveDeadCrop(plot);
         return result;
@@ -71,7 +75,7 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
 
     public bool Fertilize(FarmPlot plot,ItemType fertilizerItem)
     {
-        if(!Owns(plot) || plot.CurrentCrop==null || !plot.CurrentCrop.CanFertilize()
+        if(_clock.IsStopped || !Owns(plot) || plot.CurrentCrop==null || !plot.CurrentCrop.CanFertilize()
             || !_fertilizers.TryGetValue(fertilizerItem,out var fertilizer))return false;
         ItemDefinition item=_items.FindItem(fertilizerItem);
         if(item==null || !_inventory.TryRemove(fertilizerItem,fertilizer.RequiredQuantity))return false;
@@ -83,7 +87,7 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
 
     public bool Harvest(FarmPlot plot)
     {
-        if(!Owns(plot) || plot.CurrentCrop==null || !plot.CurrentCrop.CanHarvest())return false;
+        if(_clock.IsStopped || !Owns(plot) || plot.CurrentCrop==null || !plot.CurrentCrop.CanHarvest())return false;
         Crop crop=plot.CurrentCrop;
         ItemDefinition item=_items.FindItem(crop.Definition.ProductItem);
         if(item==null)return false;
@@ -103,6 +107,7 @@ public sealed class FarmingService : IGameTimeListener,IFarmingQuery
     public void OnTimeElapsed(float deltaTime)
     {
         PlantTime.ValidateDelta(deltaTime);
+        if(_clock.IsStopped)return;
         foreach(FarmPlot plot in _plots)
         {
             plot.UpdateTilling(deltaTime);

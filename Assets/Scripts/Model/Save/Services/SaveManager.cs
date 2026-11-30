@@ -131,7 +131,7 @@ public sealed class SaveManager
         {
             var clock = new GameClock(); clock.RestoreState(data.Clock);
             var inventory = new Inventory(_inventory); inventory.RestoreState(data.InventoryItems);
-            var minigames = new MinigameManager(inventory); minigames.RestoreState(data.Minigame);
+            var minigames = new MinigameManager(inventory, clock); minigames.RestoreState(data.Minigame);
             long savedHour = (long)data.Clock.CurrentDay * 24 + data.Clock.CurrentHour;
             long invitationHour = (long)data.Minigame.LastProcessedDay * 24 + data.Minigame.LastProcessedHour;
             if (invitationHour > savedHour || (data.Minigame.CurrentInvitation.HasValue && invitationHour != savedHour)

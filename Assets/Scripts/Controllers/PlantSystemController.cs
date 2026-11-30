@@ -54,7 +54,7 @@ public sealed class PlantSystemController : MonoBehaviour
         _view.Initialize(this);
         foreach(var plot in _plots)plot.Initialize(this,_view);
         Farming=new FarmingService(Inventory,_plots.Select(p=>p.Model),Catalog,
-            new ICropCreator[]{new SingleHarvestCropCreator(),new RegrowingCropCreator()},FertilizerDefinition.CreateDefaults(),Crops);
+            new ICropCreator[]{new SingleHarvestCropCreator(),new RegrowingCropCreator()},FertilizerDefinition.CreateDefaults(),Clock,Crops);
         // One shared clock delivers game hours to the farming model.
         Clock.Subscribe(Farming);
         RefreshPlots();

@@ -7,17 +7,19 @@ public sealed class AnimalPurchaseService
     private readonly IWallet _wallet;
     private readonly ShopCatalog _catalog;
     private readonly AnimalPenRegistry _penRegistry;
+    private readonly GameClock _clock;
     private readonly Dictionary<AnimalType, AnimalDefinition> _definitions;
     private readonly List<IAnimalCreator> _creators;
     private bool _trading;
 
     // Nối ví, bảng giá và chuồng; kiểm tra các cấu hình dùng chung và creator trước khi cho phép mua.
-    public AnimalPurchaseService(IWallet wallet, ShopCatalog catalog, AnimalPenRegistry penRegistry,
+    public AnimalPurchaseService(IWallet wallet, ShopCatalog catalog, AnimalPenRegistry penRegistry, GameClock clock,
         IEnumerable<AnimalDefinition> definitions = null, IEnumerable<IAnimalCreator> creators = null)
     {
         _wallet = wallet ?? throw new ArgumentNullException(nameof(wallet));
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _penRegistry = penRegistry ?? throw new ArgumentNullException(nameof(penRegistry));
+        _clock = clock ?? throw new ArgumentNullException(nameof(clock));
         _definitions = new Dictionary<AnimalType, AnimalDefinition>();
         _creators = (creators ?? new IAnimalCreator[] {
             new PeriodicProductAnimalCreator(), new HarvestOnlyAnimalCreator()
@@ -41,7 +43,7 @@ public sealed class AnimalPurchaseService
     public TradeResult BuyAnimal(AnimalType type, int quantity)
     {
         // BalanceChanged có thể gọi ngược service; chặn giao dịch lồng nhau khi lượt hiện tại chưa kết thúc.
-        if (_trading) return TradeResult.TransactionFailed;
+        if (_trading || _clock.IsStopped) return TradeResult.TransactionFailed;
         _trading = true;
         try
         {
