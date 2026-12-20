@@ -498,8 +498,6 @@ GameObject:
   - component: {fileID: 46865839}
   - component: {fileID: 46865840}
   - component: {fileID: 46865842}
-  - component: {fileID: 46865841}
-  - component: {fileID: 46865843}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 12"
   m_TagString: Untagged
@@ -583,20 +581,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &46865841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 46865838}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 12
-  _tillingDuration: 1
 --- !u!61 &46865842
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -643,20 +627,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &46865843
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 46865838}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 46865840}
-  _crop: {fileID: 358391872}
 --- !u!1 &132493293
 GameObject:
   m_ObjectHideFlags: 0
@@ -690,28 +660,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &132493295
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 132493293}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 132493296}
-  frames:
-  - {fileID: 21300001, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
-  - {fileID: 21300002, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
-  - {fileID: 21300003, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
-  - {fileID: 21300004, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0
 --- !u!212 &132493296
 SpriteRenderer:
   serializedVersion: 3
@@ -783,8 +731,6 @@ GameObject:
   - component: {fileID: 137047344}
   - component: {fileID: 137047348}
   - component: {fileID: 137047347}
-  - component: {fileID: 137047346}
-  - component: {fileID: 137047345}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 27"
   m_TagString: Untagged
@@ -808,34 +754,6 @@ Transform:
   - {fileID: 9382742}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &137047345
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 137047343}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 137047348}
-  _crop: {fileID: 9382743}
---- !u!114 &137047346
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 137047343}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 27
-  _tillingDuration: 1
 --- !u!61 &137047347
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -953,8 +871,6 @@ GameObject:
   - component: {fileID: 182740107}
   - component: {fileID: 182740111}
   - component: {fileID: 182740110}
-  - component: {fileID: 182740109}
-  - component: {fileID: 182740108}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 21"
   m_TagString: Untagged
@@ -978,34 +894,6 @@ Transform:
   - {fileID: 1844261602}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &182740108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182740106}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 182740111}
-  _crop: {fileID: 1844261603}
---- !u!114 &182740109
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182740106}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 21
-  _tillingDuration: 1
 --- !u!61 &182740110
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1123,8 +1011,6 @@ GameObject:
   - component: {fileID: 207824412}
   - component: {fileID: 207824413}
   - component: {fileID: 207824415}
-  - component: {fileID: 207824414}
-  - component: {fileID: 207824416}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 06"
   m_TagString: Untagged
@@ -1208,20 +1094,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &207824414
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 207824411}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 6
-  _tillingDuration: 1
 --- !u!61 &207824415
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1268,20 +1140,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &207824416
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 207824411}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 207824413}
-  _crop: {fileID: 2106477664}
 --- !u!1 &273668073
 GameObject:
   m_ObjectHideFlags: 0
@@ -1293,8 +1151,6 @@ GameObject:
   - component: {fileID: 273668078}
   - component: {fileID: 273668077}
   - component: {fileID: 273668076}
-  - component: {fileID: 273668075}
-  - component: {fileID: 273668074}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 33"
   m_TagString: Untagged
@@ -1302,34 +1158,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &273668074
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 273668073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 273668077}
-  _crop: {fileID: 749612804}
---- !u!114 &273668075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 273668073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 33
-  _tillingDuration: 1
 --- !u!61 &273668076
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1555,8 +1383,6 @@ GameObject:
   - component: {fileID: 320488241}
   - component: {fileID: 320488242}
   - component: {fileID: 320488244}
-  - component: {fileID: 320488243}
-  - component: {fileID: 320488245}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 08"
   m_TagString: Untagged
@@ -1640,20 +1466,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &320488243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 320488240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 8
-  _tillingDuration: 1
 --- !u!61 &320488244
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1700,20 +1512,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &320488245
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 320488240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 320488242}
-  _crop: {fileID: 287601124}
 --- !u!1 &336036139
 GameObject:
   m_ObjectHideFlags: 0
@@ -1725,8 +1523,6 @@ GameObject:
   - component: {fileID: 336036140}
   - component: {fileID: 336036141}
   - component: {fileID: 336036143}
-  - component: {fileID: 336036142}
-  - component: {fileID: 336036144}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 02"
   m_TagString: Untagged
@@ -1810,20 +1606,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &336036142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 336036139}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 2
-  _tillingDuration: 1
 --- !u!61 &336036143
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1870,20 +1652,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &336036144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 336036139}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 336036141}
-  _crop: {fileID: 1457654537}
 --- !u!1 &358391870
 GameObject:
   m_ObjectHideFlags: 0
@@ -2079,8 +1847,9 @@ GameObject:
   - component: {fileID: 382608750}
   - component: {fileID: 382608749}
   - component: {fileID: 382608751}
-  - component: {fileID: 382608752}
   - component: {fileID: 382608753}
+  - component: {fileID: 382608752}
+  - component: {fileID: 651138679}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2115,10 +1884,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.13159758
-    y: 0
-    width: 0.73680484
-    height: 1
+    x: 0
+    y: 0.02545988
+    width: 1
+    height: 0.9490802
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -2162,18 +1931,6 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 382608748}
   m_Enabled: 1
---- !u!114 &382608752
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 382608748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b05d9120fbed4ee18b4e83b80cd599cb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneCamera
 --- !u!114 &382608753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2229,8 +1986,6 @@ GameObject:
   - component: {fileID: 386186319}
   - component: {fileID: 386186323}
   - component: {fileID: 386186322}
-  - component: {fileID: 386186321}
-  - component: {fileID: 386186320}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 25"
   m_TagString: Untagged
@@ -2254,34 +2009,6 @@ Transform:
   - {fileID: 871874091}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &386186320
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 386186318}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 386186323}
-  _crop: {fileID: 871874092}
---- !u!114 &386186321
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 386186318}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 25
-  _tillingDuration: 1
 --- !u!61 &386186322
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2398,6 +2125,7 @@ GameObject:
   m_Component:
   - component: {fileID: 453981202}
   - component: {fileID: 453981203}
+  - component: {fileID: 11000000001}
   m_Layer: 0
   m_Name: "Chu\u1ED3ng b\xF2"
   m_TagString: Untagged
@@ -2767,8 +2495,6 @@ GameObject:
   - component: {fileID: 530388192}
   - component: {fileID: 530388191}
   - component: {fileID: 530388190}
-  - component: {fileID: 530388189}
-  - component: {fileID: 530388188}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 36"
   m_TagString: Untagged
@@ -2776,34 +2502,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &530388188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 530388187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 530388191}
-  _crop: {fileID: 973472569}
---- !u!114 &530388189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 530388187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 36
-  _tillingDuration: 1
 --- !u!61 &530388190
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2959,28 +2657,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &535701873
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 535701871}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 535701874}
-  frames:
-  - {fileID: 21300001, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300002, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300003, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300004, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0
 --- !u!212 &535701874
 SpriteRenderer:
   serializedVersion: 3
@@ -3144,8 +2820,6 @@ GameObject:
   - component: {fileID: 572049857}
   - component: {fileID: 572049856}
   - component: {fileID: 572049855}
-  - component: {fileID: 572049854}
-  - component: {fileID: 572049853}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 39"
   m_TagString: Untagged
@@ -3153,34 +2827,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &572049853
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 572049852}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 572049856}
-  _crop: {fileID: 2120972987}
---- !u!114 &572049854
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 572049852}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 39
-  _tillingDuration: 1
 --- !u!61 &572049855
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3314,8 +2960,6 @@ GameObject:
   - component: {fileID: 573749503}
   - component: {fileID: 573749502}
   - component: {fileID: 573749501}
-  - component: {fileID: 573749500}
-  - component: {fileID: 573749499}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 37"
   m_TagString: Untagged
@@ -3323,34 +2967,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &573749499
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 573749498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 573749502}
-  _crop: {fileID: 1497194843}
---- !u!114 &573749500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 573749498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 37
-  _tillingDuration: 1
 --- !u!61 &573749501
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3484,8 +3100,6 @@ GameObject:
   - component: {fileID: 584335256}
   - component: {fileID: 584335260}
   - component: {fileID: 584335259}
-  - component: {fileID: 584335258}
-  - component: {fileID: 584335257}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 16"
   m_TagString: Untagged
@@ -3509,34 +3123,6 @@ Transform:
   - {fileID: 928697849}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &584335257
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 584335255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 584335260}
-  _crop: {fileID: 928697850}
---- !u!114 &584335258
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 584335255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 16
-  _tillingDuration: 1
 --- !u!61 &584335259
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3746,8 +3332,6 @@ GameObject:
   - component: {fileID: 628085276}
   - component: {fileID: 628085280}
   - component: {fileID: 628085279}
-  - component: {fileID: 628085278}
-  - component: {fileID: 628085277}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 26"
   m_TagString: Untagged
@@ -3771,34 +3355,6 @@ Transform:
   - {fileID: 1484719694}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &628085277
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 628085275}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 628085280}
-  _crop: {fileID: 1484719695}
---- !u!114 &628085278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 628085275}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 26
-  _tillingDuration: 1
 --- !u!61 &628085279
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3915,6 +3471,7 @@ GameObject:
   m_Component:
   - component: {fileID: 651138677}
   - component: {fileID: 651138678}
+  - component: {fileID: 11000000009}
   m_Layer: 0
   m_Name: "X\u01B0\u1EDFng ch\u1EBF bi\u1EBFn"
   m_TagString: Untagged
@@ -4099,6 +3656,7 @@ GameObject:
   m_Component:
   - component: {fileID: 685506020}
   - component: {fileID: 685506021}
+  - component: {fileID: 11000000002}
   m_Layer: 0
   m_Name: "Chu\u1ED3ng l\u1EE3n"
   m_TagString: Untagged
@@ -4192,8 +3750,6 @@ GameObject:
   - component: {fileID: 708504300}
   - component: {fileID: 708504304}
   - component: {fileID: 708504303}
-  - component: {fileID: 708504302}
-  - component: {fileID: 708504301}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 22"
   m_TagString: Untagged
@@ -4217,34 +3773,6 @@ Transform:
   - {fileID: 462515812}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &708504301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 708504299}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 708504304}
-  _crop: {fileID: 462515813}
---- !u!114 &708504302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 708504299}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 22
-  _tillingDuration: 1
 --- !u!61 &708504303
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4454,8 +3982,6 @@ GameObject:
   - component: {fileID: 743873271}
   - component: {fileID: 743873275}
   - component: {fileID: 743873274}
-  - component: {fileID: 743873273}
-  - component: {fileID: 743873272}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 30"
   m_TagString: Untagged
@@ -4479,34 +4005,6 @@ Transform:
   - {fileID: 728717197}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &743873272
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 743873270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 743873275}
-  _crop: {fileID: 728717198}
---- !u!114 &743873273
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 743873270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 30
-  _tillingDuration: 1
 --- !u!61 &743873274
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4716,8 +4214,6 @@ GameObject:
   - component: {fileID: 777883464}
   - component: {fileID: 777883465}
   - component: {fileID: 777883467}
-  - component: {fileID: 777883466}
-  - component: {fileID: 777883468}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 04"
   m_TagString: Untagged
@@ -4801,20 +4297,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &777883466
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 777883463}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 4
-  _tillingDuration: 1
 --- !u!61 &777883467
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4861,20 +4343,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &777883468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 777883463}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 777883465}
-  _crop: {fileID: 1000027603}
 --- !u!1 &810731380
 GameObject:
   m_ObjectHideFlags: 0
@@ -4977,6 +4445,7 @@ GameObject:
   m_Component:
   - component: {fileID: 855652556}
   - component: {fileID: 855652557}
+  - component: {fileID: 11000000003}
   m_Layer: 0
   m_Name: "Chu\u1ED3ng v\u1ECBt"
   m_TagString: Untagged
@@ -4994,7 +4463,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -6.94, y: -2.04, z: 0}
-  m_LocalScale: {x: 1.0423999, y: 1.0423999, z: 1.0423999}
+  m_LocalScale: {x: 1.0498009, y: 1.0498009, z: 1.0498009}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128738411}
@@ -5161,6 +4630,7 @@ GameObject:
   m_Component:
   - component: {fileID: 864360628}
   - component: {fileID: 864360629}
+  - component: {fileID: 11000000006}
   m_Layer: 0
   m_Name: "Ch\u1EE3"
   m_TagString: Untagged
@@ -5346,8 +4816,6 @@ GameObject:
   - component: {fileID: 874788844}
   - component: {fileID: 874788848}
   - component: {fileID: 874788847}
-  - component: {fileID: 874788846}
-  - component: {fileID: 874788845}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 18"
   m_TagString: Untagged
@@ -5371,34 +4839,6 @@ Transform:
   - {fileID: 935079196}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &874788845
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 874788843}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 874788848}
-  _crop: {fileID: 935079197}
---- !u!114 &874788846
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 874788843}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 18
-  _tillingDuration: 1
 --- !u!61 &874788847
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5516,8 +4956,6 @@ GameObject:
   - component: {fileID: 880309181}
   - component: {fileID: 880309182}
   - component: {fileID: 880309184}
-  - component: {fileID: 880309183}
-  - component: {fileID: 880309185}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 05"
   m_TagString: Untagged
@@ -5601,20 +5039,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &880309183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880309180}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 5
-  _tillingDuration: 1
 --- !u!61 &880309184
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5661,20 +5085,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &880309185
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880309180}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 880309182}
-  _crop: {fileID: 1705051870}
 --- !u!1 &884315645
 GameObject:
   m_ObjectHideFlags: 0
@@ -5686,8 +5096,6 @@ GameObject:
   - component: {fileID: 884315646}
   - component: {fileID: 884315647}
   - component: {fileID: 884315649}
-  - component: {fileID: 884315648}
-  - component: {fileID: 884315650}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 03"
   m_TagString: Untagged
@@ -5771,20 +5179,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &884315648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 884315645}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 3
-  _tillingDuration: 1
 --- !u!61 &884315649
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5831,20 +5225,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &884315650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 884315645}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 884315647}
-  _crop: {fileID: 1126693816}
 --- !u!1 &892864531
 GameObject:
   m_ObjectHideFlags: 0
@@ -5878,24 +5258,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &892864533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 892864531}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 0}
-  frames: []
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0.115
-  phase: 0
 --- !u!212 &892864534
 SpriteRenderer:
   serializedVersion: 3
@@ -5967,8 +5329,6 @@ GameObject:
   - component: {fileID: 898237145}
   - component: {fileID: 898237146}
   - component: {fileID: 898237148}
-  - component: {fileID: 898237147}
-  - component: {fileID: 898237149}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 10"
   m_TagString: Untagged
@@ -6052,20 +5412,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &898237147
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 898237144}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 10
-  _tillingDuration: 1
 --- !u!61 &898237148
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6112,20 +5458,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &898237149
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 898237144}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 898237146}
-  _crop: {fileID: 1532363590}
 --- !u!1 &928697848
 GameObject:
   m_ObjectHideFlags: 0
@@ -6527,28 +5859,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &975933510
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 975933508}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 975933511}
-  frames:
-  - {fileID: 21300001, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
-  - {fileID: 21300002, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
-  - {fileID: 21300003, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
-  - {fileID: 21300004, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0
 --- !u!212 &975933511
 SpriteRenderer:
   serializedVersion: 3
@@ -6804,8 +6114,6 @@ GameObject:
   - component: {fileID: 1009886568}
   - component: {fileID: 1009886572}
   - component: {fileID: 1009886571}
-  - component: {fileID: 1009886570}
-  - component: {fileID: 1009886569}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 24"
   m_TagString: Untagged
@@ -6829,34 +6137,6 @@ Transform:
   - {fileID: 1301382415}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1009886569
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1009886567}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1009886572}
-  _crop: {fileID: 1301382416}
---- !u!114 &1009886570
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1009886567}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 24
-  _tillingDuration: 1
 --- !u!61 &1009886571
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6973,6 +6253,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1013773045}
   - component: {fileID: 1013773046}
+  - component: {fileID: 11000000005}
   m_Layer: 0
   m_Name: "Khung ao c\xE1"
   m_TagString: Untagged
@@ -7066,8 +6347,6 @@ GameObject:
   - component: {fileID: 1022274146}
   - component: {fileID: 1022274145}
   - component: {fileID: 1022274144}
-  - component: {fileID: 1022274143}
-  - component: {fileID: 1022274142}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 35"
   m_TagString: Untagged
@@ -7075,34 +6354,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1022274142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1022274141}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1022274145}
-  _crop: {fileID: 618858437}
---- !u!114 &1022274143
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1022274141}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 35
-  _tillingDuration: 1
 --- !u!61 &1022274144
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7258,24 +6509,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1055186667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1055186665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 0}
-  frames: []
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0.09
-  phase: 0
 --- !u!212 &1055186668
 SpriteRenderer:
   serializedVersion: 3
@@ -7347,8 +6580,6 @@ GameObject:
   - component: {fileID: 1067943809}
   - component: {fileID: 1067943813}
   - component: {fileID: 1067943812}
-  - component: {fileID: 1067943811}
-  - component: {fileID: 1067943810}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 29"
   m_TagString: Untagged
@@ -7372,34 +6603,6 @@ Transform:
   - {fileID: 1652848828}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1067943810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1067943808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1067943813}
-  _crop: {fileID: 1652848829}
---- !u!114 &1067943811
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1067943808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 29
-  _tillingDuration: 1
 --- !u!61 &1067943812
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7609,8 +6812,6 @@ GameObject:
   - component: {fileID: 1227483370}
   - component: {fileID: 1227483369}
   - component: {fileID: 1227483368}
-  - component: {fileID: 1227483367}
-  - component: {fileID: 1227483366}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 38"
   m_TagString: Untagged
@@ -7618,34 +6819,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1227483366
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1227483365}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1227483369}
-  _crop: {fileID: 2066511660}
---- !u!114 &1227483367
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1227483365}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 38
-  _tillingDuration: 1
 --- !u!61 &1227483368
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7801,24 +6974,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1241731956
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241731954}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 0}
-  frames: []
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0.14
-  phase: 0
 --- !u!212 &1241731957
 SpriteRenderer:
   serializedVersion: 3
@@ -8087,8 +7242,6 @@ GameObject:
   - component: {fileID: 1351728615}
   - component: {fileID: 1351728619}
   - component: {fileID: 1351728618}
-  - component: {fileID: 1351728617}
-  - component: {fileID: 1351728616}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 31"
   m_TagString: Untagged
@@ -8112,34 +7265,6 @@ Transform:
   - {fileID: 1648724781}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1351728616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1351728614}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1351728619}
-  _crop: {fileID: 1648724782}
---- !u!114 &1351728617
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1351728614}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 31
-  _tillingDuration: 1
 --- !u!61 &1351728618
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8256,6 +7381,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1359762348}
   - component: {fileID: 1359762349}
+  - component: {fileID: 11000000007}
   m_Layer: 0
   m_Name: "Nh\xE0 ch\xEDnh"
   m_TagString: Untagged
@@ -8441,8 +7567,6 @@ GameObject:
   - component: {fileID: 1395651668}
   - component: {fileID: 1395651667}
   - component: {fileID: 1395651666}
-  - component: {fileID: 1395651665}
-  - component: {fileID: 1395651664}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 34"
   m_TagString: Untagged
@@ -8450,34 +7574,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1395651664
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1395651663}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1395651667}
-  _crop: {fileID: 1496986322}
---- !u!114 &1395651665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1395651663}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 34
-  _tillingDuration: 1
 --- !u!61 &1395651666
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8610,6 +7706,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1413768757}
   - component: {fileID: 1413768758}
+  - component: {fileID: 11000000004}
   m_Layer: 0
   m_Name: "Chu\u1ED3ng g\xE0"
   m_TagString: Untagged
@@ -9163,8 +8260,6 @@ GameObject:
   - component: {fileID: 1497775414}
   - component: {fileID: 1497775415}
   - component: {fileID: 1497775417}
-  - component: {fileID: 1497775416}
-  - component: {fileID: 1497775418}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 01"
   m_TagString: Untagged
@@ -9248,20 +8343,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1497775416
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1497775413}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 1
-  _tillingDuration: 1
 --- !u!61 &1497775417
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9308,20 +8389,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &1497775418
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1497775413}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1497775415}
-  _crop: {fileID: 1488502507}
 --- !u!1 &1514444276
 GameObject:
   m_ObjectHideFlags: 0
@@ -9373,8 +8440,6 @@ GameObject:
   - component: {fileID: 1525234118}
   - component: {fileID: 1525234122}
   - component: {fileID: 1525234121}
-  - component: {fileID: 1525234120}
-  - component: {fileID: 1525234119}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 23"
   m_TagString: Untagged
@@ -9398,34 +8463,6 @@ Transform:
   - {fileID: 1005146990}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1525234119
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1525234117}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1525234122}
-  _crop: {fileID: 1005146991}
---- !u!114 &1525234120
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1525234117}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 23
-  _tillingDuration: 1
 --- !u!61 &1525234121
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9635,8 +8672,6 @@ GameObject:
   - component: {fileID: 1539393846}
   - component: {fileID: 1539393847}
   - component: {fileID: 1539393849}
-  - component: {fileID: 1539393848}
-  - component: {fileID: 1539393850}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 11"
   m_TagString: Untagged
@@ -9720,20 +8755,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1539393848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1539393845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 11
-  _tillingDuration: 1
 --- !u!61 &1539393849
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9780,20 +8801,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &1539393850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1539393845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1539393847}
-  _crop: {fileID: 20779731}
 --- !u!1 &1539790025
 GameObject:
   m_ObjectHideFlags: 0
@@ -9805,8 +8812,6 @@ GameObject:
   - component: {fileID: 1539790026}
   - component: {fileID: 1539790030}
   - component: {fileID: 1539790029}
-  - component: {fileID: 1539790028}
-  - component: {fileID: 1539790027}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 19"
   m_TagString: Untagged
@@ -9830,34 +8835,6 @@ Transform:
   - {fileID: 1924054563}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1539790027
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1539790025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1539790030}
-  _crop: {fileID: 1924054564}
---- !u!114 &1539790028
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1539790025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 19
-  _tillingDuration: 1
 --- !u!61 &1539790029
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9975,8 +8952,6 @@ GameObject:
   - component: {fileID: 1557912827}
   - component: {fileID: 1557912828}
   - component: {fileID: 1557912830}
-  - component: {fileID: 1557912829}
-  - component: {fileID: 1557912831}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 09"
   m_TagString: Untagged
@@ -10060,20 +9035,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1557912829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1557912826}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 9
-  _tillingDuration: 1
 --- !u!61 &1557912830
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10120,20 +9081,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &1557912831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1557912826}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1557912828}
-  _crop: {fileID: 547897925}
 --- !u!1 &1584388845
 GameObject:
   m_ObjectHideFlags: 0
@@ -10143,8 +9090,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1584388848}
-  - component: {fileID: 1584388847}
-  - component: {fileID: 1584388846}
   m_Layer: 0
   m_Name: "05 \xB7 Tr\u1ED3ng tr\u1ECDt v\xE0 kho"
   m_TagString: Untagged
@@ -10152,136 +9097,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1584388846
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1584388845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a7178827d0246fdb6c92cf67ec89a1e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantSystemController
-  _mapCamera: {fileID: 382608749}
-  _warehouse: {fileID: 1668874019}
-  _plots:
-  - {fileID: 1497775416}
-  - {fileID: 336036142}
-  - {fileID: 884315648}
-  - {fileID: 777883466}
-  - {fileID: 880309183}
-  - {fileID: 207824414}
-  - {fileID: 1905267088}
-  - {fileID: 320488243}
-  - {fileID: 1557912829}
-  - {fileID: 898237147}
-  - {fileID: 1539393848}
-  - {fileID: 46865841}
-  - {fileID: 1945935751}
-  - {fileID: 1690100131}
-  - {fileID: 1784864188}
-  - {fileID: 584335258}
-  - {fileID: 1633218624}
-  - {fileID: 874788846}
-  - {fileID: 1539790028}
-  - {fileID: 1993400358}
-  - {fileID: 182740109}
-  - {fileID: 708504302}
-  - {fileID: 1525234120}
-  - {fileID: 1009886570}
-  - {fileID: 386186321}
-  - {fileID: 628085278}
-  - {fileID: 137047346}
-  - {fileID: 1992082138}
-  - {fileID: 1067943811}
-  - {fileID: 743873273}
-  - {fileID: 1351728617}
-  - {fileID: 1817017956}
-  - {fileID: 273668075}
-  - {fileID: 1395651665}
-  - {fileID: 1022274143}
-  - {fileID: 530388189}
-  - {fileID: 573749500}
-  - {fileID: 1227483367}
-  - {fileID: 572049854}
---- !u!114 &1584388847
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1584388845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9298e48e3324577a2e275098d1e9f14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantSystemView
-  _soilAndCropSprites:
-  - {fileID: 21300046, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300045, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300044, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300043, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300042, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300041, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300040, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300039, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300038, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300037, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300036, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300035, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300034, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300033, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300032, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300031, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300030, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300029, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300028, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300027, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300026, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300025, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300024, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300023, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300022, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300021, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300020, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300019, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300018, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300017, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300016, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300015, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300014, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300013, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300012, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300011, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300010, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300009, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300008, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300006, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300005, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300004, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300003, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300002, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300007, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  - {fileID: 21300001, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
-  _itemSprites:
-  - {fileID: 21300016, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300015, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300014, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300013, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300012, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300011, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300010, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300009, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300008, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300007, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300006, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300005, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300004, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300003, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300002, guid: df567615122942d9982da9eb5444bb6f, type: 3}
-  - {fileID: 21300001, guid: df567615122942d9982da9eb5444bb6f, type: 3}
 --- !u!4 &1584388848
 Transform:
   m_ObjectHideFlags: 0
@@ -10330,24 +9145,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1630189287
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1630189285}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 0}
-  frames: []
-  framesPerSecond: 6
-  rotationSpeed: -16
-  driftSpeed: 0
-  phase: 0
 --- !u!212 &1630189288
 SpriteRenderer:
   serializedVersion: 3
@@ -10419,8 +9216,6 @@ GameObject:
   - component: {fileID: 1633218622}
   - component: {fileID: 1633218626}
   - component: {fileID: 1633218625}
-  - component: {fileID: 1633218624}
-  - component: {fileID: 1633218623}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 17"
   m_TagString: Untagged
@@ -10444,34 +9239,6 @@ Transform:
   - {fileID: 1902259901}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1633218623
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1633218621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1633218626}
-  _crop: {fileID: 1902259902}
---- !u!114 &1633218624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1633218621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 17
-  _tillingDuration: 1
 --- !u!61 &1633218625
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10772,6 +9539,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1668874018}
   - component: {fileID: 1668874019}
+  - component: {fileID: 11000000008}
   m_Layer: 0
   m_Name: "Nh\xE0 kho"
   m_TagString: Untagged
@@ -10932,28 +9700,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1679563509
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1679563507}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 1679563508}
-  frames:
-  - {fileID: 21300001, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
-  - {fileID: 21300002, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
-  - {fileID: 21300003, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
-  - {fileID: 21300004, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0.3
-  phase: 0.2
 --- !u!4 &1679563510
 Transform:
   m_ObjectHideFlags: 0
@@ -10980,8 +9726,6 @@ GameObject:
   - component: {fileID: 1690100129}
   - component: {fileID: 1690100130}
   - component: {fileID: 1690100132}
-  - component: {fileID: 1690100131}
-  - component: {fileID: 1690100133}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 14"
   m_TagString: Untagged
@@ -11065,20 +9809,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1690100131
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1690100128}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 14
-  _tillingDuration: 1
 --- !u!61 &1690100132
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11125,20 +9855,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &1690100133
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1690100128}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1690100130}
-  _crop: {fileID: 21344148}
 --- !u!1 &1695210942
 GameObject:
   m_ObjectHideFlags: 0
@@ -11426,8 +10142,6 @@ GameObject:
   - component: {fileID: 1784864186}
   - component: {fileID: 1784864187}
   - component: {fileID: 1784864189}
-  - component: {fileID: 1784864188}
-  - component: {fileID: 1784864190}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 15"
   m_TagString: Untagged
@@ -11511,20 +10225,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1784864188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1784864185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 15
-  _tillingDuration: 1
 --- !u!61 &1784864189
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11571,20 +10271,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &1784864190
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1784864185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1784864187}
-  _crop: {fileID: 23639837}
 --- !u!1 &1793313968
 GameObject:
   m_ObjectHideFlags: 0
@@ -11618,28 +10304,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1793313970
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1793313968}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 1793313971}
-  frames:
-  - {fileID: 21300001, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300002, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300003, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300004, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0.3
 --- !u!212 &1793313971
 SpriteRenderer:
   serializedVersion: 3
@@ -11711,8 +10375,6 @@ GameObject:
   - component: {fileID: 1817017954}
   - component: {fileID: 1817017958}
   - component: {fileID: 1817017957}
-  - component: {fileID: 1817017956}
-  - component: {fileID: 1817017955}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 32"
   m_TagString: Untagged
@@ -11736,34 +10398,6 @@ Transform:
   - {fileID: 938057102}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1817017955
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1817017953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1817017958}
-  _crop: {fileID: 938057103}
---- !u!114 &1817017956
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1817017953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 32
-  _tillingDuration: 1
 --- !u!61 &1817017957
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12147,34 +10781,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1861674545
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1861674542}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 1861674544}
-  frames:
-  - {fileID: 21300000, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300002, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300004, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300006, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300008, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300010, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300012, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300014, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300016, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300018, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  framesPerSecond: 4
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0
 --- !u!1 &1884209612
 GameObject:
   m_ObjectHideFlags: 0
@@ -12370,8 +10976,6 @@ GameObject:
   - component: {fileID: 1905267086}
   - component: {fileID: 1905267087}
   - component: {fileID: 1905267089}
-  - component: {fileID: 1905267088}
-  - component: {fileID: 1905267090}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 07"
   m_TagString: Untagged
@@ -12455,20 +11059,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1905267088
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1905267085}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 7
-  _tillingDuration: 1
 --- !u!61 &1905267089
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12515,20 +11105,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &1905267090
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1905267085}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1905267087}
-  _crop: {fileID: 810731382}
 --- !u!1 &1924054562
 GameObject:
   m_ObjectHideFlags: 0
@@ -12632,8 +11208,6 @@ GameObject:
   - component: {fileID: 1945935749}
   - component: {fileID: 1945935750}
   - component: {fileID: 1945935752}
-  - component: {fileID: 1945935751}
-  - component: {fileID: 1945935753}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 13"
   m_TagString: Untagged
@@ -12717,20 +11291,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1945935751
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1945935748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 13
-  _tillingDuration: 1
 --- !u!61 &1945935752
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12777,20 +11337,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9765625, y: 0.9765625}
   m_EdgeRadius: 0
---- !u!114 &1945935753
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1945935748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1945935750}
-  _crop: {fileID: 1884209614}
 --- !u!1 &1992082135
 GameObject:
   m_ObjectHideFlags: 0
@@ -12802,8 +11348,6 @@ GameObject:
   - component: {fileID: 1992082136}
   - component: {fileID: 1992082140}
   - component: {fileID: 1992082139}
-  - component: {fileID: 1992082138}
-  - component: {fileID: 1992082137}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 28"
   m_TagString: Untagged
@@ -12827,34 +11371,6 @@ Transform:
   - {fileID: 1847944400}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1992082137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1992082135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1992082140}
-  _crop: {fileID: 1847944401}
---- !u!114 &1992082138
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1992082135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 28
-  _tillingDuration: 1
 --- !u!61 &1992082139
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12972,8 +11488,6 @@ GameObject:
   - component: {fileID: 1993400356}
   - component: {fileID: 1993400360}
   - component: {fileID: 1993400359}
-  - component: {fileID: 1993400358}
-  - component: {fileID: 1993400357}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 20"
   m_TagString: Untagged
@@ -12997,34 +11511,6 @@ Transform:
   - {fileID: 466727462}
   m_Father: {fileID: 1295033395}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1993400357
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1993400355}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd82d359ad04830b341e56a5041d628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantPlotView
-  _soil: {fileID: 1993400360}
-  _crop: {fileID: 466727463}
---- !u!114 &1993400358
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1993400355}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94fac3b09d0510346b8e70a10864d4ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmPlotController
-  _plotId: 20
-  _tillingDuration: 1
 --- !u!61 &1993400359
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13544,6 +12030,363 @@ Transform:
   - {fileID: 1861674543}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &132493295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132493293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 132493296}
+  frames:
+  - {fileID: 21300001, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
+  - {fileID: 21300002, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
+  - {fileID: 21300003, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
+  - {fileID: 21300004, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0
+--- !u!114 &382608752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382608748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b05d9120fbed4ee18b4e83b80cd599cb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneCamera
+--- !u!114 &535701873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535701871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 535701874}
+  frames:
+  - {fileID: 21300001, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300002, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300003, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300004, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0
+--- !u!114 &892864533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 892864531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 0}
+  frames: []
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0.115
+  phase: 0
+--- !u!114 &975933510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 975933508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 975933511}
+  frames:
+  - {fileID: 21300001, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
+  - {fileID: 21300002, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
+  - {fileID: 21300003, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
+  - {fileID: 21300004, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0
+--- !u!114 &1055186667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055186665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 0}
+  frames: []
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0.09
+  phase: 0
+--- !u!114 &1241731956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241731954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 0}
+  frames: []
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0.14
+  phase: 0
+--- !u!114 &1630189287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1630189285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 0}
+  frames: []
+  framesPerSecond: 6
+  rotationSpeed: -16
+  driftSpeed: 0
+  phase: 0
+--- !u!114 &1679563509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679563507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 1679563508}
+  frames:
+  - {fileID: 21300001, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
+  - {fileID: 21300002, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
+  - {fileID: 21300003, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
+  - {fileID: 21300004, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0.3
+  phase: 0.2
+--- !u!114 &1793313970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793313968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 1793313971}
+  frames:
+  - {fileID: 21300001, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300002, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300003, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300004, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0.3
+--- !u!114 &1861674545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861674542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 1861674544}
+  frames:
+  - {fileID: 21300000, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300002, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300004, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300006, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300008, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300010, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300012, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300014, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300016, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300018, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  framesPerSecond: 4
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0
+--- !u!114 &651138679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382608748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f9685a39e64391b2f4d67751b8103a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.BuildingMenuView
+  _targets:
+  - {fileID: 11000000001}
+  - {fileID: 11000000002}
+  - {fileID: 11000000003}
+  - {fileID: 11000000004}
+  - {fileID: 11000000005}
+  - {fileID: 11000000006}
+  - {fileID: 11000000007}
+  - {fileID: 11000000008}
+  - {fileID: 11000000009}
+--- !u!114 &11000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453981201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _title: "Chu\u1ed3ng b\u00f2"
+--- !u!114 &11000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 685506019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _title: "Chu\u1ed3ng l\u1ee3n"
+--- !u!114 &11000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 855652555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _title: "Chu\u1ed3ng v\u1ecbt"
+--- !u!114 &11000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413768756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _title: "Chu\u1ed3ng g\u00e0"
+--- !u!114 &11000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1013773044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _title: "Ao c\u00e1"
+--- !u!114 &11000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864360627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89c44c5abe2f436cbd12947adb2b3d38, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.MarketView
+--- !u!114 &11000000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359762347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 293b0eec0db042c0844594c8bf3c3f92, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.MainHouseView
+--- !u!114 &11000000008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668874017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4bc773c466e4839b03873127a025751, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.WarehouseView
+--- !u!114 &11000000009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 651138676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27884e02d4934b9bbc21339b4b49e774, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.WorkshopView
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

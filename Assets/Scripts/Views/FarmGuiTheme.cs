@@ -1,0 +1,309 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace SecondSpring.UnityGame
+{
+    // Shared colors and controls for the farm's menus and dialogs.
+    public static class FarmGuiTheme
+    {
+        private const float PanelWidth = 720;
+        private const float PanelHeight = 460;
+        public static Rect ContentArea => new Rect(38, 94, PanelWidth - 76, PanelHeight - 136);
+        private static readonly Color Border = new Color32(177, 148, 115, 255);
+        private static readonly Color Trim = new Color32(215, 191, 161, 255);
+        private static readonly Color Panel = new Color32(239, 225, 205, 255);
+        private static readonly Color Content = new Color32(249, 241, 229, 255);
+        private static readonly Color Text = new Color32(100, 76, 56, 255);
+        private static readonly Color ButtonColor = new Color32(222, 197, 164, 255);
+        private static readonly Color ButtonHover = new Color32(235, 214, 184, 255);
+
+        private static GUIStyle _title;
+        private static GUIStyle _message;
+        private static GUIStyle _button;
+        private static Font _font;
+        private static Font _boldFont;
+        private static readonly Dictionary<int, GUIStyle> Labels = new Dictionary<int, GUIStyle>();
+        private static readonly Dictionary<int, GUIStyle> SingleLineLabels = new Dictionary<int, GUIStyle>();
+        private static readonly Dictionary<string, GUIStyle> ColoredLabels = new Dictionary<string, GUIStyle>();
+        private static int _pointerFrame = -1;
+
+        // Call from OnGUI; closing updates the owner directly.
+        public static void Notice(int windowId, string title, string message, Action onClose)
+        {
+            Window(windowId, title, content => Message(content, message), onClose);
+        }
+
+        public static void Message(Rect area, string message)
+        {
+            InitializeStyles();
+            GUI.Label(area, message, _message);
+        }
+
+        // Content receives the available area in window coordinates. Other menus can
+        // draw categories, lists or forms here without duplicating the frame.
+        public static void Window(int windowId, string title, Action<Rect> drawContent, Action onClose,
+            Action<Rect> drawHeader = null)
+        {
+            InitializeStyles();
+            Matrix4x4 previousMatrix = GUI.matrix;
+            Color previousColor = GUI.color;
+            Color previousContentColor = GUI.contentColor;
+            Color previousBackgroundColor = GUI.backgroundColor;
+
+            try
+            {
+                float scale = GetScale();
+                GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
+                GUI.color = GUI.contentColor = GUI.backgroundColor = Color.white;
+
+                const float width = PanelWidth;
+                const float height = PanelHeight;
+                var rect = GetPanelRect(scale);
+
+                GUI.ModalWindow(windowId, rect, id =>
+                {
+                    Fill(new Rect(0, 0, width, height), Border, 20);
+                    Fill(new Rect(2, 2, width - 4, height - 4), Panel, 18);
+                    Fill(new Rect(26, 64, width - 52, 1), Trim);
+                    Fill(new Rect(22, 78, width - 44, height - 104), Content, 12);
+
+                    GUI.Label(new Rect(28, 18, width - 100, 34), title, _title);
+                    drawHeader?.Invoke(new Rect(132, 14, width - 264, 42));
+                    drawContent?.Invoke(ContentArea);
+
+                    if (Button(GetCloseRect(), "×", 18))
+                        onClose?.Invoke();
+                }, GUIContent.none, GUIStyle.none);
+            }
+            finally
+            {
+                GUI.matrix = previousMatrix;
+                GUI.color = previousColor;
+                GUI.contentColor = previousContentColor;
+                GUI.backgroundColor = previousBackgroundColor;
+            }
+
+        }
+
+        // Input System pointer coordinates start at the bottom left; GUI coordinates
+        // start at the top left. Use the same layout as the drawn close button.
+        public static bool IsCloseButtonAt(Vector2 screenPosition)
+        {
+            return GetCloseRect().Contains(WindowPoint(screenPosition));
+        }
+
+        public static void ConsumePointerPress()
+        {
+            _pointerFrame = Time.frameCount;
+        }
+
+        public static Vector2 WindowPoint(Vector2 screenPosition)
+        {
+            float scale = GetScale();
+            return new Vector2(screenPosition.x / scale,
+                (Screen.height - screenPosition.y) / scale) - GetPanelRect(scale).position;
+        }
+
+        public static bool ContainsPointer(Vector2 point) => new Rect(0, 0, PanelWidth, PanelHeight).Contains(point);
+
+        public static bool Pressed(Rect rect)
+        {
+            var mouse = Mouse.current;
+            if (mouse == null || _pointerFrame == Time.frameCount
+                || !mouse.leftButton.wasPressedThisFrame
+                || !rect.Contains(WindowPoint(mouse.position.ReadValue())))
+                return false;
+
+            ConsumePointerPress();
+            return true;
+        }
+
+        public static void Label(Rect rect, string text, int size = 13, bool bold = false,
+            TextAnchor alignment = TextAnchor.MiddleLeft, bool muted = false)
+        {
+            GUI.Label(rect, text, GetLabelStyle(size, bold, alignment, muted));
+        }
+
+        private static GUIStyle GetLabelStyle(int size, bool bold, TextAnchor alignment, bool muted)
+        {
+            int key = size * 100 + (int)alignment * 2 + (bold ? 1 : 0) + (muted ? 10000 : 0);
+            if (!Labels.TryGetValue(key, out var style))
+            {
+                style = TextStyle(size, alignment, bold ? FontStyle.Bold : FontStyle.Normal);
+                if (muted)
+                    style.normal.textColor = new Color32(143, 122, 100, 255);
+                Labels.Add(key, style);
+            }
+            return style;
+        }
+
+        private static GUIStyle GetSingleLineStyle(int size, bool bold, TextAnchor alignment)
+        {
+            int key = size * 100 + (int)alignment * 2 + (bold ? 1 : 0);
+            if (!SingleLineLabels.TryGetValue(key, out var style))
+            {
+                style = TextStyle(size, alignment, bold ? FontStyle.Bold : FontStyle.Normal);
+                style.wordWrap = false;
+                style.clipping = TextClipping.Clip;
+                SingleLineLabels.Add(key, style);
+            }
+            return style;
+        }
+
+        public static int FitSingleLineSize(IEnumerable<string> texts, float maxWidth,
+            int maxSize = 14, int minSize = 9, bool bold = true)
+        {
+            InitializeStyles();
+            for (int size = maxSize; size > minSize; size--)
+            {
+                var style = GetSingleLineStyle(size, bold, TextAnchor.MiddleLeft);
+                bool fits = true;
+                foreach (var text in texts)
+                {
+                    if (style.CalcSize(new GUIContent(text)).x > maxWidth)
+                    {
+                        fits = false;
+                        break;
+                    }
+                }
+                if (fits)
+                    return size;
+            }
+            return minSize;
+        }
+
+        public static void SingleLineFixedLabel(Rect rect, string text, int size,
+            bool bold = true, TextAnchor alignment = TextAnchor.MiddleLeft)
+        {
+            GUI.Label(rect, text, GetSingleLineStyle(size, bold, alignment));
+        }
+
+        public static void ColoredLabel(Rect rect, string text, Color color, int size = 13,
+            bool bold = false, TextAnchor alignment = TextAnchor.MiddleLeft)
+        {
+            string key = size + ":" + bold + ":" + (int)alignment + ":" + ColorUtility.ToHtmlStringRGBA(color);
+            if (!ColoredLabels.TryGetValue(key, out var style))
+            {
+                style = TextStyle(size, alignment, bold ? FontStyle.Bold : FontStyle.Normal);
+                style.normal.textColor = color;
+                ColoredLabels.Add(key, style);
+            }
+            GUI.Label(rect, text, style);
+        }
+
+        public static void SingleLineLabel(Rect rect, string text, int maxSize = 12)
+        {
+            int size = maxSize;
+            GUIStyle style;
+            do
+            {
+                int key = size * 100 + (int)TextAnchor.MiddleLeft * 2 + 1;
+                if (!Labels.TryGetValue(key, out style))
+                {
+                    style = TextStyle(size, TextAnchor.MiddleLeft, FontStyle.Bold);
+                    Labels.Add(key, style);
+                }
+                if (style.CalcSize(new GUIContent(text)).x <= rect.width || size <= 9)
+                    break;
+                size--;
+            } while (true);
+            GUI.Label(rect, text, style);
+        }
+
+        public static void Surface(Rect rect, bool selected = false)
+        {
+            Fill(rect, selected ? Border : Trim, 9);
+            Fill(new Rect(rect.x + 1, rect.y + 1, rect.width - 2, rect.height - 2),
+                selected ? new Color32(242, 225, 199, 255) : new Color32(255, 248, 237, 255), 8);
+        }
+
+        public static bool ActionButton(Rect rect, string text, bool selected = false,
+            bool enabled = true, int fontSize = 12)
+        {
+            var mouse = Mouse.current;
+            bool hover = enabled && mouse != null && rect.Contains(WindowPoint(mouse.position.ReadValue()));
+            Fill(rect, selected ? Border : Trim, 8);
+            Fill(new Rect(rect.x + 1, rect.y + 1, rect.width - 2, rect.height - 2),
+                !enabled ? Panel : selected || hover ? ButtonHover : Content, 7);
+            Label(rect, text, fontSize, selected, TextAnchor.MiddleCenter, !enabled);
+            return enabled && Pressed(rect);
+        }
+
+        private static float GetScale()
+        {
+            return Mathf.Min(1.25f, Mathf.Min(Mathf.Max(1, Screen.width) / 800f,
+                Mathf.Max(1, Screen.height) / 540f));
+        }
+
+        private static Rect GetPanelRect(float scale)
+        {
+            return new Rect((Screen.width / scale - PanelWidth) / 2,
+                (Screen.height / scale - PanelHeight) / 2, PanelWidth, PanelHeight);
+        }
+
+        private static Rect GetCloseRect()
+        {
+            return new Rect(PanelWidth - 62, 17, 36, 36);
+        }
+
+        private static void InitializeStyles()
+        {
+            if (_title != null)
+                return;
+
+            LoadFonts();
+            _title = TextStyle(20, TextAnchor.MiddleLeft, FontStyle.Bold);
+            _message = TextStyle(16, TextAnchor.MiddleCenter);
+            _button = TextStyle(15, TextAnchor.MiddleCenter);
+        }
+
+        private static void LoadFonts()
+        {
+            if (_font == null)
+            {
+                _font = Resources.Load<Font>("Fonts/Nunito");
+                if (_font == null)
+                    Debug.LogError("Không tải được font Fonts/Nunito.");
+            }
+            if (_boldFont == null)
+                _boldFont = Resources.Load<Font>("Fonts/Nunito-Bold");
+        }
+
+        private static GUIStyle TextStyle(int size, TextAnchor alignment,
+            FontStyle fontStyle = FontStyle.Normal)
+        {
+            LoadFonts();
+            bool useBoldFont = fontStyle == FontStyle.Bold && _boldFont != null;
+            var style = new GUIStyle(GUI.skin.label)
+            {
+                font = useBoldFont ? _boldFont : _font,
+                fontSize = size,
+                fontStyle = useBoldFont ? FontStyle.Normal : fontStyle,
+                alignment = alignment,
+                wordWrap = true
+            };
+            style.normal.textColor = Text;
+            style.hover.textColor = Text;
+            style.active.textColor = Text;
+            style.focused.textColor = Text;
+            return style;
+        }
+
+        private static bool Button(Rect rect, string text, float radius = 9)
+        {
+            Fill(rect, Border, radius);
+            Fill(new Rect(rect.x + 1, rect.y + 1, rect.width - 2, rect.height - 2),
+                rect.Contains(Event.current.mousePosition) ? ButtonHover : ButtonColor,
+                Mathf.Max(0, radius - 1));
+            return GUI.Button(rect, text, _button);
+        }
+
+        public static void Fill(Rect rect, Color color, float radius = 0)
+        {
+            GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill,
+                true, 0, color, 0, radius);
+        }
+    }
+}
