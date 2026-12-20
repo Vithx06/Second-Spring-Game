@@ -16,16 +16,18 @@ Theo đặc tả thiết kế v3, mục 10. Giá cho một đơn vị, dùng ti�
 
 ## Sản phẩm chăn nuôi
 
+Chỉ bán sản phẩm thu hoạch. Chợ không bán lại các sản phẩm này cho người chơi.
+
 | Vật phẩm | Giá mua ($) | Giá bán ($) |
 |---|---:|---:|
-| Trứng gà | 8 | 5 |
-| Trứng vịt | 10 | 7 |
-| Sữa bò | 25 | 18 |
-| Thịt gà | 100 | 70 |
-| Thịt vịt | 120 | 85 |
-| Thịt bò | 350 | 250 |
-| Thịt lợn | 200 | 150 |
-| Cá | 50 | 35 |
+| Trứng gà | — | 5 |
+| Trứng vịt | — | 7 |
+| Sữa bò | — | 18 |
+| Thịt gà | — | 70 |
+| Thịt vịt | — | 85 |
+| Thịt bò | — | 250 |
+| Thịt lợn | — | 150 |
+| Cá | — | 35 |
 
 ## Thức ăn
 

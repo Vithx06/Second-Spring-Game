@@ -18,7 +18,7 @@ Theo đặc tả thiết kế v3, mục 5, 6 và 10.
 - Có **29 loại vật phẩm**: 8 loại giống cây, 8 nông sản, 2 phân bón, 3 thức ăn và 8 sản phẩm động vật.
 - Có **5 loại con giống**: gà, vịt, bò, lợn và cá.
 - Giống cây, phân bón và thức ăn chỉ mua; nông sản chỉ bán.
-- Sản phẩm động vật được mua và bán theo bảng giá.
+- Sản phẩm chăn nuôi, kể cả cá thu hoạch, chỉ được bán. Cá giống chỉ được mua.
 - Giá cho mỗi đơn vị và quyền mua/bán xem bảng giá thực vật, bảng giá chăn nuôi.
 
 ## Đơn hàng hằng ngày
@@ -28,8 +28,8 @@ Theo đặc tả thiết kế v3, mục 5, 6 và 10.
 - Giao đủ toàn bộ yêu cầu trong một lần, nhận **2 × 10 × giá bán lẻ** của loại hàng đó.
 - Không giao một phần và không nhận tiền lần hai cho đơn đã hoàn thành.
 - Qua ngày, đơn cũ hết hạn, không phạt; thay bằng đơn của ngày mới.
-- Được dùng hàng mua từ chợ để giao đơn; chỉ xét đúng loại và đủ số lượng trong kho.
-- Ví dụ mua 10 trứng gà hết **80 $**, giao đơn nhận **100 $**, ví tăng ròng **20 $**.
+- Giao nông sản hoặc sản phẩm chăn nuôi có sẵn trong kho.
+- Ví dụ giao 10 trứng gà thu từ chuồng nhận **100 $**.
 - Không đủ hàng hoặc đơn đã giao thì từ chối yêu cầu, giữ nguyên hàng và tiền.
 
 ## Lưu và tải đơn

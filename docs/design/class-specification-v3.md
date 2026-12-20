@@ -117,7 +117,7 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 - Ván mới có một đơn đầu tiên. Mỗi ngày mới sinh **một đơn**, chọn ngẫu nhiên một loại được phép bán, yêu cầu đúng **10 đơn vị cùng loại**. Giao trọn đơn một lần nhận **2 × 10 × giá bán lẻ**. Qua ngày, đơn cũ hết hạn và không phạt. Tải lại mở đúng đơn đã lưu.
 
-- **Được giao hàng mua từ chợ.** Mua 10 trứng gà hết 80 $, giao đơn trứng gà nhận 100 $, ví tăng ròng 20 $. Kho chỉ cần nhận diện loại hàng và số lượng.
+- Nông sản và sản phẩm chăn nuôi chỉ được bán hoặc giao đơn. Giao 10 trứng gà thu từ chuồng nhận 100 $.
 
 - `TradeResult` phân biệt các tình huống như thiếu hàng, thiếu tiền, đầy chuồng, kho đầy hoặc đơn đã giao.
 
@@ -181,16 +181,16 @@ Giá tính bằng $ cho một đơn vị. Dấu — chỉ chiều giao dịch kh
 
 Giống cây chỉ mua. Nông sản chỉ bán. Phân tăng năng suất và phân chín nhanh đều chỉ mua với giá **5 $/đơn vị**. Thức ăn gia cầm, gia súc và cá cũng chỉ mua với giá **5 $/đơn vị**.
 
-| Con giống | Mua | Sản phẩm động vật | Mua | Bán |
-| - | -: | - | -: | -: |
-| Gà con | 20 | Trứng gà | 8 | 5 |
-| Vịt con | 25 | Trứng vịt | 10 | 7 |
-| Bê | 200 | Sữa bò | 25 | 18 |
-| Lợn con | 100 | Thịt lợn | 200 | 150 |
-| Cá giống | 10 | Cá | 50 | 35 |
-| | | Thịt gà | 100 | 70 |
-| | | Thịt vịt | 120 | 85 |
-| | | Thịt bò | 350 | 250 |
+| Con giống | Giá mua | Sản phẩm động vật | Giá bán |
+| - | -: | - | -: |
+| Gà con | 20 | Trứng gà | 5 |
+| Vịt con | 25 | Trứng vịt | 7 |
+| Bê | 200 | Sữa bò | 18 |
+| Lợn con | 100 | Thịt lợn | 150 |
+| Cá giống | 10 | Cá | 35 |
+| | | Thịt gà | 70 |
+| | | Thịt vịt | 85 |
+| | | Thịt bò | 250 |
 
 # 11. Tình huống nghiệm thu
 
@@ -202,5 +202,5 @@ Giống cây chỉ mua. Nông sản chỉ bán. Phân tăng năng suất và ph�
 | Bò trưởng thành ăn, nghỉ một ngày rồi ăn lại | Giữ tiến độ qua ngày nghỉ, đủ hai ngày ăn thì thu được 2 sữa. |
 | Thu 1 bò cho 8 thịt khi kho chỉ còn 7 chỗ | Số bò và số thịt giữ nguyên. Khi đủ chỗ, chọn bò trưởng thành có ID nhỏ nhất. |
 | Tải lúc 10:00 rồi cho gà ăn | Chuồng chưa ăn được cho ăn ngay. Chuồng đã ăn bị từ chối mà không mất thức ăn. |
-| Giao 10 trứng mua ở chợ rồi tải lại bản lưu sau giao | Đơn ghi đã hoàn thành. Không thể nhận tiền lần hai. |
+| Giao 10 trứng thu từ chuồng rồi tải lại bản lưu sau giao | Đơn ghi đã hoàn thành. Không thể nhận tiền lần hai. |
 | Qua 00:00 ngày 366 khi chưa đủ tiền | Kết thúc ván trước nghiệp vụ ngày mới. |
