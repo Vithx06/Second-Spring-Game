@@ -40,7 +40,7 @@
     "source": "unchanged existing transparent sprite"
   },
   {
-    "file": "Water\\FishPond.png",
+    "file": "Water\\FishPond_Frame.png",
     "worldWidth": 2.44,
     "source": "unchanged existing transparent sprite"
   },
@@ -122,7 +122,7 @@
     "source": "imagegen: regenerated from approved livestock concept to match farm art"
   },
   {
-    "file": "Animals/Livestock.png",
+    "file": "Resources/Market/Livestock.png",
     "sprites": [
       "Cow_Adult",
       "Cow_Young",
@@ -137,18 +137,24 @@
     "usage": "Approved selection via Unity slicing; original PNG preserved."
   },
   {
-    "file": "Animals/Fish.png",
+    "file": "Resources/Market/Fish.png",
     "sprites": [
-      "Fish_Perch_Adult",
-      "Fish_Carp_Adult",
-      "Fish_Sturgeon_Adult",
+      "Fish_Adult",
       "Fish_Young"
     ],
     "source": "imagegen: regenerated from approved livestock concept to match farm art",
     "usage": "Approved selection via Unity slicing; original PNG preserved."
   },
   {
-    "file": "Items/AnimalProductsAndFeed.png",
+    "file": "Resources/Market/FertilizerYield.png",
+    "source": "Illustrated fertilizer bag with a green sprout"
+  },
+  {
+    "file": "Resources/Market/FertilizerSpeed.png",
+    "source": "Illustrated fertilizer bag with a blue lightning bolt"
+  },
+  {
+    "file": "Resources/Market/AnimalProductsAndFeed.png",
     "sprites": [
       "Beef",
       "Pork",
@@ -215,5 +221,30 @@
   {
     "file": "Buildings/DuckBarn_Front.png",
     "source": "Existing Vinh art copied unchanged; sky uses native sprite slicing."
+  },
+  {
+    "sprites": [
+      "Seed_Rice",
+      "Seed_Corn",
+      "Seed_Sugarcane",
+      "Seed_Strawberry",
+      "Seed_Apple",
+      "Seed_Orange",
+      "Seed_Rose",
+      "Seed_Orchid",
+      "Product_Rice",
+      "Product_Corn",
+      "Product_Sugarcane",
+      "Product_Strawberry",
+      "Product_Apple",
+      "Product_Orange",
+      "Product_Rose",
+      "Product_Orchid"
+    ],
+    "file": "Resources/Market/SeedAndProductSheet.png"
+  },
+  {
+    "file": "Resources/Market/GoldCoin.png",
+    "source": "Biểu tượng tiền của game"
   }
 ]

@@ -4,12 +4,12 @@ Thư mục `Assets/Art` chứa tài nguyên hình ảnh dùng cho scene chính c
 
 ## Cấu trúc thư mục
 
-- `Animals/`: vật nuôi, cá và các trạng thái chuồng.
+- `Animals/`: hình ảnh chuồng.
 - `Backgrounds/`: nền nông trại và các biến thể theo thời điểm trong ngày.
 - `Buildings/`: nhà chính, nhà kho, chợ, xưởng, chuồng và cối xay.
 - `Decoration/`: cây cảnh, mây, cổng và các chi tiết trang trí bản đồ.
 - `Effects/`: sprite sheet cho các hiệu ứng chuyển động trong cảnh.
-- `Items/`: giống cây, nông sản, sản phẩm vật nuôi, thức ăn và tiền.
+- `Resources/Market/`: ảnh tiền, giống cây, nông sản, con giống, sản phẩm chăn nuôi, thức ăn và phân bón. Chợ nạp sprite theo tên.
 - `Minigames/`: hình ảnh dùng cho các trò chơi nhỏ.
 - `Plants/`: trạng thái ô đất và các giai đoạn phát triển của cây trồng.
 - `Water/`: hình ảnh mặt nước, ao và các hiệu ứng liên quan.
@@ -27,5 +27,3 @@ Mỗi tài nguyên có file `.meta` lưu GUID và cấu hình import. Khi đổi
 Đặt ảnh mới vào nhóm phù hợp, dùng tên mô tả rõ nội dung. Với ảnh có nhiều trạng thái hoặc khung chuyển động, giữ cách đặt tên, kích thước khung hình và pivot nhất quán để dễ sử dụng trong scene.
 
 Kiểm tra độ trong suốt, cách cắt sprite, kích thước hiển thị và thứ tự lớp khi ghép ảnh. Cập nhật `asset-index.json` khi bổ sung hoặc thay thế tài nguyên có trong danh sách.
-
-Tài nguyên riêng của các bản thử nằm trong `Assets/Prototypes`, cùng với từng prototype.
