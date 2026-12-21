@@ -156,12 +156,25 @@ namespace SecondSpring.UnityGame
         internal void DrawFeedReminder(Camera camera)
         {
             if (!Farm.Service.NeedsFeed(Profile.Type)) return;
+            // Neo vào đỉnh mái hoặc bờ ao, bỏ qua phần trong suốt phía trên ảnh.
+            var anchor = Profile.Type switch
+            {
+                AnimalType.Cow => new Vector2(.678f, .777f),
+                AnimalType.Pig => new Vector2(.670f, .777f),
+                AnimalType.Chicken => new Vector2(.680f, .838f),
+                AnimalType.Duck => new Vector2(.5f, .990f),
+                AnimalType.Fish => new Vector2(.5f, .985f),
+                _ => new Vector2(.5f, 1f)
+            };
             var bounds = Sprite.bounds;
-            var point = camera.WorldToScreenPoint(new Vector3(bounds.center.x, bounds.max.y, bounds.center.z));
+            var point = camera.WorldToScreenPoint(new Vector3(
+                bounds.min.x + bounds.size.x * anchor.x,
+                bounds.min.y + bounds.size.y * anchor.y, bounds.center.z));
             if (point.z <= 0) return;
 
+            const float height = 26, gap = 2;
             var badge = new Rect(Mathf.Clamp(point.x - 43, 0, Screen.width - 86),
-                Mathf.Max(0, Screen.height - point.y - 30), 86, 26);
+                Mathf.Max(0, Screen.height - point.y - height - gap), 86, height);
             FarmGuiTheme.Surface(badge, true);
             DrawIcon(new Rect(badge.x + 5, badge.y + 3, 20, 20), AnimalStore.FeedKey(Pen.Definition.Category));
             FarmGuiTheme.Label(new Rect(badge.x + 25, badge.y, 56, badge.height),
@@ -273,7 +286,7 @@ namespace SecondSpring.UnityGame
                     FarmGuiTheme.Surface(row, _selectedId == animal.Id);
                     DrawIcon(new Rect(8, y + 4, 42, 36), animal.IsAdult() ? profile.AdultIcon : profile.YoungIcon);
                     FarmGuiTheme.Label(new Rect(58, y + 5, 130, 34),
-                        profile.NamePrefix + " " + animal.Id.ToString("00"), 13, true);
+                        DisplayName(i), 13, true);
                     FarmGuiTheme.Label(new Rect(198, y + 5, 114, 34),
                         animal.IsAdult() ? "Trưởng thành" : profile.YoungLabel, 11);
                     string ageText = animal.Age + " ngày";
@@ -358,14 +371,15 @@ namespace SecondSpring.UnityGame
                 FarmGuiTheme.Message(card, _title == "Ao cá" ? "Ao đang trống" : "Chuồng đang trống");
                 return;
             }
-            var animal = SelectedAnimal();
-            if (animal == null) return;
+            int index = SelectedIndex();
+            if (index < 0) return;
+            var animal = Animals[index];
             FarmGuiTheme.Label(new Rect(card.x + 10, card.y + 8, card.width - 20, 22), "Thông tin cá thể", 13, true,
                 TextAnchor.MiddleCenter);
             DrawIcon(new Rect(card.center.x - 36, card.y + 34, 72, 54),
                 animal.IsAdult() ? profile.AdultIcon : profile.YoungIcon);
             FarmGuiTheme.Label(new Rect(card.x + 10, card.y + 92, card.width - 20, 22),
-                profile.NamePrefix + " " + animal.Id.ToString("00"), 14, true, TextAnchor.MiddleCenter);
+                DisplayName(index), 14, true, TextAnchor.MiddleCenter);
 
             DetailRow(card, 122, "Giai đoạn", animal.IsAdult() ? "Trưởng thành" : profile.YoungLabel);
             DetailRow(card, 146, "Tuổi", animal.Age + " / " + animal.Definition.MaxAgeDays + " ngày",
@@ -479,16 +493,19 @@ namespace SecondSpring.UnityGame
             GUI.DrawTextureWithTexCoords(destination, texture, uv, true);
         }
 
-        private Animal SelectedAnimal()
+        // Đánh số theo vị trí trong từng chuồng, vẫn dùng ID để chọn đúng cá thể.
+        private string DisplayName(int index) => Profile.NamePrefix + " " + (index + 1).ToString("00");
+
+        private int SelectedIndex()
         {
-            foreach (var animal in Animals)
-                if (animal.Id == _selectedId) return animal;
-            return null;
+            for (int i = 0; i < Animals.Count; i++)
+                if (Animals[i].Id == _selectedId) return i;
+            return -1;
         }
 
         private void SyncSelection()
         {
-            if (SelectedAnimal() == null) _selectedId = Animals.Count == 0 ? 0 : Animals[0].Id;
+            if (SelectedIndex() < 0) _selectedId = Animals.Count == 0 ? 0 : Animals[0].Id;
             float limit = Mathf.Max(0, Animals.Count * RowHeight - ListViewport.height);
             _scroll = Mathf.Clamp(_scroll, 0, limit);
             _scrollTarget = Mathf.Clamp(_scrollTarget, 0, limit);

@@ -1967,6 +1967,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b05d9120fbed4ee18b4e83b80cd599cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneCamera
+  _nightFarm: {fileID: 859856451}
+  _nightSky: {fileID: 512890584}
 --- !u!114 &382608753
 MonoBehaviour:
   m_ObjectHideFlags: 0

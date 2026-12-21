@@ -59,6 +59,7 @@ namespace SecondSpring.UnityGame
                 _plots?.Close();
                 return;
             }
+            if (_plots != null && _plots.HandleDrag(mouse)) return;
             if (mouse == null || !mouse.leftButton.wasPressedThisFrame || _targets == null)
                 return;
 
