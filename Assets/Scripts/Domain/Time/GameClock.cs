@@ -1,5 +1,5 @@
-using System;
 using System.Collections.Generic;
+using System;
 
 namespace SecondSpring.Domain.Time
 {
@@ -34,6 +34,21 @@ namespace SecondSpring.Domain.Time
 
         // Số giây trong game đã trôi qua kể từ đầu giờ hiện tại.
         public double ElapsedSeconds { get; private set; }
+
+        public int GetCurrentDay() => Day;
+        public int GetCurrentHour() => Hour;
+        public GameClockSaveData CaptureState() => GameClockSaveData.Capture(this);
+
+        // Khôi phục im lặng để không kết toán lại ngày đã qua.
+        public void RestoreState(GameClockSaveData data)
+        {
+            var restored = data?.Restore() ?? throw new ArgumentException("Đồng hồ không hợp lệ.");
+            Day = restored.Day;
+            Hour = restored.Hour;
+            ElapsedSeconds = restored.ElapsedSeconds;
+            SpeedMultiplier = restored.SpeedMultiplier;
+            IsStopped = false;
+        }
 
         public bool SetSpeed(int multiplier)
         {
@@ -75,6 +90,8 @@ namespace SecondSpring.Domain.Time
                 _snapshot = _listeners.ToArray();
         }
 
+        public void Update(float realDeltaSeconds) => Advance(realDeltaSeconds);
+
         public void Advance(double realSeconds)
         {
             if (double.IsNaN(realSeconds) || double.IsInfinity(realSeconds) || realSeconds < 0)
@@ -102,32 +119,39 @@ namespace SecondSpring.Domain.Time
                     if (Hour == 0) Day++;
                 }
 
-                foreach (var listener in _snapshot)
-                {
-                    if (IsStopped) return;
-                    listener.OnTimeElapsed((float)(step / SecondsPerHour));
-                }
+                NotifyTimeElapsed((float)(step / SecondsPerHour));
+                if (!hourChanged || IsStopped) continue;
 
-                if (hourChanged) NotifyHourChanged();
+                // Báo ngày trước giờ để chặn các nghiệp vụ khi sang ngày 366.
+                if (Hour == 0) NotifyDayChanged(Day);
+                if (!IsStopped) NotifyHourChanged(Day, Hour);
             }
         }
 
-        private void NotifyHourChanged()
+        private void NotifyTimeElapsed(float elapsedGameHours)
         {
-            // Báo ngày mới trước mốc 0 giờ để có thể dừng ván khi hết hạn.
-            if (Hour == 0)
-            {
-                foreach (var listener in _snapshot)
-                {
-                    if (IsStopped) return;
-                    listener.OnDayChanged(Day);
-                }
-            }
-
             foreach (var listener in _snapshot)
             {
                 if (IsStopped) return;
-                listener.OnHourChanged(Day, Hour);
+                listener.OnTimeElapsed(elapsedGameHours);
+            }
+        }
+
+        private void NotifyDayChanged(int day)
+        {
+            foreach (var listener in _snapshot)
+            {
+                if (IsStopped) return;
+                listener.OnDayChanged(day);
+            }
+        }
+
+        private void NotifyHourChanged(int day, int hour)
+        {
+            foreach (var listener in _snapshot)
+            {
+                if (IsStopped) return;
+                listener.OnHourChanged(day, hour);
             }
         }
     }

@@ -1,7 +1,6 @@
 using System;
-using SecondSpring.Domain.Time;
 
-namespace SecondSpring.Infrastructure.Persistence
+namespace SecondSpring.Domain.Time
 {
     [Serializable]
     public sealed class GameClockSaveData
