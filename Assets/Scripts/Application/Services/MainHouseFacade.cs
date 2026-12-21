@@ -1,7 +1,8 @@
+using System.Collections.Generic;
 using System;
+using SecondSpring.Application.Data;
 using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.Animals;
-using SecondSpring.Domain.MainHouse;
 using SecondSpring.Domain.Time;
 
 namespace SecondSpring.Application.Services
@@ -31,16 +32,31 @@ namespace SecondSpring.Application.Services
         public FarmOverviewData GetOverview()
         {
             int adults = 0;
-            foreach (var type in Species) adults += _animals.GetAdultCount(type);
-            return new FarmOverviewData(_wallet.Balance, _conditions.MoneyGoal, _clock.Day,
-                WinConditionManager.MaxDay, _plots.TotalPlotCount, _plots.PlantedCropCount,
-                _plots.MatureCropCount, _animals.GetTotalAnimalCount(), adults);
+            var counts = new Dictionary<AnimalType, int>();
+            var adultCounts = new Dictionary<AnimalType, int>();
+            var capacities = new Dictionary<AnimalType, int>();
+            foreach (var type in Species)
+            {
+                counts[type] = _animals.GetOwnedCount(type);
+                adultCounts[type] = _animals.GetAdultCount(type);
+                capacities[type] = _animals.GetCapacity(type);
+                adults += adultCounts[type];
+            }
+            return new FarmOverviewData(_wallet.Balance, _conditions.GetMoneyGoal(), _clock.GetCurrentDay(),
+                _conditions.GetMaxDay(), _plots.TotalPlotCount, _plots.PlantedCropCount,
+                _plots.MatureCropCount, _animals.GetTotalAnimalCount(), adults,
+                _conditions.GetMoneyProgress(), _conditions.GetRemainingDays(), counts, adultCounts, capacities);
         }
 
+        public int GetSpeedMultiplier() => _clock.SpeedMultiplier;
         public bool SetSpeed(int multiplier) => !_clock.IsStopped && _clock.SetSpeed(multiplier);
 
-        public bool HasSave => _saves?.HasSave == true;
-        public SaveResult SaveGame(bool overwrite = false) => _saves?.SaveGame(overwrite) ?? SaveResult.Blocked;
-        public SaveResult LoadGame() => _saves?.LoadGame() ?? SaveResult.Blocked;
+        public bool HasSaveGame() => _saves?.HasSaveGame() == true;
+        public (DateTime savedAt, int day, int balance)? GetSaveInfo() => _saves?.GetSaveInfo();
+        public bool SaveGame() => SaveWithResult() == SaveResult.Success;
+        public bool LoadGame() => LoadWithResult() == SaveResult.Success;
+
+        public SaveResult SaveWithResult(bool overwrite = false) => _saves?.SaveWithResult(overwrite) ?? SaveResult.Blocked;
+        public SaveResult LoadWithResult() => _saves?.LoadWithResult() ?? SaveResult.Blocked;
     }
 }

@@ -52,8 +52,8 @@ namespace SecondSpring.UnityGame
             _coin = Resources.Load<Sprite>("Market/GoldCoin");
         }
 
-        public SaveResult SaveGame(bool overwrite = false) => RunStorage(() => Session.House.SaveGame(overwrite));
-        public SaveResult LoadGame() => RunStorage(Session.House.LoadGame);
+        public SaveResult SaveGame(bool overwrite = false) => RunStorage(() => Session.House.SaveWithResult(overwrite));
+        public SaveResult LoadGame() => RunStorage(Session.House.LoadWithResult);
 
         private SaveResult RunStorage(System.Func<SaveResult> action)
         {

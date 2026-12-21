@@ -26,15 +26,22 @@ namespace SecondSpring.Application.Services
         }
 
         // Xét số dư hiện có, không cộng dồn doanh thu của các lần bán.
-        private void OnBalanceChanged(int balance)
+        public void OnBalanceChanged(int balance)
         {
-            if (Status != GameStatus.InProgress) return;
-            if (_clock.Day > MaxDay) Finish(GameStatus.Lost);
-            else if (balance >= MoneyGoal) Finish(GameStatus.Won);
+            if (Status != GameStatus.Playing) return;
+            CheckFailure(_clock.Day);
+            CheckVictory();
         }
 
         // Đăng ký trước các hệ thống kết toán để dừng ngay lúc 00:00 ngày 366.
-        public void OnDayChanged(int day)
+        public void OnDayChanged(int day) => CheckFailure(day);
+
+        private void CheckVictory()
+        {
+            if (_wallet.Balance >= MoneyGoal) Finish(GameStatus.Won);
+        }
+
+        private void CheckFailure(int day)
         {
             if (day > MaxDay) Finish(GameStatus.Lost);
         }
@@ -42,19 +49,26 @@ namespace SecondSpring.Application.Services
         public void OnHourChanged(int day, int hour) { }
         public void OnTimeElapsed(float elapsedGameHours) { }
 
-        public void EvaluateRestoredState(GameStatus savedStatus)
+        public int GetMoneyGoal() => MoneyGoal;
+        public int GetMaxDay() => MaxDay;
+        public int GetRemainingDays() => Math.Max(0, MaxDay - _clock.Day + 1);
+        public float GetMoneyProgress() => Math.Min(1f, (float)_wallet.Balance / MoneyGoal);
+        public GameStatus CaptureState() => Status;
+
+        public void EvaluateRestoredState() => OnBalanceChanged(_wallet.Balance);
+
+        public void RestoreState(GameStatus savedStatus)
         {
             if (!Enum.IsDefined(typeof(GameStatus), savedStatus))
                 throw new ArgumentOutOfRangeException(nameof(savedStatus));
 
             // Giữ kết quả đã chốt. Ván đang chơi cần xét lại theo mục tiêu hiện hành.
-            if (savedStatus == GameStatus.InProgress) OnBalanceChanged(_wallet.Balance);
-            else Finish(savedStatus);
+            if (savedStatus != GameStatus.Playing) Finish(savedStatus);
         }
 
         private void Finish(GameStatus status)
         {
-            if (Status != GameStatus.InProgress) return;
+            if (Status != GameStatus.Playing) return;
             Status = status;
             _clock.Stop();
             Finished?.Invoke();

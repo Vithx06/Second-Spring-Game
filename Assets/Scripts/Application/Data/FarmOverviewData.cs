@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using System;
+using SecondSpring.Domain.Animals;
 
-namespace SecondSpring.Domain.MainHouse
+namespace SecondSpring.Application.Data
 {
     // Ảnh chụp số liệu tại thời điểm xem nhà chính, không sửa được trạng thái nông trại.
     public readonly struct FarmOverviewData
@@ -14,13 +16,18 @@ namespace SecondSpring.Domain.MainHouse
         public int MatureCropCount { get; }
         public int TotalAnimalCount { get; }
         public int AdultAnimalCount { get; }
-        public float MoneyProgress => Math.Min(1f, (float)Balance / MoneyGoal);
+        public IReadOnlyDictionary<AnimalType, int> AnimalCounts { get; }
+        public IReadOnlyDictionary<AnimalType, int> AdultCounts { get; }
+        public IReadOnlyDictionary<AnimalType, int> PenCapacities { get; }
+        public float MoneyProgress { get; }
 
         // Ngày cuối cùng vẫn còn thời gian để hoàn thành mục tiêu.
-        public int RemainingDays => Math.Max(0, MaxDay - CurrentDay + 1);
+        public int RemainingDays { get; }
 
         public FarmOverviewData(int balance, int goal, int day, int maxDay,
-            int plots, int planted, int mature, int animals, int adults)
+            int plots, int planted, int mature, int animals, int adults, float progress, int remaining,
+            IReadOnlyDictionary<AnimalType, int> counts, IReadOnlyDictionary<AnimalType, int> adultCounts,
+            IReadOnlyDictionary<AnimalType, int> capacities)
         {
             Balance = balance;
             MoneyGoal = goal;
@@ -31,6 +38,11 @@ namespace SecondSpring.Domain.MainHouse
             MatureCropCount = mature;
             TotalAnimalCount = animals;
             AdultAnimalCount = adults;
+            MoneyProgress = progress;
+            RemainingDays = remaining;
+            AnimalCounts = counts;
+            AdultCounts = adultCounts;
+            PenCapacities = capacities;
         }
     }
 }
