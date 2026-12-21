@@ -2,41 +2,28 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static SecondSpring.UnityGame.FarmGuiTheme;
-using Phase = SecondSpring.UnityGame.PlotPreview.Phase;
-using Boost = SecondSpring.UnityGame.PlotPreview.Boost;
+using PlotPreview = SecondSpring.UnityGame.PlantPlotView.PlotPreview;
+using Phase = SecondSpring.UnityGame.PlantPlotView.PlotPreview.Phase;
+using Boost = SecondSpring.UnityGame.PlantPlotView.PlotPreview.Boost;
 
 namespace SecondSpring.UnityGame
 {
-    // The plot group owns the clickable tiles and the crop renderer under each tile.
+    // Nhóm ô đất quản lý các ô có thể nhấp và thành phần hiển thị cây trồng bên dưới mỗi ô.
     public sealed class PlantSystemView : MonoBehaviour
     {
         [SerializeField] private Sprite[] _plotSprites;
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
-        private readonly List<Tile> _tiles = new List<Tile>();
-        private Tile _selected;
+        private readonly List<PlantPlotView> _tiles = new List<PlantPlotView>();
+        private PlantPlotView _selected;
         private Camera _camera;
         private PlotPreview Plot => _selected.Preview;
-
-        private sealed class Tile
-        {
-            public readonly BoxCollider2D Collider;
-            public readonly SpriteRenderer Soil, Crop;
-            public readonly PlotPreview Preview = new PlotPreview();
-
-            public Tile(BoxCollider2D collider)
-            {
-                Collider = collider;
-                Soil = collider.GetComponent<SpriteRenderer>();
-                Crop = collider.transform.GetChild(0).GetComponent<SpriteRenderer>();
-            }
-        }
 
         private void Awake()
         {
             foreach (var sprite in _plotSprites) _sprites[sprite.name] = sprite;
             foreach (var icon in Resources.LoadAll<Sprite>("Market")) _sprites[icon.name] = icon;
             foreach (var collider in GetComponentsInChildren<BoxCollider2D>())
-                _tiles.Add(new Tile(collider));
+                _tiles.Add(new PlantPlotView(collider));
         }
 
         private void Update()
@@ -46,35 +33,17 @@ namespace SecondSpring.UnityGame
             {
                 var state = tile.Preview.State;
                 tile.Preview.Advance(FarmHud.Instance.DeltaHours);
-                if (state != tile.Preview.State) Refresh(tile);
+                if (state != tile.Preview.State) tile.Refresh(_sprites);
             }
-        }
-
-        private void Refresh(Tile tile)
-        {
-            var plot = tile.Preview;
-            string soil = plot.State switch
-            {
-                Phase.Tilling => "Soil_Tilling",
-                Phase.Residue => "Soil_Residue",
-                Phase.Rotten => "Soil_Rotten",
-                _ => plot.Waterings > 0 ? "Soil_Watered" : "Soil_Ready"
-            };
-            tile.Soil.sprite = _sprites[soil];
-            tile.Crop.enabled = plot.Growing || plot.State == Phase.Ripe;
-            if (!tile.Crop.enabled) return;
-            string stage = plot.State == Phase.Seedling ? "_Stage1" :
-                plot.State == Phase.Ripe ? "_Ripe" : "_Stage2";
-            tile.Crop.sprite = _sprites[plot.Plant.SpriteKey + stage];
         }
 
         public void Close() => _selected = null;
 
-        // The first field starts at 16% of the fitted camera viewport.
+        // Thửa ruộng đầu tiên bắt đầu ở mốc 16% của vùng nhìn sau khi căn chỉnh máy quay.
         private const float Width = 196;
         private float Scale => _camera.pixelRect.width / 1340f;
         private float Height => Plot.State == Phase.Ready ? 380 : Plot.Growing ? 352 : 210;
-        // Keep the panel over the decorative windmill, above the duck pen.
+        // Đặt bảng thông tin che lên cối xay gió trang trí, phía trên chuồng vịt.
         private Vector2 Origin => new Vector2(_camera.pixelRect.x + 9 * Scale,
             Screen.height - _camera.pixelRect.yMax + 11 * Scale);
         private Vector2 PanelPoint(Vector2 point) =>
@@ -86,14 +55,14 @@ namespace SecondSpring.UnityGame
         private static Rect SeedRect(int i) => new Rect(12 + i % 2 * 89, 92 + i / 2 * 70, 83, 64);
         private static Rect BoostRect(int i) => new Rect(12, 264 + 40 * i, 172, 35);
 
-        // Called by BuildingMenuView only when no modal menu is open.
+        // BuildingMenuView chỉ gọi hàm này khi không có trình đơn nào chặn tương tác với màn hình bên dưới.
         public bool HandlePress(Camera camera, Vector2 pointer)
         {
             _camera = camera;
             if (_selected != null && new Rect(0, 0, Width, Height).Contains(PanelPoint(pointer)))
             {
                 PressButton(PanelPoint(pointer));
-                if (_selected != null) Refresh(_selected);
+                if (_selected != null) _selected.Refresh(_sprites);
                 return true;
             }
 

@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace SecondSpring.UnityGame
 {
-    public sealed class WarehouseView : BuildingView
+    public sealed class InventoryView : BuildingView
     {
         protected override string Title => "Nhà kho";
 
@@ -45,7 +45,7 @@ namespace SecondSpring.UnityGame
             }
         }
 
-        // Dữ liệu mẫu để xem trước giao diện kho; sẽ thay bằng Inventory dùng chung.
+        // Dùng dữ liệu mẫu để xem trước giao diện kho. Sau này sẽ dùng kho đồ chung.
         private static readonly StockItem[] SampleStock =
         {
             new StockItem(0, "Hạt lúa", "Seed_Rice", 24, 0, "Trồng trọt"),

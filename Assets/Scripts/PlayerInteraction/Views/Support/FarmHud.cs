@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace SecondSpring.UnityGame
 {
-    // Shared starting state until the wallet and clock models are connected.
+    // Dùng chung trạng thái ban đầu trong khi chờ kết nối với mô hình ví tiền và đồng hồ.
     [DefaultExecutionOrder(-100)]
     [RequireComponent(typeof(Camera))]
     public sealed class FarmHud : MonoBehaviour
@@ -38,7 +38,7 @@ namespace SecondSpring.UnityGame
 
         private void Update()
         {
-            // Five real minutes per game day at ×1.
+            // Ở tốc độ ×1, một ngày trong trò chơi kéo dài 5 phút thực.
             DeltaHours = Paused ? 0 : Time.deltaTime * Speed * 24f / 300f;
             _minutes += DeltaHours * 60f;
         }

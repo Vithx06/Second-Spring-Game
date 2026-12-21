@@ -12412,7 +12412,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89c44c5abe2f436cbd12947adb2b3d38, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.MarketView
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.ShopView
 --- !u!114 &11000000007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12436,7 +12436,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4bc773c466e4839b03873127a025751, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.WarehouseView
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.InventoryView
 --- !u!114 &11000000009
 MonoBehaviour:
   m_ObjectHideFlags: 0

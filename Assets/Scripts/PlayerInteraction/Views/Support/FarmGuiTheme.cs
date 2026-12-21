@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace SecondSpring.UnityGame
 {
-    // Shared colors and controls for the farm's menus and dialogs.
+    // Màu sắc và các thành phần điều khiển dùng chung cho trình đơn và hộp thoại của nông trại.
     public static class FarmGuiTheme
     {
         private const float PanelWidth = 720;
@@ -29,7 +29,7 @@ namespace SecondSpring.UnityGame
         private static readonly Dictionary<string, GUIStyle> ColoredLabels = new Dictionary<string, GUIStyle>();
         private static int _pointerFrame = -1;
 
-        // Call from OnGUI; closing updates the owner directly.
+        // Gọi từ OnGUI. Khi đóng cửa sổ, cập nhật trực tiếp trạng thái của đối tượng quản lý.
         public static void Notice(int windowId, string title, string message, Action onClose)
         {
             Window(windowId, title, content => Message(content, message), onClose);
@@ -41,8 +41,8 @@ namespace SecondSpring.UnityGame
             GUI.Label(area, message, _message);
         }
 
-        // Content receives the available area in window coordinates. Other menus can
-        // draw categories, lists or forms here without duplicating the frame.
+        // Hàm vẽ nội dung nhận vùng trống theo tọa độ cửa sổ. Các trình đơn khác có thể
+        // vẽ danh mục, danh sách hoặc biểu mẫu trong vùng này mà không cần vẽ lại khung.
         public static void Window(int windowId, string title, Action<Rect> drawContent, Action onClose,
             Action<Rect> drawHeader = null, string[] helpItems = null, bool showHelp = false,
             Action onToggleHelp = null)
@@ -99,8 +99,8 @@ namespace SecondSpring.UnityGame
 
         }
 
-        // Input System pointer coordinates start at the bottom left; GUI coordinates
-        // start at the top left. Use the same layout as the drawn close button.
+        // Gốc tọa độ con trỏ của Input System ở góc dưới bên trái, còn của giao diện ở góc trên bên trái.
+        // Dùng cùng cách tính vị trí và kích thước như khi vẽ nút đóng.
         public static bool IsCloseButtonAt(Vector2 screenPosition)
         {
             return GetCloseRect().Contains(WindowPoint(screenPosition));
@@ -362,6 +362,29 @@ namespace SecondSpring.UnityGame
         {
             GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill,
                 true, 0, color, 0, radius);
+        }
+
+        internal static readonly Color Ink = new Color32(83, 55, 32, 255);
+        internal static readonly Color Leaf = new Color32(57, 111, 65, 255);
+        internal static readonly Color Red = new Color32(167, 67, 42, 255);
+        internal static readonly Color Cream = new Color32(255, 247, 225, 255);
+        internal static readonly Color Sand = new Color32(240, 219, 184, 255);
+
+        internal static void Card(Rect r)
+        {
+            Fill(new Rect(r.x, r.y + 6, r.width, r.height), new Color(0, 0, 0, .23f), 19);
+            Fill(r, Ink, 19);
+            Fill(new Rect(r.x + 3, r.y + 3, r.width - 6, r.height - 6), Cream, 16);
+        }
+
+        internal static void DrawFlowText(float x, float y, float width, string s, int size, Color color, bool bold = true)
+            => ColoredLabel(new Rect(x, y, width, size + 16), s, color, size, bold, TextAnchor.MiddleCenter);
+
+        internal static void DrawButton(Vector2 pointer, Rect r, string title, bool primary = false)
+        {
+            Color c = primary ? Leaf : Sand;
+            Fill(r, r.Contains(pointer) ? Color.Lerp(c, Color.white, .18f) : c, 11);
+            ColoredLabel(r, title, primary ? Color.white : Ink, 18, true, TextAnchor.MiddleCenter);
         }
     }
 }

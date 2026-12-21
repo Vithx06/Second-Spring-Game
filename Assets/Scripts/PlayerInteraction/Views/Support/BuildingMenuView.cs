@@ -87,8 +87,8 @@ namespace SecondSpring.UnityGame
                     || point.y < bounds.min.y || point.y > bounds.max.y)
                     continue;
 
-                // Buildings can overlap in their transparent sprite bounds. Prefer
-                // the center nearest the click before using draw order as a tie-break.
+                // Vùng trong suốt của các hình công trình có thể chồng lên nhau. Ưu tiên công trình
+                // có tâm gần điểm nhấp nhất. Nếu khoảng cách bằng nhau thì xét thứ tự vẽ.
                 float distanceToCenter = ((Vector2)(point - bounds.center)).sqrMagnitude;
                 if (_selected == null || distanceToCenter < bestDistance - 0.0001f
                     || (Mathf.Abs(distanceToCenter - bestDistance) <= 0.0001f

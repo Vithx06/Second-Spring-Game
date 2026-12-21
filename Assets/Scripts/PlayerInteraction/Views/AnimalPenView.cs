@@ -194,7 +194,7 @@ namespace SecondSpring.UnityGame
             _previewProduce = _profile.SampleProduce;
             _animals.Clear();
 
-            // Dữ liệu mẫu theo từng loài để xem trước bố cục; sẽ thay bằng model chuồng thật.
+            // Dùng dữ liệu mẫu theo từng loài để xem trước bố cục. Sau này sẽ dùng dữ liệu thực của chuồng.
             int g = _profile.GrowthDays;
             int max = _profile.MaxAge;
             int cycle = _profile.ProduceCycleDays;

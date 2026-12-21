@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace SecondSpring.UnityGame
 {
-    public sealed class MarketView : BuildingView
+    public sealed class ShopView : BuildingView
     {
         protected override string Title => "Chợ";
 
@@ -39,8 +39,8 @@ namespace SecondSpring.UnityGame
         private static readonly string[] Categories =
             { "Giống cây", "Con giống", "Thức ăn", "Phân bón", "Nông sản", "Chăn nuôi" };
 
-        // Catalog preview, using the prices in docs/gameplay. Transactions will be
-        // connected to the shared inventory and wallet when gameplay is implemented.
+        // Bản xem trước danh mục dùng giá trong docs/gameplay. Khi triển khai chức năng
+        // mua bán, các giao dịch sẽ sử dụng kho đồ và ví tiền dùng chung.
         private static readonly Product[] Catalog =
         {
             new Product(0, "Hạt lúa", 10, 0, "Seed_Rice"),
@@ -164,7 +164,7 @@ namespace SecondSpring.UnityGame
 
         private void DrawOrder(Rect area)
         {
-            // Sample daily order until the inventory and order model are connected.
+            // Dùng đơn hàng mẫu trong ngày trong khi chờ kết nối với mô hình kho đồ và đơn hàng.
             Product eggs = System.Array.Find(Catalog, item => item.Icon == "ChickenEgg");
             const int amount = 10;
             var card = new Rect(area.center.x - 210, area.center.y - 106, 420, 212);
@@ -257,7 +257,7 @@ namespace SecondSpring.UnityGame
             float thumb = ThumbHeight(area);
             float travel = area.height - thumb;
 
-            // Capture the press once. Keep following the pointer beyond the track.
+            // Chỉ ghi nhận lần nhấn đầu tiên. Tiếp tục theo dõi con trỏ ngay cả khi nó ra ngoài rãnh trượt.
             if (FarmGuiTheme.Pressed(area))
             {
                 _velocity = 0;
