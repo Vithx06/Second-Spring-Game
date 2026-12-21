@@ -8,6 +8,7 @@ namespace SecondSpring.UnityGame
     {
         public static FarmHud Instance { get; private set; }
         public AnimalController Animals { get; private set; }
+        public MinigameController Minigames { get; private set; }
         public int Balance => Animals.Store.Balance;
 
         private GameClockController _clockController;
@@ -42,6 +43,7 @@ namespace SecondSpring.UnityGame
                 _clockController = gameObject.AddComponent<GameClockController>();
 
             Animals = new AnimalController(_clockController.Clock);
+            Minigames = new MinigameController(_clockController.Clock, Animals.Store);
             Instance = this;
             _camera = GetComponent<Camera>();
             _coin = Resources.Load<Sprite>("Market/GoldCoin");
@@ -97,6 +99,7 @@ namespace SecondSpring.UnityGame
 
         private void OnDestroy()
         {
+            Minigames?.Dispose();
             Animals?.Dispose();
             if (Instance == this) Instance = null;
         }

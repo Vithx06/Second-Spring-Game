@@ -1,3 +1,4 @@
+using SecondSpring.Domain.Minigames;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -5,7 +6,6 @@ using static SecondSpring.UnityGame.FarmGuiTheme;
 
 namespace SecondSpring.UnityGame
 {
-    // Trình đơn và các bản chơi thử. Đồng hồ nông trại chỉ tạm dừng khi ở ngoài màn chơi.
     internal sealed class FarmFlowView
     {
         private enum Page { Home, Farm, Round, Result, End }
@@ -13,12 +13,9 @@ namespace SecondSpring.UnityGame
         private readonly Camera _camera;
         private readonly Texture2D _farmDay, _gate;
         private readonly MinigameView _minigame;
-        private bool _won, _invite;
-        private int _lastHour = -1;
-        private string _reward;
+        private bool _won;
         private Vector2 _pointer;
-        private static readonly string[] Feed = { "thức ăn gia cầm", "thức ăn gia súc", "thức ăn cá" };
-        private static readonly string[] Fertilizer = { "phân tăng năng suất", "phân chín nhanh" };
+        private static MinigameController Games => FarmHud.Instance.Minigames;
         private static readonly Rect Start = new Rect(517, 400, 246, 66);
         private static readonly Rect Accept = new Rect(984, 150, 130, 40);
         private static readonly Rect Reject = new Rect(1124, 150, 118, 40);
@@ -41,15 +38,8 @@ namespace SecondSpring.UnityGame
         {
             _won = won;
             _page = Page.End;
-            _invite = false;
+            Games.Manager.EndFarm();
             FarmHud.Instance.Paused = true;
-        }
-
-        private void Begin(bool grass)
-        {
-            _minigame.Start(grass);
-            _page = Page.Round;
-            _invite = false;
         }
 
         public bool Tick()
@@ -61,17 +51,8 @@ namespace SecondSpring.UnityGame
             _pointer = (new Vector2(p.x, Screen.height - p.y) - Origin) / Scale;
             bool click = mouse != null && mouse.leftButton.wasPressedThisFrame;
             bool esc = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-            if (!hud.Paused)
-            {
-                if (hud.Day > 365 || hud.Balance >= 100000)
-                    FinishFarm(hud.Day <= 365);
-                int hour = hud.Day * 24 + hud.Hour;
-                if (hour != _lastHour)
-                {
-                    _lastHour = hour;
-                    _invite = _page == Page.Farm && (hud.Hour == 6 || hud.Hour == 18);
-                }
-            }
+            if (!hud.Paused && (hud.Day > 365 || hud.Balance >= 100000))
+                FinishFarm(hud.Day <= 365);
 
             switch (_page)
             {
@@ -84,23 +65,22 @@ namespace SecondSpring.UnityGame
                     }
                     break;
                 case Page.Farm:
-                    if (!_invite || !click || !new Rect(966, 65, 294, 142).Contains(_pointer)) return false;
-                    if (Accept.Contains(_pointer)) Begin(hud.Hour == 6);
-                    else if (Reject.Contains(_pointer)) _invite = false;
+                    if (!Games.Manager.CurrentInvitation.HasValue || !click
+                        || !new Rect(966, 65, 294, 142).Contains(_pointer)) return false;
+                    if (Accept.Contains(_pointer) && Games.AcceptInvitation()) _page = Page.Round;
+                    else if (Reject.Contains(_pointer)) Games.Manager.DeclineInvitation();
                     break;
                 case Page.Round:
                     if (esc || click && _minigame.IsQuitButtonAt(_pointer))
                     {
+                        Games.Manager.CancelActiveGame();
                         ReturnFromRound();
                         break;
                     }
-                    _minigame.Step(Time.unscaledDeltaTime, _pointer, click);
-                    if (_minigame.Done)
-                    {
-                        _page = Page.Result;
-                        var rewards = _minigame.Grass ? Feed : Fertilizer;
-                        _reward = _minigame.Win ? "3 " + rewards[Random.Range(0, rewards.Length)] : "";
-                    }
+                    var position = _minigame.BoardPosition(_pointer);
+                    Games.Step(Time.unscaledDeltaTime, position.x, position.y, click);
+                    if (Games.Manager.ActiveMinigame == null)
+                        _page = Games.Manager.LastResult == null ? Page.Farm : Page.Result;
                     break;
                 case Page.Result:
                     if (esc || click && Back.Contains(_pointer)) ReturnFromRound();
@@ -135,7 +115,7 @@ namespace SecondSpring.UnityGame
 
         public bool Draw()
         {
-            if (Scale <= 0 || !IsModal && !_invite) return false;
+            if (Scale <= 0 || !IsModal && !Games.Manager.CurrentInvitation.HasValue) return false;
             var old = GUI.matrix;
             int depth = GUI.depth;
             try
@@ -150,18 +130,22 @@ namespace SecondSpring.UnityGame
                         break;
                     case Page.Farm:
                         Card(new Rect(966, 65, 294, 142));
-                        bool morning = FarmHud.Instance.Hour == 6;
+                        bool morning = Games.Manager.CurrentInvitation == MinigameType.GrassCutting;
                         DrawFlowText(966, 73, 294, morning ? "Cùng cắt cỏ!" : "Cùng đập chuột!", 21, Leaf);
                         DrawFlowText(966, 109, 294, morning ? "Tham gia trước 07:00" : "Tham gia trước 19:00", 15, Ink, false);
                         DrawButton(_pointer, Accept, "Tham gia", true);
                         DrawButton(_pointer, Reject, "Từ chối");
                         break;
-                    case Page.Round: _minigame.Draw(_pointer); break;
+                    case Page.Round:
+                        if (Games.Manager.ActiveMinigame != null)
+                            _minigame.Draw(_pointer, Games.Manager.ActiveMinigame);
+                        break;
                     case Page.Result:
-                        Result(_minigame.Win, _minigame.Win ? "Hoàn thành!" : "Chưa đạt mục tiêu",
-                            (_minigame.Grass ? "Cỏ đã cắt   " : "Chuột đã đập   ") + _minigame.Score + " / " + _minigame.Goal,
-                            _minigame.Win ? "Thưởng minh họa · " + _reward : "Không nhận thưởng",
-                            "Về nông trại");
+                        var result = Games.Manager.LastResult;
+                        if (result == null) break;
+                        Result(result.IsWon, result.IsWon ? "Hoàn thành!" : "Chưa đạt mục tiêu",
+                            (result.Type == MinigameType.GrassCutting ? "Cỏ đã cắt   " : "Chuột đã đập   ")
+                            + result.Score + " / " + result.Goal, RewardText(result), "Về nông trại");
                         break;
                     case Page.End:
                         Result(_won, _won ? "Mùa vụ thành công!" : "Hết 365 ngày",
@@ -172,6 +156,25 @@ namespace SecondSpring.UnityGame
             }
             finally { GUI.matrix = old; GUI.depth = depth; }
             return IsModal;
+        }
+
+        private static string RewardText(MinigameResult result)
+        {
+            if (!result.RewardItem.HasValue) return "Không nhận thưởng";
+            var item = result.RewardItem.Value;
+            string name = item switch
+            {
+                MinigameReward.PoultryFeed => "thức ăn gia cầm",
+                MinigameReward.LivestockFeed => "thức ăn gia súc",
+                MinigameReward.FishFeed => "thức ăn cá",
+                MinigameReward.FertilizerYield => "phân tăng năng suất",
+                MinigameReward.FertilizerSpeed => "phân chín nhanh",
+                _ => throw new System.ArgumentOutOfRangeException(nameof(item))
+            };
+            string reward = $"Thưởng {result.RewardQuantity} {name}";
+            return Games.Manager.PendingRewards.ContainsKey(item)
+                ? reward + " · Nhận phần dư tại kho"
+                : reward + " · Đã vào kho";
         }
 
         private void Result(bool win, string title, string detail, string reward, string button)

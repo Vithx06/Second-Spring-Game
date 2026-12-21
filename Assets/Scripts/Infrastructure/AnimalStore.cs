@@ -2,13 +2,15 @@ using System;
 using System.Collections.Generic;
 using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.Animals;
+using SecondSpring.Domain.Minigames;
 
 namespace SecondSpring.Infrastructure
 {
     // Kho và ví trong bộ nhớ cho tới khi kết nối với kho và ví chung.
-    public sealed class AnimalStore : IAnimalStore
+    public sealed class AnimalStore : IAnimalStore, IMinigameInventory
     {
-        public const int FeedCapacity = 50;
+        public const int SupplyCapacity = 50;
+        public const int FeedCapacity = SupplyCapacity;
         public const int ProductCapacity = 100;
         private readonly Dictionary<string, int> _stock = new Dictionary<string, int>();
         public int Balance { get; private set; } = 1000;
@@ -42,9 +44,21 @@ namespace SecondSpring.Infrastructure
             return true;
         }
 
+        public int ReceiveReward(MinigameReward item, int quantity)
+        {
+            if (quantity <= 0 || !Enum.IsDefined(typeof(MinigameReward), item)) return 0;
+
+            // Dùng cùng mã vật phẩm với chợ và nhà kho.
+            string key = item.ToString();
+            int received = Math.Min(quantity, SupplyCapacity - Count(key));
+            if (received > 0) Change(key, received);
+            return received;
+        }
+
         public bool SellProduct(string item, int quantity, int price)
         {
-            if (item == null || item.EndsWith("Feed", StringComparison.Ordinal) || quantity <= 0
+            if (item == null || item.EndsWith("Feed", StringComparison.Ordinal)
+                || item.StartsWith("Fertilizer", StringComparison.Ordinal) || quantity <= 0
                 || quantity > Count(item) || price <= 0 || price > (int.MaxValue - Balance) / quantity)
                 return false;
 
