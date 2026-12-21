@@ -76,7 +76,7 @@ namespace SecondSpring.UnityGame
             new Product(5, "Thịt vịt", 0, 85, "DuckMeat"),
             new Product(5, "Thịt bò", 0, 250, "Beef"),
             new Product(5, "Thịt lợn", 0, 150, "Pork"),
-            new Product(5, "Thịt cá", 0, 35, "FishMeat")
+            new Product(5, "Thịt cá", 0, 20, "FishMeat")
         };
 
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();

@@ -16,7 +16,7 @@ Theo đặc tả thiết kế v3, mục 3 và 5.
 
 - Thu trứng, sữa và nhận thưởng minigame được nhận một phần theo chỗ còn lại của đúng loại vật phẩm. Phần chưa nhận vẫn ở chuồng hoặc danh sách thưởng chờ.
 - Ví dụ kho có 98 trứng gà, chuồng còn 5: thu được 2, kho thành 100 và chuồng còn 3.
-- Thu cây, thịt hoặc cá cần đủ chỗ cho **toàn bộ sản lượng của lượt thu**. Không đủ chỗ thì kho, cây và đàn giữ nguyên.
+- Thu cây hoặc thịt (kể cả thịt cá) cần đủ chỗ cho **toàn bộ sản lượng của lượt thu**. Không đủ chỗ thì kho, cây và đàn giữ nguyên.
 - Mua, bán và giao đơn phải hoàn tất toàn bộ số lượng yêu cầu. Giao dịch thất bại giữ nguyên tiền, hàng và đàn liên quan.
 - Khi thu cây, kiểm tra chỗ theo sản lượng nguyên đã chốt của lứa; bấm lại hay tải ván không được làm tròn lại.
 

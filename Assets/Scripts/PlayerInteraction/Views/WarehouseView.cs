@@ -64,7 +64,7 @@ namespace SecondSpring.UnityGame
             new StockItem(4, "Trứng gà", "ChickenEgg", 96, 5, "Bán / Giao đơn"),
             new StockItem(4, "Sữa bò", "Milk", 24, 18, "Bán / Giao đơn"),
             new StockItem(4, "Thịt bò", "Beef", 16, 250, "Bán / Giao đơn"),
-            new StockItem(4, "Thịt cá", "FishMeat", 14, 35, "Bán / Giao đơn")
+            new StockItem(4, "Thịt cá", "FishMeat", 14, 20, "Bán / Giao đơn")
         };
 
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();

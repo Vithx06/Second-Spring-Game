@@ -25,6 +25,7 @@ Theo đặc tả thiết kế v3, mục 3, 7–9.
 - Thời gian game đã trôi dùng để cập nhật xới đất và sinh trưởng cây.
 - Mốc giờ phục vụ lịch cho ăn và lời mời minigame.
 - Qua ngày mới, kết toán ngày trước, kiểm tra hạn ván và đổi đơn hàng.
+- Mỗi lần qua 00:00, tuổi từng con tăng một ngày dù bỏ ăn. Kiểm tra tuổi thọ trước khi tính tăng trưởng và sản lượng. Loại con chết già sau khi duyệt đàn, giữ nguyên trứng và sữa đã tích.
 - Khi chạy nhanh, vẫn xử lý đủ và đúng thứ tự các mốc đã đi qua.
 - Đến 00:00 ngày 366 nếu chưa thắng thì kết thúc ván trước nghiệp vụ ngày mới.
 

@@ -7,7 +7,7 @@ Theo đặc tả thiết kế v3, mục 5, 6 và 10.
 - Chợ dùng chung kho và ví với trồng trọt, chăn nuôi và các phân hệ còn lại.
 - Người chơi chọn mặt hàng và số lượng; chỉ giao dịch theo chiều được hỗ trợ trong bảng giá.
 - Vật phẩm mua vào kho. Con non mua vào đúng chuồng hoặc ao, không qua kho.
-- Mua con non cần đủ tiền và đủ chỗ cho toàn bộ số con yêu cầu.
+- Chợ tra [đơn giá con giống](animal-prices.md) theo loài rồi chuyển đơn giá và số lượng cho dịch vụ mua con giống. Người chơi cần đủ tiền và đủ chỗ cho toàn bộ số con yêu cầu.
 - Mua vật phẩm cần đủ tiền và chỗ kho cho toàn bộ số lượng yêu cầu.
 - Bán cần đủ hàng trong kho; bán sản phẩm, không bán vật nuôi sống.
 - Nếu giao dịch thất bại, hoàn nguyên các thay đổi để tiền, kho và đàn giữ nguyên.
@@ -18,7 +18,7 @@ Theo đặc tả thiết kế v3, mục 5, 6 và 10.
 - Có **29 loại vật phẩm**: 8 loại giống cây, 8 nông sản, 2 phân bón, 3 thức ăn và 8 sản phẩm động vật.
 - Có **5 loại con giống**: gà, vịt, bò, lợn và cá.
 - Giống cây, phân bón và thức ăn chỉ mua; nông sản chỉ bán.
-- Sản phẩm chăn nuôi, kể cả cá thu hoạch, chỉ được bán. Cá giống chỉ được mua.
+- Sản phẩm chăn nuôi, kể cả thịt cá, chỉ được bán. Cá giống chỉ được mua.
 - Giá cho mỗi đơn vị và quyền mua/bán xem bảng giá thực vật, bảng giá chăn nuôi.
 
 ## Đơn hàng hằng ngày

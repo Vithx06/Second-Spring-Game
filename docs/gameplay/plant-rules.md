@@ -74,9 +74,9 @@ Quy đổi theo đồng hồ chung: **1 ngày game = 5 phút thực ở tốc đ
 - Phân chín nhanh giảm **25% toàn bộ thời gian phát triển còn lại đến lần chín kế tiếp**, gồm phần còn lại của giai đoạn hiện tại và giai đoạn sau nếu có; không rút ngắn thời gian chờ tưới.
 - Ví dụ táo còn 2 ngày giai đoạn 1 và 4 ngày giai đoạn 2 thì sau bón còn lần lượt 1 ngày 12 giờ và 3 ngày. Sau thu, lứa tái sinh dùng thời gian gốc 2 ngày.
 - Các mức tăng/giảm tính trên sản lượng gốc: có cả phân năng suất và tổn thất → 125%.
-- Tính sản lượng sau khi áp dụng mọi hệ số lên sản lượng gốc, rồi **làm tròn đúng một lần cho mỗi lứa chín, trước khi kiểm tra kho hoặc thực hiện nghiệp vụ tiếp theo**: dưới 0,5 xuống; trên 0,5 lên; đúng 0,5 ngẫu nhiên lên/xuống, tỉ lệ dự kiến 50/50.
-- Giữ số nguyên đã chốt qua lần thu thất bại và lưu/tải. Không bốc lại kết quả khi bấm thu lần nữa; xóa kết quả lứa cũ khi bắt đầu lứa mới.
-- Ví dụ sản lượng lúa sau hệ số là 4,5: nếu đã chốt 4 thì kho còn 4 chỗ vẫn thu được; nếu đã chốt 5 thì phải chờ đủ 5 chỗ, kể cả sau khi tải ván.
+- Tính sản lượng sau khi áp dụng mọi hệ số lên sản lượng gốc, rồi **làm tròn đúng một lần cho mỗi lứa chín, trước khi kiểm tra kho hoặc thực hiện nghiệp vụ tiếp theo**. Phần lẻ dưới 0,5 làm tròn xuống, từ 0,5 làm tròn lên.
+- Giữ số nguyên đã chốt qua lần thu thất bại và lưu/tải. Không tính lại khi thu lần nữa. Xóa kết quả lứa cũ khi bắt đầu lứa mới.
+- Ví dụ sản lượng lúa sau hệ số là 4,5 nên làm tròn lên 5. Kho còn 4 chỗ thì phải chờ đủ 5 chỗ, kể cả sau khi tải ván.
 
 ## Thu hoạch và dọn
 

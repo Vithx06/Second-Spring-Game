@@ -113,7 +113,7 @@ namespace SecondSpring.UnityGame
             "Ao cá chứa tối đa 20 con (tính cả cá giống và cá trưởng thành).",
             "Cho ăn từ 17:00 đến trước 00:00 bằng Thức ăn cho cá (1 lần/ngày), cần làm tròn lên (số con / 5) đơn vị.",
             "Cá cần tích lũy 4 ngày đủ ăn để trưởng thành; tuổi tối đa 15 ngày, hết tuổi sẽ chết già.",
-            "Thu cá trưởng thành cho 1 đơn vị cá/con theo ID tăng dần khi kho đủ chỗ."
+            "Mỗi con cá trưởng thành cho 2 đơn vị thịt cá. Thu theo ID tăng dần khi kho đủ chỗ."
         };
 
         private static readonly PenProfile CowProfile = new PenProfile(
@@ -134,7 +134,7 @@ namespace SecondSpring.UnityGame
 
         private static readonly PenProfile FishProfile = new PenProfile(
             "Danh sách cá", "Cá", "Cá giống", "Fish_Young", "Fish_Adult", 4, 15,
-            0, null, null, null, "Thu cá", "Thu cá cả ao", 1, 0, FishHelp);
+            0, null, null, null, "Thu thịt cá", "Thu thịt cá cả ao", 2, 0, FishHelp);
 
         private readonly Dictionary<string, Sprite> _icons = new Dictionary<string, Sprite>();
         private readonly List<AnimalPreview> _animals = new List<AnimalPreview>();

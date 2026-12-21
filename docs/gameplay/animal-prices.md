@@ -12,7 +12,7 @@ Theo đặc tả thiết kế v3, mục 10. Giá cho một đơn vị, dùng ti�
 | Lợn con | 100 | — |
 | Cá giống | 10 | — |
 
-Động vật sống được đưa vào đúng chuồng hoặc ao khi mua; không bán động vật sống. Cá được gộp thành một loại.
+Chợ tra giá theo loài trong bảng trên và gửi đơn giá cho dịch vụ mua con giống. Động vật sống được đưa vào đúng chuồng hoặc ao khi mua, không bán động vật sống. Cá được gộp thành một loại.
 
 ## Sản phẩm chăn nuôi
 
@@ -27,7 +27,9 @@ Chỉ bán sản phẩm thu hoạch. Chợ không bán lại các sản phẩm n
 | Thịt vịt | — | 85 |
 | Thịt bò | — | 250 |
 | Thịt lợn | — | 150 |
-| Cá | — | 35 |
+| Thịt cá | — | 20 |
+
+Mỗi cá trưởng thành cho **2 đơn vị thịt cá**, tổng giá bán **40 $/con**.
 
 ## Thức ăn
 

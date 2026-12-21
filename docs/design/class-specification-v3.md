@@ -1,21 +1,21 @@
 # 1. Sơ đồ lớp tổng thể
 
-Trang **Models Overview — Simplified** thể hiện 57 lớp, interface và kiểu dữ liệu. Trang **Models Overview — Full** mô tả thuộc tính, phương thức và 15 enum. Chín phân hệ gồm trồng trọt, chăn nuôi, kho, tiền tệ, chợ, thời gian, minigame, nhà chính và điều kiện thắng thua, lưu/tải.
+Trang **Models Overview — Simplified** thể hiện 57 lớp, interface và kiểu dữ liệu. Trang **Models Overview — Full** mô tả thuộc tính, phương thức và 16 enum. Chín phân hệ gồm trồng trọt, chăn nuôi, kho, tiền tệ, chợ, thời gian, minigame, nhà chính và điều kiện thắng thua, lưu/tải.
 
 | Thành phần | Trách nhiệm |
 | - | - |
 | `FarmingService` và `AnimalService` | Điều phối thao tác trồng và nuôi. `FarmPlot`, `Crop`, `AnimalPen` và `Animal` giữ trạng thái của đối tượng đang chơi. |
 | `Inventory` và `Wallet` | Quản lý số lượng vật phẩm và số dư dùng chung qua `IInventory`, `IWallet`. |
-| `ShopFacade` và `AnimalPurchaseService` | Nhận lệnh giao dịch. Hàng thường vào kho, con non vào đúng chuồng hoặc ao. |
+| `ShopFacade` và `AnimalPurchaseService` | Chợ tra đơn giá theo loài. Dịch vụ mua con giống kiểm tra số dư và sức chứa, đưa con non vào đúng chuồng hoặc ao rồi thanh toán. |
 | `GameClock` và `MinigameManager` | Phát thời gian game, quản lý lời mời và lượt minigame. |
 | `MainHouseFacade` và `WinConditionManager` | Tổng hợp dữ liệu để hiển thị và xác định kết quả ván. |
 | `SaveManager` và `JsonSaveRepository` | Chụp, kiểm tra, ghi và khôi phục trạng thái toàn ván. |
 
-**Ví dụ mua hai gà con.** Giao diện gọi `ShopFacade.BuyAnimal(Chicken, 2)`. `AnimalPurchaseService` tra giá ở `ShopCatalog`, kiểm tra ví và hai chỗ trong chuồng qua `AnimalPenRegistry`. Creator tạo hai cá thể có ID riêng dùng chung `AnimalDefinition` của gà. Khi giao dịch thành công, ví giảm 40 $ và chuồng tăng hai con. Nếu chỉ còn một chỗ, cả tiền và đàn đều giữ nguyên.
+**Ví dụ mua hai gà con.** Giao diện gọi `ShopFacade.BuyAnimal(Chicken, 2)`. Chợ tra được giá 20 $ mỗi con từ `ShopCatalog` rồi gọi `AnimalPurchaseService.BuyAnimal(Chicken, 2, 20)`. Dịch vụ kiểm tra số dư ví và tìm chuồng gà qua `AnimalPenRegistry` để kiểm tra hai chỗ trống. Creator tạo hai cá thể có ID riêng dùng chung `AnimalDefinition` của gà. Khi giao dịch thành công, ví giảm 40 $ và chuồng tăng hai con. Nếu chỉ còn một chỗ, cả tiền và đàn đều giữ nguyên.
 
 # 2. Sơ đồ lớp chi tiết và mẫu thiết kế
 
-Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#` cho phép lớp con truy cập, `{readOnly}` cho phép phía gọi đọc. Ví dụ, `AnimalPen` giữ danh sách `_animals`, cho đọc `AdultCount`, dùng `SelectAdults` để chọn con và `RemoveAdults` để loại chúng sau khi nhập sản phẩm thành công.
+Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#` cho phép lớp con truy cập, `{readOnly}` cho phép phía gọi đọc. Ví dụ, `AnimalPen` giữ danh sách `_animals`, cho đọc `AdultCount`, dùng `GetAdultById` hoặc `GetAllAdults` để chọn cá thể và `RemoveAdults` để loại các cá thể đã chọn sau khi nhập sản phẩm thành công.
 
 | Quan hệ | Ví dụ trên sơ đồ |
 | - | - |
@@ -67,7 +67,7 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 1. Tính sản lượng sau khi áp dụng mọi hệ số lên sản lượng gốc.
 
-2. **Làm tròn ngay, đúng một lần cho lứa đó**, trước kiểm tra kho hay thực hiện nghiệp vụ tiếp theo. Phần lẻ dưới 0,5 làm tròn xuống, trên 0,5 làm tròn lên, đúng 0,5 chọn ngẫu nhiên lên/xuống với tỷ lệ dự kiến 50/50.
+2. **Làm tròn ngay, đúng một lần cho lứa đó**, trước kiểm tra kho hay thực hiện nghiệp vụ tiếp theo. Phần lẻ dưới 0,5 làm tròn xuống, từ 0,5 làm tròn lên.
 
 3. Kiểm tra kho theo **số nguyên đã chốt**. Đủ chỗ thì nhập đủ sản lượng. Thiếu chỗ thì cây và kho giữ nguyên. Bấm lại hoặc tải lại ván phải dùng đúng kết quả cũ.
 
@@ -75,11 +75,11 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 5. Cây chín đủ **2 ngày game** chưa thu thì thối, áp dụng cho cả tám giống. Cây chết để lại tàn dư, không tạo sản phẩm. Xới dọn để gieo lại.
 
-**Ví dụ kho còn 4 chỗ.** Lúa có sản lượng 4,5. Nếu đã làm tròn thành 4 thì nhập 4 ngay. Nếu đã thành 5 thì chưa thu được. Lần sau vẫn cần đủ 5 chỗ, kể cả sau khi tải ván.
+**Ví dụ kho còn 4 chỗ.** Lúa có sản lượng 4,5. Sản lượng được làm tròn lên 5 nên kho còn thiếu một chỗ. Lần sau vẫn cần đủ 5 chỗ, kể cả sau khi tải ván.
 
 # 4. Chăn nuôi
 
-`AnimalPenRegistry` quản lý chuồng theo `AnimalType`. `AnimalPurchaseService` mua con non. `AnimalService` đọc ngày và giờ từ `GameClock` dùng chung để kiểm tra `FeedPen`, kể cả ngay sau khi tải. Mỗi chuồng hoặc ao chứa tối đa 20 con.
+`AnimalPenRegistry` quản lý chuồng theo `AnimalType`. `AnimalPurchaseService.BuyAnimal(type: AnimalType, quantity: int, unitPrice: int)` nhận đơn giá từ chợ, tính tổng tiền và kiểm tra sức chứa bằng `CanAdd()`. Dịch vụ trả về `AnimalPurchaseResult` của phân hệ Động vật. `AnimalService` đọc ngày và giờ từ `GameClock` dùng chung để kiểm tra `FeedPen`, kể cả ngay sau khi tải. Mỗi chuồng hoặc ao chứa tối đa 20 con.
 
 | Loài | Bắt đầu cho ăn | Ngày nuôi đủ để trưởng thành | Tuổi tối đa | Sản phẩm định kỳ khi đã trưởng thành | Khi thu một con |
 | - | -: | -: | -: | - | - |
@@ -87,21 +87,29 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 | Vịt | 09:00 | 4 | 22 | 1 trứng/2 ngày đủ ăn | 3 thịt vịt |
 | Lợn | 11:00 | 5 | 20 | — | 6 thịt lợn |
 | Bò | 14:00 | 7 | 35 | 2 sữa/2 ngày đủ ăn | 8 thịt bò |
-| Cá | 17:00 | 4 | 15 | — | 1 đơn vị cá |
+| Cá | 17:00 | 4 | 15 | — | 2 đơn vị thịt cá |
 
 - Cho ăn cả đàn một lần trong ngày, từ giờ bắt đầu đến hết ngày. Lượng thức ăn bằng số con lúc bấm cho ăn chia 5, làm tròn lên. Gia cầm, gia súc và cá dùng ba loại thức ăn tương ứng.
 
 - Con mua thêm sau bữa ăn được hưởng trạng thái `FedDay` của chuồng, không thu thêm thức ăn. Ví dụ đã cho 5 gà ăn rồi mua thêm 5 gà thì cả 10 con được tính ngày nuôi đó.
 
-- Khi kết toán ngày, con còn non ở đầu lần cập nhật chỉ tăng trưởng. Con đã trưởng thành ở đầu lần cập nhật mới tích ngày sản xuất. Gà ăn đủ ba ngày thì trưởng thành cuối ngày nuôi thứ 3 và đẻ quả đầu cuối ngày nuôi thứ 4.
+- Sau khi kiểm tra tuổi thọ, chỉ những con còn sống và được ăn đủ mới tăng tiến độ. Con non ở đầu ngày chỉ tăng trưởng. Con đã trưởng thành từ đầu ngày mới tích ngày sản xuất. Gà ăn đủ ba ngày thì trưởng thành cuối ngày nuôi thứ 3 và đẻ quả đầu cuối ngày nuôi thứ 4.
 
 - Bỏ ăn tạm dừng tiến độ. Bò ăn ngày 1, nghỉ ngày 2, ăn ngày 3 thì cuối ngày 3 đủ chu kỳ cho 2 sữa nếu đã trưởng thành từ đầu chu kỳ. Vật nuôi không ốm, chết đói hay tự sinh sản.
 
-- Con non mới mua bắt đầu từ **0 ngày** tuổi. Mỗi lần kết toán qua ngày (`00:00`), tuổi tăng **+1** kể cả ngày không cho ăn. Khi `Tuổi >= Tuổi tối đa`, cá thể chết già và bị loại khỏi chuồng/ao, không tạo thịt hay cá; trứng và sữa đã tích tại chuồng vẫn giữ nguyên.
+**Tuổi thọ và thứ tự cập nhật đàn**
+
+`AnimalDefinition.MaxAgeDays` là số ngày tuổi tối đa của loài, có kiểu `int` và chỉ cho phép đọc. Mỗi con bắt đầu ở tuổi 0. `Animal.IsAdult()` dựa vào số ngày đủ ăn, còn `Animal.IsDead()` kiểm tra `_age >= Definition.MaxAgeDays`. Con non cũng có thể chết già nếu bỏ ăn nhiều ngày.
+
+1. Lúc 00:00, `AnimalService.OnDayChanged()` gọi `AnimalPen.ApplyDailyUpdate(day)` cho từng chuồng và ao. Chuồng dùng ngày đã cho ăn để xác định đàn có được ăn trong ngày vừa kết thúc hay không.
+2. `Animal.AdvanceOneDay(penFed)` tăng tuổi đúng một ngày kể cả khi bỏ ăn, rồi gọi `IsDead()`. Nếu đã hết tuổi thọ, phương thức trả về 0 ngay, trước khi tăng tiến độ lớn hoặc tạo trứng, sữa.
+3. Sau khi duyệt đàn, chuồng gọi phương thức riêng `RemoveDeadAnimals()` để loại các con chết già. Thao tác này giải phóng chỗ trong chuồng, không nhập thịt vào kho và không trừ sản phẩm đã tích. Chỉ con trưởng thành còn sống mới cho thịt qua thao tác thu hoạch.
 
 - Trứng và sữa tích trong chuồng không giới hạn. Thu gom tối đa lượng kho còn chứa được. Sản phẩm còn lại vẫn ở chuồng kể cả khi đàn đã được thu hết.
 
-- Khi lấy thịt bò, người chơi chọn từng bò trưởng thành hoặc thu hết bò trưởng thành. Với các loài khác, người chơi chọn số lượng và `SelectAdults` chọn các con trưởng thành theo **ID tăng dần**. Chỉ loại chúng khỏi đàn sau khi toàn bộ sản lượng đã nhập kho thành công. Người chơi bán sản phẩm, không bán vật nuôi sống.
+- Với mọi loài, kể cả cá, `AnimalPenView` hiển thị mã của các con trưởng thành còn sống trong chuồng hoặc ao đang chọn. `AnimalPenRegistry` cung cấp danh sách mã chỉ đọc qua `IAnimalQuery.GetAdultIds(type)`.
+- Khi người chơi chọn một con, `AnimalService.HarvestAnimal(type, id)` gọi `AnimalPen.GetAdultById(id)` trong đúng chuồng hoặc ao. Khi chọn tất cả, `AnimalService.HarvestAllAdults(type)` gọi `AnimalPen.GetAllAdults()`. Chuồng kiểm tra lại điều kiện trưởng thành và còn sống tại thời điểm thu hoạch.
+- Cả hai thao tác tính tổng lượng thịt của các con đã chọn và chỉ gọi `RemoveAdults(animals)` với chính các con đó sau khi kho nhận đủ thịt. Nếu mã không hợp lệ, không có con đủ điều kiện hoặc kho thiếu chỗ, thao tác trả về `false` và giữ nguyên đàn cùng kho. Mỗi cá trưởng thành cho 2 đơn vị thịt cá. Người chơi chỉ bán sản phẩm đã nhập kho.
 
 # 5. Kho và ví tiền
 
@@ -109,13 +117,17 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 - Mỗi loại hạt, thức ăn hoặc phân chứa tối đa **50**. Mỗi loại nông sản hoặc sản phẩm động vật chứa tối đa **100**. Kho không giới hạn riêng số loại.
 
-- Thu trứng/sữa và nhận thưởng minigame được nhận một phần. Ví dụ kho có 98 trứng, chuồng còn 5, thu xong kho có 100, chuồng còn 3. Khi thu cây, thịt hoặc cá phải đủ chỗ cho toàn bộ lượt. Mua, bán và giao đơn cũng phải hoàn tất trọn yêu cầu.
+- Thu trứng/sữa và nhận thưởng minigame được nhận một phần. Ví dụ kho có 98 trứng, chuồng còn 5, thu xong kho có 100, chuồng còn 3. Khi thu cây hoặc thịt (kể cả thịt cá) phải đủ chỗ cho toàn bộ lượt. Mua, bán và giao đơn cũng phải hoàn tất trọn yêu cầu.
 
 - `Wallet` thực thi `IWallet` qua `CanAfford`, `TrySpend`, `TryEarn`. Chỉ phát `BalanceChanged` sau giao dịch thành công.
 
 # 6. Chợ và đơn hàng
 
-- `ShopCatalog` giữ giá từng loại con giống. `ShopOffer` ghi giá mua, giá bán và quyền giao dịch của từng vật phẩm. `ShopFacade` kiểm tra mặt hàng, số lượng, ví và kho hoặc sức chứa chuồng. Nếu giao dịch lỗi thì hoàn nguyên các thay đổi liên quan.
+- `ShopCatalog` giữ giá từng loại con giống. `ShopOffer` ghi giá mua, giá bán và quyền giao dịch của từng vật phẩm. `ShopFacade` kiểm tra mặt hàng, số lượng, ví và kho khi giao dịch vật phẩm. Nếu giao dịch lỗi thì hoàn nguyên các thay đổi liên quan.
+
+- Khi mua con giống, `ShopFacade.BuyAnimal(type, quantity)` gọi `ShopCatalog.FindAnimalPrice(type)`. Nếu không có giá, chợ trả về `TradeResult.OfferNotFound` trước khi gọi dịch vụ. Nếu có giá, chợ truyền loài, số lượng và đơn giá cho `AnimalPurchaseService`. Chỉ phân hệ Chợ và giao dịch truy cập bảng giá.
+
+- `ShopFacade` chuyển từng giá trị của `AnimalPurchaseResult` sang giá trị cùng tên của `TradeResult` gồm `Success`, `InvalidQuantity`, `NotEnoughMoney`, `PenFull` và `TransactionFailed`. Giao diện nhận `TradeResult`. Nếu mua thất bại, số dư và đàn vật nuôi giữ nguyên.
 
 - Ván mới có một đơn đầu tiên. Mỗi ngày mới sinh **một đơn**, chọn ngẫu nhiên một loại được phép bán, yêu cầu đúng **10 đơn vị cùng loại**. Giao trọn đơn một lần nhận **2 × 10 × giá bán lẻ**. Qua ngày, đơn cũ hết hạn và không phạt. Tải lại mở đúng đơn đã lưu.
 
@@ -156,10 +168,36 @@ Minigame dùng **30 giây thực, 3 mạng**. Mỗi lời mời tồn tại 1 gi
 
 - Sau tải, khôi phục tốc độ, đồng bộ ID vật nuôi để con mua sau có ID mới và gọi `EvaluateRestoredState()` để đánh giá trạng thái ván.
 
+## Phân hệ định nghĩa trạng thái
+
+Mỗi phân hệ tự định nghĩa dữ liệu mà `CaptureState()` trả về và `RestoreState()` nhận lại. Màu tiêu đề của lớp trên sơ đồ cho biết phân hệ sở hữu kiểu dữ liệu. Hậu tố `SaveData` chỉ mục đích của bản ghi.
+
+| Phân hệ | Kiểu dữ liệu | Trường tương ứng trong `SaveGame` |
+| --- | --- | --- |
+| Thực vật | `FarmPlotSaveData` chứa `CropSaveData` khi ô có cây | `Plots` |
+| Động vật | `AnimalPenSaveData` chứa danh sách `AnimalSaveData` | `Pens` |
+| Chợ và giao dịch | `DailyOrderSaveData` | `DailyOrder` |
+| Thời gian | `GameClockSaveData` | `Clock` |
+| Minigame | `MinigameSaveData` | `Minigame` |
+| Kho | `Dictionary<ItemType, int>` | `InventoryItems` |
+| Tiền tệ | `int` | `Balance` |
+| Nhà chính và điều kiện chiến thắng | `GameStatus` | `Status` |
+
+Phân hệ Lưu trữ định nghĩa `SaveGame` để tập hợp các trạng thái trên và ghi thời điểm lưu vào `SavedAt`. Bảy phân hệ đầu không cần tham chiếu đến `SaveManager`, `SaveGame` hay lớp xử lý tệp JSON. Khi tải, `SaveManager` chuyển từng phần dữ liệu đã kiểm tra cho phân hệ tương ứng.
+
+## Quan hệ giữa Nhà chính và Lưu trữ
+
+- **Nhà chính → Lưu trữ.** `MainHouseFacade` gọi `SaveManager.SaveGame()` hoặc `SaveManager.LoadGame()` theo lựa chọn của người chơi.
+- **Lưu trữ → Nhà chính.** `SaveManager` đọc `WinConditionManager.Status` để kiểm tra điều kiện lưu. Khi tải, dịch vụ khôi phục `GameStatus` qua `RestoreState()` rồi gọi `EvaluateRestoredState()` sau khi số dư và đồng hồ đã được khôi phục.
+
+Hai lớp `MainHouseFacade` và `WinConditionManager` cùng thuộc phân hệ Nhà chính và điều kiện chiến thắng. Vì vậy, phụ thuộc hai chiều xuất hiện ở cấp phân hệ. `SaveManager` không gọi ngược lại `MainHouseFacade`.
+
+## Dữ liệu cần giữ
+
 | Nhóm dữ liệu | Trạng thái phải giữ |
 | - | - |
 | Đất và cây | Trạng thái ô, thời gian xới, tàn dư, loại và giai đoạn cây, nước, phạt hạn, phân, bộ đếm tăng trưởng, thời gian đã chín và sản lượng nguyên đã chốt của lứa hiện tại. |
-| Đàn | Loại chuồng, `FedDay`, sản phẩm tại chuồng, ID, tuổi, tiến độ lớn và tiến độ sản xuất của từng con. |
+| Đàn | Loại chuồng, `FedDay` và sản phẩm chưa thu kể cả khi chuồng trống. Mỗi con còn sống lưu ID, `Age`, tiến độ lớn và tiến độ sản xuất nếu có. Khi tải, lấy `MaxAgeDays` từ cấu hình loài, không lưu cờ chết già và không tăng tuổi. |
 | Kho, ví và đồng hồ | Số lượng từng loại, số dư, ngày, giờ, phần thời gian lẻ và hệ số tốc độ. |
 | Minigame | Lời mời hiện tại và phần thưởng chưa nhận. |
 | Đơn và kết quả ván | Ngày, mặt hàng, tiền thưởng, trạng thái hoàn thành đơn và `GameStatus`. |
@@ -189,7 +227,7 @@ Giống cây chỉ mua. Nông sản chỉ bán. Phân tăng năng suất và ph�
 | Vịt con | 25 | Trứng vịt | 7 |
 | Bê | 200 | Sữa bò | 18 |
 | Lợn con | 100 | Thịt lợn | 150 |
-| Cá giống | 10 | Cá | 35 |
+| Cá giống | 10 | Thịt cá | 20 |
 | | | Thịt gà | 70 |
 | | | Thịt vịt | 85 |
 | | | Thịt bò | 250 |
@@ -202,7 +240,11 @@ Giống cây chỉ mua. Nông sản chỉ bán. Phân tăng năng suất và ph�
 | Thu cây đã làm tròn thành 5 khi kho còn 4 chỗ, sau đó lưu và tải | Cây còn chín, sản lượng vẫn là 5. Giải phóng 1 chỗ rồi thu được đủ 5. |
 | Cho 5 gà ăn rồi mua thêm 5 gà trước khi sang ngày | Chỉ trừ 1 thức ăn. Cả 10 con được tính ngày lớn. |
 | Bò trưởng thành ăn, nghỉ một ngày rồi ăn lại | Giữ tiến độ qua ngày nghỉ, đủ hai ngày ăn thì thu được 2 sữa. |
-| Thu 1 bò cho 8 thịt khi kho chỉ còn 7 chỗ | Số bò và số thịt giữ nguyên. Khi đủ chỗ, chọn bò trưởng thành có ID nhỏ nhất. |
+| Chọn bò mã 9 khi cả bò mã 3 và 9 đều trưởng thành, kho còn 7 chỗ | Đàn và kho giữ nguyên. Khi có đủ 8 chỗ và chọn lại mã 9, kho nhận 8 thịt bò, chỉ bò mã 9 rời đàn. |
+| Chọn gà chưa trưởng thành hoặc mã thuộc chuồng khác | Yêu cầu thất bại, đàn và kho giữ nguyên. |
+| Thu tất cả trong ao có 2 cá trưởng thành và 1 cá non | Khi kho còn 3 chỗ, cả ao và kho giữ nguyên. Khi có đủ 4 chỗ và thu lại, kho nhận 4 thịt cá và ao còn cá non. |
+| Lưu và tải khi gà 17 ngày tuổi, chuồng có 3 trứng. Cho gà ăn rồi sang ngày mới. | Sau tải gà vẫn 17 ngày tuổi. Khi đủ 18 ngày, gà rời đàn, không thêm thịt hay trứng. Vẫn thu được 3 trứng dù chuồng trống. |
+| Cá 14 ngày tuổi chưa trưởng thành bỏ ăn, ao còn một con 5 ngày tuổi. | Sau 00:00 chỉ còn con 6 ngày tuổi. Ao trống thêm một chỗ và kho không nhận thịt cá. |
 | Tải lúc 10:00 rồi cho gà ăn | Chuồng chưa ăn được cho ăn ngay. Chuồng đã ăn bị từ chối mà không mất thức ăn. |
 | Giao 10 trứng thu từ chuồng rồi tải lại bản lưu sau giao | Đơn ghi đã hoàn thành. Không thể nhận tiền lần hai. |
 | Qua 00:00 ngày 366 khi chưa đủ tiền | Kết thúc ván trước nghiệp vụ ngày mới. |
