@@ -1,12 +1,12 @@
-using SecondSpring.Infrastructure.Persistence;
+using SecondSpring.Application.Data;
 
 namespace SecondSpring.Application.Interfaces
 {
     // Chỉ có một ô lưu. Kho lưu trữ phải giữ nguyên bản cũ nếu quá trình ghi thất bại.
     public interface ISaveRepository
     {
-        bool Exists { get; }
+        bool Exists();
         SaveGame Read();
-        void Write(SaveGame game, bool overwrite);
+        bool Write(SaveGame game, bool overwrite = false);
     }
 }

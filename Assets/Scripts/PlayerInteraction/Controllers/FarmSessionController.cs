@@ -1,9 +1,9 @@
 using System;
+using SecondSpring.Application.Data;
 using SecondSpring.Application.Interfaces;
 using SecondSpring.Application.Services;
 using SecondSpring.Domain.MainHouse;
 using SecondSpring.Domain.Time;
-using SecondSpring.Infrastructure.Persistence;
 
 namespace SecondSpring.UnityGame
 {
@@ -16,24 +16,12 @@ namespace SecondSpring.UnityGame
         public FarmSessionController(GameClock clock, IFarmPlotStorage plots, ISaveRepository repository)
         {
             _plots = plots ?? throw new ArgumentNullException(nameof(plots));
-            Saves = new SaveManager(repository, CanSave, CaptureState, TryRestoreState);
+            Saves = new SaveManager(repository, CanSave, () => SaveManager.CaptureState(Current, _plots), TryRestoreState);
             Current = new FarmSession(clock, plots, saves: Saves);
         }
 
-        private bool CanSave() => Current.Conditions.Status == GameStatus.InProgress
+        private bool CanSave() => Current.Conditions.Status == GameStatus.Playing
             && Current.Minigames.Manager.CanSave;
-
-        private SaveGame CaptureState() => new SaveGame
-        {
-            Status = Current.Conditions.Status,
-            Balance = Current.Store.Balance,
-            InventoryItems = Current.Store.CaptureItems(),
-            Clock = GameClockSaveData.Capture(Current.Clock),
-            Pens = Current.Animals.CaptureHerd(),
-            Minigame = Current.Minigames.CaptureState(),
-            DailyOrder = Current.Order.CaptureState(),
-            Plots = _plots.CapturePlots()
-        };
 
         private bool TryRestoreState(SaveGame data)
         {
@@ -45,13 +33,7 @@ namespace SecondSpring.UnityGame
             var next = new FarmSession(clock, _plots, Current.Conditions.MoneyGoal, Saves);
             try
             {
-                if (!next.Store.TryRestore(data.Balance, data.InventoryItems)
-                    || !next.Animals.TryRestoreHerd(data.Pens)
-                    || !next.Minigames.TryRestoreState(data.Minigame)
-                    || !next.Order.TryRestoreState(data.DailyOrder)) return false;
-
-                next.Conditions.EvaluateRestoredState(data.Status);
-                if (!_plots.TryRestorePlots(data.Plots)) return false;
+                if (!SaveManager.RestoreState(next, data, _plots)) return false;
 
                 var previous = Current;
                 Current = next;
