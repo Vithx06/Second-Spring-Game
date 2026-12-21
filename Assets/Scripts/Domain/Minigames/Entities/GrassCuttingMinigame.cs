@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 
 namespace SecondSpring.Domain.Minigames
@@ -6,8 +7,12 @@ namespace SecondSpring.Domain.Minigames
     {
         private const int Size = 10;
         private const int RockCount = 10;
-        private readonly bool[] _rocks = new bool[Size * Size];
-        private readonly bool[] _cut = new bool[Size * Size];
+        private readonly HashSet<int> _rocks = new HashSet<int>();
+        private readonly HashSet<int> _cut = new HashSet<int>();
+        private readonly Random _random;
+        public IReadOnlyCollection<int> Rocks => _rocks;
+        public IReadOnlyCollection<int> CutCells => _cut;
+        public float CutRatio => (float)_cut.Count / (Size * Size - RockCount);
         private int _lastCell = -1;
 
         // Mỗi đường rê cắt tối đa 11 đường dọc và 11 đường ngang, cộng hai đầu mút.
@@ -16,37 +21,58 @@ namespace SecondSpring.Domain.Minigames
         public override MinigameType Type => MinigameType.GrassCutting;
         public override int BoardSize => Size;
         public override int Goal => 72;
-        public bool IsRock(int index) => _rocks[index];
-        public bool IsCut(int index) => _cut[index];
+        public bool IsRock(int index) => _rocks.Contains(index);
+        public bool IsCut(int index) => _cut.Contains(index);
 
         public GrassCuttingMinigame(Random random)
         {
-            if (random == null) throw new ArgumentNullException(nameof(random));
+            _random = random ?? throw new ArgumentNullException(nameof(random));
+        }
 
+        protected override void Setup()
+        {
             // Rút từng ô ra khỏi danh sách để luôn có đúng 10 viên đá khác vị trí.
             var cells = new int[Size * Size];
             for (int i = 0; i < cells.Length; i++) cells[i] = i;
             for (int i = 0; i < RockCount; i++)
             {
                 int count = cells.Length - i;
-                int pick = random.Next(count);
-                _rocks[cells[pick]] = true;
+                int pick = _random.Next(count);
+                _rocks.Add(cells[pick]);
                 cells[pick] = cells[count - 1];
             }
         }
 
-        protected override void HandleInput(MinigameInput input)
+        // Cỏ và đá đứng yên, chỉ thao tác rê chuột làm thay đổi bàn.
+        protected override void PlayCore(float realDeltaSeconds) { }
+
+        protected override MinigameStatus EvaluateResult() =>
+            CutRatio >= .8f ? MinigameStatus.Won :
+            Lives == 0 || Remaining <= 0 ? MinigameStatus.Lost : MinigameStatus.Running;
+
+        protected override MinigameResult BuildReward()
+        {
+            var item = _random.Next(3) switch
+            {
+                0 => MinigameReward.PoultryFeed,
+                1 => MinigameReward.LivestockFeed,
+                _ => MinigameReward.FishFeed
+            };
+            return new MinigameResult(this, item, RewardQuantity);
+        }
+
+        protected override void ApplyInput(MinigameInput input)
         {
             if (input.Previous.HasValue)
             {
                 var start = input.Previous.Value;
                 if (input.X != start.X || input.Y != start.Y)
-                    Sweep(start.X, start.Y, input.X - start.X, input.Y - start.Y);
+                    CutAlongPath(start.X, start.Y, input.X - start.X, input.Y - start.Y);
             }
-            if (IsRunning) Touch(input.CellIndex(Size));
+            if (IsRunning) Touch(input.CellIndex ?? -1);
         }
 
-        private void Sweep(double x, double y, double dx, double dy)
+        private void CutAlongPath(double x, double y, double dx, double dy)
         {
             // Chia đường rê tại các biên ô. Cách này vẫn xét được đường rê
             // đi xuyên bàn khi cả điểm đầu lẫn điểm cuối đều ở ngoài.
@@ -80,12 +106,12 @@ namespace SecondSpring.Domain.Minigames
             // Đứng yên trên đá chỉ mất một mạng. Rời ô rồi quay lại tính lần chạm mới.
             if (_lastCell == cell) return;
             _lastCell = cell;
-            if (cell < 0 || _cut[cell]) return;
+            if (cell < 0 || cell >= Size * Size || _cut.Contains(cell)) return;
 
-            if (_rocks[cell]) LoseLife();
+            if (_rocks.Contains(cell)) LoseLife();
             else
             {
-                _cut[cell] = true;
+                _cut.Add(cell);
                 AddPoint();
             }
         }

@@ -9,15 +9,16 @@ namespace SecondSpring.Domain.Minigames
         public int Goal { get; }
         public bool IsWon => Status == MinigameStatus.Won;
         public MinigameReward? RewardItem { get; }
-        public int RewardQuantity => IsWon ? 3 : 0;
+        public int RewardQuantity { get; }
 
-        internal MinigameResult(Minigame game, MinigameReward? reward)
+        internal MinigameResult(Minigame game, MinigameReward? reward, int quantity = 0)
         {
             Type = game.Type;
             Status = game.Status;
             Score = game.Score;
             Goal = game.Goal;
             RewardItem = reward;
+            RewardQuantity = quantity;
         }
     }
 }

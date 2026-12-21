@@ -1,9 +1,9 @@
 using SecondSpring.Application.Interfaces;
-using SecondSpring.Domain.Minigames;
 using SecondSpring.Domain.MainHouse;
-using UnityEngine;
+using SecondSpring.Domain.Minigames;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine;
 using static SecondSpring.UnityGame.FarmGuiTheme;
 
 namespace SecondSpring.UnityGame
@@ -56,13 +56,13 @@ namespace SecondSpring.UnityGame
             bool click = mouse != null && mouse.leftButton.wasPressedThisFrame;
             bool esc = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
             var status = hud.Session.Conditions.Status;
-            if (_page != Page.End && status != GameStatus.InProgress)
+            if (_page != Page.End && status != GameStatus.Playing)
                 FinishFarm(status == GameStatus.Won);
 
             switch (_page)
             {
                 case Page.Home:
-                    if (click && Continue.Contains(_pointer) && hud.Session.House.HasSave)
+                    if (click && Continue.Contains(_pointer) && hud.Session.House.HasSaveGame())
                     {
                         var result = hud.LoadGame();
                         if (result != SaveResult.Success)
@@ -125,7 +125,7 @@ namespace SecondSpring.UnityGame
             Fill(new Rect(Start.x + 6, y + 6, Start.width - 12, Start.height - 12),
                 hover ? new Color32(68, 140, 52, 255) : Leaf, 10);
             DrawFlowText(Start.x, y + 11, Start.width, "Bắt đầu ván mới", 24, Cream);
-            if (FarmHud.Instance.Session.House.HasSave)
+            if (FarmHud.Instance.Session.House.HasSaveGame())
                 DrawButton(_pointer, Continue, "Tiếp tục ván đã lưu");
             if (!string.IsNullOrEmpty(_loadError))
             {

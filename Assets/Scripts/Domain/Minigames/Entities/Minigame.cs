@@ -13,39 +13,67 @@ namespace SecondSpring.Domain.Minigames
         public int Score { get; private set; }
         public double Elapsed { get; private set; }
         public double Remaining => DurationSeconds - Elapsed;
-        public MinigameStatus Status { get; private set; } = MinigameStatus.Running;
+        public MinigameStatus Status { get; private set; } = MinigameStatus.Ready;
         public bool IsRunning => Status == MinigameStatus.Running;
 
-        // Thời gian thực độc lập với tốc độ đồng hồ nông trại.
-        // Xử lý mốc thời gian trước thao tác để không tính cú bấm sau hạn.
-        public void Step(double realSeconds, MinigameInput? input = null)
+        public float RemainingSeconds => (float)Remaining;
+        public MinigameResult Result { get; private set; }
+        protected const int RewardQuantity = 3;
+
+        // Mỗi đối tượng chỉ có một lượt. Gọi lại không được đặt lại mạng hoặc thưởng.
+        public void StartGame()
         {
-            if (!IsRunning) return;
-            if (realSeconds < 0 || double.IsNaN(realSeconds) || double.IsInfinity(realSeconds))
-                throw new ArgumentOutOfRangeException(nameof(realSeconds));
-
-            double before = Elapsed;
-            Elapsed = Math.Min(DurationSeconds, Elapsed + realSeconds);
-            AdvanceTime(before, Elapsed);
-            if (!IsRunning) return;
-
-            if (Remaining <= 0) Status = MinigameStatus.Lost;
-            else if (input.HasValue) HandleInput(input.Value);
+            if (Status != MinigameStatus.Ready) return;
+            Setup();
+            Status = MinigameStatus.Running;
         }
 
-        // Chốt kết quả ngay khi đạt mục tiêu, kể cả giữa một đường rê dài.
+        // Đồng hồ nông trại có thể chạy nhanh, nhưng mỗi lượt luôn dùng giây thực.
+        public void Tick(float realDeltaSeconds)
+        {
+            if (!IsRunning) return;
+            if (float.IsNaN(realDeltaSeconds) || float.IsInfinity(realDeltaSeconds) || realDeltaSeconds < 0)
+                throw new ArgumentOutOfRangeException(nameof(realDeltaSeconds));
+
+            PlayCore(Math.Min(realDeltaSeconds, RemainingSeconds));
+            Elapsed = Math.Min(DurationSeconds, Elapsed + realDeltaSeconds);
+            FinishGame(EvaluateResult());
+        }
+
+        public void HandleInput(MinigameInput input)
+        {
+            if (!IsRunning) return;
+            ApplyInput(input);
+            FinishGame(EvaluateResult());
+        }
+
+        // Trong cùng một khung hình phải xét hết giờ trước khi nhận thao tác.
+        public void Step(double realSeconds, MinigameInput? input = null)
+        {
+            Tick((float)realSeconds);
+            if (input.HasValue) HandleInput(input.Value);
+        }
+
+        private void FinishGame(MinigameStatus status)
+        {
+            if (!IsRunning || status == MinigameStatus.Running) return;
+            Status = status;
+            Result = status == MinigameStatus.Won ? BuildReward() : new MinigameResult(this, null);
+        }
+
+        // Dừng ngay giữa đường rê khi cắt đủ cỏ hoặc mất mạng cuối.
         protected void AddPoint()
         {
             if (!IsRunning) return;
             Score++;
-            if (Score >= Goal) Status = MinigameStatus.Won;
+            if (Score >= Goal) FinishGame(EvaluateResult());
         }
 
         protected void LoseLife()
         {
             if (!IsRunning) return;
             Lives--;
-            if (Lives == 0) Status = MinigameStatus.Lost;
+            if (Lives == 0) FinishGame(EvaluateResult());
         }
 
         public void Cancel()
@@ -53,7 +81,10 @@ namespace SecondSpring.Domain.Minigames
             if (IsRunning) Status = MinigameStatus.Cancelled;
         }
 
-        protected virtual void AdvanceTime(double before, double now) { }
-        protected abstract void HandleInput(MinigameInput input);
+        protected abstract void Setup();
+        protected abstract void PlayCore(float realDeltaSeconds);
+        protected abstract void ApplyInput(MinigameInput input);
+        protected abstract MinigameStatus EvaluateResult();
+        protected abstract MinigameResult BuildReward();
     }
 }

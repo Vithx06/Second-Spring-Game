@@ -2,6 +2,7 @@ namespace SecondSpring.Domain.Minigames
 {
     public enum MinigameStatus
     {
+        Ready,
         Running,
         Won,
         Lost,

@@ -1,7 +1,8 @@
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System;
 using SecondSpring.Application.Interfaces;
+using SecondSpring.Application.Data;
 using SecondSpring.Domain.Minigames;
 using SecondSpring.Domain.Time;
 
@@ -68,57 +69,59 @@ namespace SecondSpring.Application.Services
             ActiveMinigame = type == MinigameType.GrassCutting
                 ? (Minigame)new GrassCuttingMinigame(_random)
                 : new WhackAMoleMinigame(_random);
+            ActiveMinigame.StartGame();
             LastResult = null;
             CurrentInvitation = null;
             return true;
         }
 
+        public void Tick(float realDeltaSeconds)
+        {
+            if (!FarmActive) { EndFarm(); return; }
+            ActiveMinigame?.Tick(realDeltaSeconds);
+            CompleteRound();
+        }
+
+        public void HandleInput(MinigameInput input)
+        {
+            if (!FarmActive) { EndFarm(); return; }
+            ActiveMinigame?.HandleInput(input);
+            CompleteRound();
+        }
+
         public void Step(double realSeconds, MinigameInput? input = null)
         {
-            if (!FarmActive)
-            {
-                EndFarm();
-                return;
-            }
-            var game = ActiveMinigame;
-            if (game == null) return;
-
-            game.Step(realSeconds, input);
-            if (game.IsRunning) return;
-
-            // Tách lượt đã kết thúc trước khi ghi thưởng để không cộng lại ở khung hình sau.
-            ActiveMinigame = null;
-            MinigameReward? reward = null;
-            if (game.Status == MinigameStatus.Won) reward = RollReward(game.Type);
-            LastResult = new MinigameResult(game, reward);
-            if (!reward.HasValue) return;
-
-            _pending.TryGetValue(reward.Value, out int quantity);
-            _pending[reward.Value] = checked(quantity + LastResult.RewardQuantity);
+            Tick((float)realSeconds);
+            if (input.HasValue) HandleInput(input.Value);
         }
 
-        private MinigameReward RollReward(MinigameType type)
+        private void CompleteRound()
         {
-            // Chỉ rút một lần cho cả ba đơn vị. Hai loại phân có xác suất bằng nhau.
-            if (type == MinigameType.WhackAMole)
-                return _random.Next(2) == 0 ? MinigameReward.FertilizerYield : MinigameReward.FertilizerSpeed;
-
-            return _random.Next(3) switch
-            {
-                0 => MinigameReward.PoultryFeed,
-                1 => MinigameReward.LivestockFeed,
-                _ => MinigameReward.FishFeed
-            };
+            var game = ActiveMinigame;
+            if (game == null || game.IsRunning) return;
+            // Tách lượt trước khi cộng thưởng để không xử lý kết quả hai lần.
+            ActiveMinigame = null;
+            if (game.Result != null) ApplyResult(game.Result);
         }
 
-        public int ClaimReward(MinigameReward item)
+        private void ApplyResult(MinigameResult result)
+        {
+            LastResult = result;
+            if (!result.IsWon || !result.RewardItem.HasValue) return;
+            var item = result.RewardItem.Value;
+            _pending.TryGetValue(item, out int quantity);
+            _pending[item] = checked(quantity + result.RewardQuantity);
+        }
+
+        public bool ClaimReward(MinigameReward item) => ClaimQuantity(item) > 0;
+
+        internal int ClaimQuantity(MinigameReward item)
         {
             if (!FarmActive || !_pending.TryGetValue(item, out int pending)) return 0;
 
             // Chỉ trừ số kho đã nhận. Không xóa phần còn chờ khi kho thiếu chỗ.
             int received = _inventory.ReceiveReward(item, pending);
-            if (received < 0 || received > pending)
-                throw new InvalidOperationException("Số lượng kho nhận không hợp lệ.");
+            if (received <= 0) return 0;
             if (received == pending) _pending.Remove(item);
             else if (received > 0) _pending[item] = pending - received;
             return received;
@@ -148,6 +151,14 @@ namespace SecondSpring.Application.Services
             LastResult = null;
             _pending.Clear();
             foreach (var pair in pending) _pending.Add(pair.Key, pair.Value);
+        }
+
+        public MinigameSaveData CaptureState() => MinigameSaveData.Capture(this, _clock);
+
+        public void RestoreState(MinigameSaveData data)
+        {
+            if (data == null || !data.TryRestore(this, _clock))
+                throw new ArgumentException("Trạng thái minigame không hợp lệ.");
         }
 
         public void Dispose()

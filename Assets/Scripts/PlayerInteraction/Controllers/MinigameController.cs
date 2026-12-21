@@ -1,9 +1,9 @@
 using System;
 using SecondSpring.Application.Interfaces;
+using SecondSpring.Application.Data;
 using SecondSpring.Application.Services;
 using SecondSpring.Domain.Minigames;
 using SecondSpring.Domain.Time;
-using SecondSpring.Infrastructure.Persistence;
 
 namespace SecondSpring.UnityGame
 {
@@ -40,11 +40,12 @@ namespace SecondSpring.UnityGame
             {
                 double column = x * game.BoardSize;
                 double row = y * game.BoardSize;
-                input = new MinigameInput(column, row, click, _previous);
+                input = new MinigameInput(column, row, click, _previous, game.BoardSize);
                 _previous = (column, row);
             }
 
-            Manager.Step(seconds, input);
+            Manager.Tick((float)seconds);
+            if (input.HasValue) Manager.HandleInput(input.Value);
             if (Manager.ActiveMinigame == null && Manager.LastResult?.RewardItem is MinigameReward item)
                 Manager.ClaimReward(item);
         }
@@ -52,12 +53,12 @@ namespace SecondSpring.UnityGame
         public int ClaimAll()
         {
             int received = 0;
-            foreach (MinigameReward item in Enum.GetValues(typeof(MinigameReward)))
-                received += Manager.ClaimReward(item);
+            foreach (var item in new System.Collections.Generic.List<MinigameReward>(Manager.PendingRewards.Keys))
+                received += Manager.ClaimQuantity(item);
             return received;
         }
 
-        public MinigameSaveData CaptureState() => MinigameSaveData.Capture(Manager, _clock);
+        public MinigameSaveData CaptureState() => Manager.CaptureState();
 
         public bool TryRestoreState(MinigameSaveData data) =>
             data != null && data.TryRestore(Manager, _clock);
