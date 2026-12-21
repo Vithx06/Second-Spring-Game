@@ -3625,6 +3625,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59f9685a39e64391b2f4d67751b8103a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.BuildingMenuView
+  _plots: {fileID: 1295033396}
+  _farmDay: {fileID: 2800000, guid: 2518b4b150a745578a9a6f8748e93436, type: 3}
+  _gate: {fileID: 2800000, guid: fa581ff6d3984adc9f1798a94dc2c5f5, type: 3}
+  _grass: {fileID: 2800000, guid: 769f08d4ae6ad2d4c92e152be3e28484, type: 3}
+  _rock: {fileID: 2800000, guid: 8e317c4191f1b1a42a29616fa28db987, type: 3}
+  _mole: {fileID: 2800000, guid: 3867da8747884902863848ddf9306b57, type: 3}
+  _hole: {fileID: 2800000, guid: 8f3de7d61da6472f92c923bf16651866, type: 3}
   _targets:
   - {fileID: 11000000001}
   - {fileID: 11000000002}
@@ -7204,6 +7211,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1295033395}
+  - component: {fileID: 1295033396}
   m_Layer: 0
   m_Name: "04 \xB7 39 \xF4 \u0111\u1EA5t t\u01B0\u01A1ng t\xE1c"
   m_TagString: Untagged
@@ -7211,6 +7219,49 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1295033396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1295033394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b789370f809d448baef893d232a45613, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlantSystemView
+  _plotSprites:
+  - {fileID: 21300001, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300002, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300003, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300004, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300005, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300006, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300007, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300008, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300009, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300012, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300013, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300014, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300017, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300018, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300019, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300022, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300023, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300024, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300027, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300028, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300029, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300032, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300033, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300034, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300037, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300038, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300039, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300042, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300043, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
+  - {fileID: 21300044, guid: 86673aba83ae48d7a47d50b60cb3bc35, type: 3}
 --- !u!4 &1295033395
 Transform:
   m_ObjectHideFlags: 0

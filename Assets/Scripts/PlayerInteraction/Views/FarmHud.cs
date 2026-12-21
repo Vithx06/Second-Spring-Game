@@ -10,6 +10,8 @@ namespace SecondSpring.UnityGame
         public static FarmHud Instance { get; private set; }
         public int Balance { get; private set; } = 1000;
         public float Speed { get; private set; } = 1;
+        public float DeltaHours { get; private set; }
+        public bool Paused { get; set; } = true;
         public int Day => Mathf.FloorToInt(_minutes / 1440f) + 1;
         public int Hour => Mathf.FloorToInt(_minutes / 60f) % 24;
         public int Minute => Mathf.FloorToInt(_minutes) % 60;
@@ -37,7 +39,8 @@ namespace SecondSpring.UnityGame
         private void Update()
         {
             // Five real minutes per game day at ×1.
-            _minutes += Time.deltaTime * Speed * 1440f / 300f;
+            DeltaHours = Paused ? 0 : Time.deltaTime * Speed * 24f / 300f;
+            _minutes += DeltaHours * 60f;
         }
 
         public void SetSpeed(float speed)
@@ -59,6 +62,7 @@ namespace SecondSpring.UnityGame
 
         private void OnGUI()
         {
+            if (Paused) return;
             Rect viewport = _camera.pixelRect;
             float scale = HudScale;
             if (scale <= 0) return;
