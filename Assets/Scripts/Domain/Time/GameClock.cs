@@ -17,6 +17,18 @@ namespace SecondSpring.Domain.Time
         public int Hour { get; private set; } = 7;
         public int Minute => (int)(ElapsedSeconds / 60);
         public double MinuteOfDay => Hour * 60 + ElapsedSeconds / 60;
+        // Độ sáng từ 0 đến 1. Dùng cả phần phút lẻ để màu không nhảy theo từng giờ.
+        public double Daylight
+        {
+            get
+            {
+                if (Hour < 5 || Hour >= 19) return 0;
+                if (Hour < 7) return (MinuteOfDay - 5 * 60) / 120;
+                if (Hour < 17) return 1;
+                return (19 * 60 - MinuteOfDay) / 120;
+            }
+        }
+
         public int SpeedMultiplier { get; private set; } = 1;
         public bool IsStopped { get; private set; }
 
