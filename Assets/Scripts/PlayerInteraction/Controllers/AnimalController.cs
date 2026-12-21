@@ -12,13 +12,14 @@ namespace SecondSpring.UnityGame
     {
         private readonly GameClock _clock;
         public AnimalPenRegistry Registry { get; }
-        public AnimalStore Store { get; } = new AnimalStore();
+        public AnimalStore Store { get; }
         public AnimalService Service { get; }
         public AnimalPurchaseService Purchases { get; }
 
-        public AnimalController(GameClock clock)
+        public AnimalController(GameClock clock, AnimalStore store = null)
         {
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));
+            Store = store ?? new AnimalStore();
             Registry = new AnimalPenRegistry(clock.Day);
             Service = new AnimalService(clock, Registry, Store);
             Purchases = new AnimalPurchaseService(Registry, Store, clock);

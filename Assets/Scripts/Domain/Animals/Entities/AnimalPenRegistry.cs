@@ -24,7 +24,14 @@ namespace SecondSpring.Domain.Animals
         public AnimalPen GetPen(AnimalType type) => _pens[type];
         public bool TryGetPen(AnimalType type, out AnimalPen pen) => _pens.TryGetValue(type, out pen);
         public int GetOwnedCount(AnimalType type) => GetPen(type).Animals.Count;
-        public int GetAdultCount(AnimalType type) => GetPen(type).GetAllAdults().Count;
+        public int GetAdultCount(AnimalType type)
+        {
+            int count = 0;
+            var animals = GetPen(type).Animals;
+            for (int i = 0; i < animals.Count; i++)
+                if (animals[i].GetHarvestYield() > 0) count++;
+            return count;
+        }
         public int GetCapacity(AnimalType type) => _pens.ContainsKey(type) ? AnimalPen.Capacity : 0;
 
         public IReadOnlyList<int> GetAdultIds(AnimalType type)

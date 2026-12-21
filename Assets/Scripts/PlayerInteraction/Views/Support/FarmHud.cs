@@ -7,8 +7,9 @@ namespace SecondSpring.UnityGame
     public sealed class FarmHud : MonoBehaviour
     {
         public static FarmHud Instance { get; private set; }
-        public AnimalController Animals { get; private set; }
-        public MinigameController Minigames { get; private set; }
+        public FarmSession Session { get; private set; }
+        public AnimalController Animals => Session.Animals;
+        public MinigameController Minigames => Session.Minigames;
         public int Balance => Animals.Store.Balance;
 
         private GameClockController _clockController;
@@ -42,8 +43,7 @@ namespace SecondSpring.UnityGame
             if (!TryGetComponent(out _clockController))
                 _clockController = gameObject.AddComponent<GameClockController>();
 
-            Animals = new AnimalController(_clockController.Clock);
-            Minigames = new MinigameController(_clockController.Clock, Animals.Store);
+            Session = new FarmSession(_clockController.Clock, GetComponent<BuildingMenuView>().Plots);
             Instance = this;
             _camera = GetComponent<Camera>();
             _coin = Resources.Load<Sprite>("Market/GoldCoin");
@@ -99,8 +99,7 @@ namespace SecondSpring.UnityGame
 
         private void OnDestroy()
         {
-            Minigames?.Dispose();
-            Animals?.Dispose();
+            Session?.Dispose();
             if (Instance == this) Instance = null;
         }
     }

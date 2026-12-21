@@ -1,0 +1,39 @@
+using System;
+using SecondSpring.Application.Interfaces;
+using SecondSpring.Application.Services;
+using SecondSpring.Domain.Time;
+using SecondSpring.Infrastructure;
+
+namespace SecondSpring.UnityGame
+{
+    // Mỗi ván sở hữu một đồng hồ, một ví và một bộ dịch vụ riêng.
+    public sealed class FarmSession : IDisposable
+    {
+        public GameClock Clock { get; }
+        public AnimalStore Store { get; }
+        public WinConditionManager Conditions { get; }
+        public AnimalController Animals { get; }
+        public MinigameController Minigames { get; }
+        public MainHouseFacade House { get; }
+
+        public FarmSession(GameClock clock, IFarmingQuery plots, int goal = WinConditionManager.DefaultGoal)
+        {
+            Clock = clock ?? throw new ArgumentNullException(nameof(clock));
+            if (plots == null) throw new ArgumentNullException(nameof(plots));
+            Store = new AnimalStore();
+            Conditions = new WinConditionManager(clock, Store, goal);
+            Animals = new AnimalController(clock, Store);
+            Minigames = new MinigameController(clock, Store);
+            Conditions.Finished += Minigames.Manager.EndFarm;
+            House = new MainHouseFacade(plots, Animals.Registry, Store, clock, Conditions);
+        }
+
+        public void Dispose()
+        {
+            Conditions.Finished -= Minigames.Manager.EndFarm;
+            Conditions.Dispose();
+            Minigames.Dispose();
+            Animals.Dispose();
+        }
+    }
+}

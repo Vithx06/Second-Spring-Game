@@ -8,6 +8,7 @@ namespace SecondSpring.UnityGame
     {
         [SerializeField] private BuildingView[] _targets = new BuildingView[0];
         [SerializeField] private PlantSystemView _plots;
+        internal PlantSystemView Plots => _plots;
         [SerializeField] private Texture2D _farmDay, _gate;
         [SerializeField] private Texture2D _grass, _rock, _mole, _hole;
         private FarmFlowView _flow;

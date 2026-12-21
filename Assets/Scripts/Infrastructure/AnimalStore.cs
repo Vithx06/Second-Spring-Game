@@ -7,13 +7,14 @@ using SecondSpring.Domain.Minigames;
 namespace SecondSpring.Infrastructure
 {
     // Kho và ví trong bộ nhớ cho tới khi kết nối với kho và ví chung.
-    public sealed class AnimalStore : IAnimalStore, IMinigameInventory
+    public sealed class AnimalStore : IAnimalStore, IMinigameInventory, IBalanceSource
     {
         public const int SupplyCapacity = 50;
         public const int FeedCapacity = SupplyCapacity;
         public const int ProductCapacity = 100;
         private readonly Dictionary<string, int> _stock = new Dictionary<string, int>();
         public int Balance { get; private set; } = 1000;
+        public event Action<int> BalanceChanged;
         public int Version { get; private set; }
 
         public int Count(string item) => _stock.TryGetValue(item, out int count) ? count : 0;
@@ -30,6 +31,7 @@ namespace SecondSpring.Infrastructure
         {
             if (amount <= 0 || amount > Balance) return false;
             Balance -= amount;
+            BalanceChanged?.Invoke(Balance);
             return true;
         }
 
@@ -41,6 +43,7 @@ namespace SecondSpring.Infrastructure
 
             Balance -= price * quantity;
             Change(item, quantity);
+            BalanceChanged?.Invoke(Balance);
             return true;
         }
 
@@ -64,6 +67,7 @@ namespace SecondSpring.Infrastructure
 
             Change(item, -quantity);
             Balance += price * quantity;
+            BalanceChanged?.Invoke(Balance);
             return true;
         }
 

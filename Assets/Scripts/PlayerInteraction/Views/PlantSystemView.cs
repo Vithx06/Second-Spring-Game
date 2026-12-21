@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using SecondSpring.Application.Interfaces;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static SecondSpring.UnityGame.FarmGuiTheme;
@@ -9,7 +11,7 @@ using Boost = SecondSpring.UnityGame.PlantPlotView.PlotPreview.Boost;
 namespace SecondSpring.UnityGame
 {
     // Nhóm ô đất quản lý các ô có thể nhấp và thành phần hiển thị cây trồng bên dưới mỗi ô.
-    public sealed class PlantSystemView : MonoBehaviour
+    public sealed class PlantSystemView : MonoBehaviour, IFarmingQuery
     {
         [SerializeField] private Sprite[] _plotSprites;
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
@@ -17,6 +19,9 @@ namespace SecondSpring.UnityGame
         private PlantPlotView _selected;
         private Camera _camera;
         private PlotPreview Plot => _selected.Preview;
+        public int TotalPlotCount => _tiles.Count;
+        public int PlantedCropCount => _tiles.Count(t => t.Preview.Growing || t.Preview.State == Phase.Ripe);
+        public int MatureCropCount => _tiles.Count(t => t.Preview.State == Phase.Ripe);
 
         private void Awake()
         {

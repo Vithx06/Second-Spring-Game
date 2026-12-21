@@ -56,6 +56,7 @@ namespace SecondSpring.UnityGame
         private void DrawOverview(Rect area)
         {
             var hud = FarmHud.Instance;
+            var overview = hud.Session.House.GetOverview();
             const float gap = 12;
             float leftWidth = 262;
             var goal = new Rect(area.x, area.y, leftWidth, 177);
@@ -70,21 +71,24 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Label(new Rect(goal.x + 16, goal.y + 47, goal.width - 32, 25),
                 "Số dư hiện tại", 12, false, TextAnchor.MiddleLeft, true);
             FarmGuiTheme.Label(new Rect(goal.x + 16, goal.y + 73, goal.width - 32, 32),
-                (hud != null ? hud.Balance.ToString("N0") : "—") + " / 100.000 $", 20, true);
+                overview.Balance.ToString("N0") + " / " + overview.MoneyGoal.ToString("N0") + " $", 20, true);
             FarmGuiTheme.Fill(new Rect(goal.x + 16, goal.y + 118, goal.width - 32, 8),
                 new Color32(227, 211, 188, 255), 4);
-            if (hud != null)
-                FarmGuiTheme.Fill(new Rect(goal.x + 16, goal.y + 118,
-                    (goal.width - 32) * Mathf.Clamp01(hud.Balance / 100000f), 8),
-                    new Color32(156, 177, 107, 255), 4);
+            FarmGuiTheme.Fill(new Rect(goal.x + 16, goal.y + 118,
+                (goal.width - 32) * overview.MoneyProgress, 8), new Color32(156, 177, 107, 255), 4);
             FarmGuiTheme.Label(new Rect(goal.x + 16, goal.y + 137, goal.width - 32, 24),
-                "Còn lại: " + (hud != null ? Mathf.Max(0, 366 - hud.Day).ToString() : "—") + " / 365 ngày", 12, false, TextAnchor.MiddleLeft, true);
+                $"Còn lại: {overview.RemainingDays} / {overview.MaxDay} ngày", 12, false, TextAnchor.MiddleLeft, true);
 
             FarmGuiTheme.Label(new Rect(farm.x + 16, farm.y + 12, farm.width - 32, 26),
                 "Nông trại của bạn", 16, true);
-            StatRow(new Rect(farm.x + 16, farm.y + 58, farm.width - 32, 30), "Cây trồng", "—");
-            StatRow(new Rect(farm.x + 16, farm.y + 104, farm.width - 32, 30), "Vật nuôi",
-                hud != null ? hud.Animals.Registry.GetTotalAnimalCount().ToString() : "—");
+            StatRow(new Rect(farm.x + 16, farm.y + 44, farm.width - 32, 28), "Ô đất có cây",
+                $"{overview.PlantedCropCount} / {overview.TotalPlotCount}");
+            StatRow(new Rect(farm.x + 16, farm.y + 74, farm.width - 32, 28), "Cây đã chín",
+                overview.MatureCropCount.ToString());
+            StatRow(new Rect(farm.x + 16, farm.y + 104, farm.width - 32, 28), "Tổng vật nuôi",
+                overview.TotalAnimalCount.ToString());
+            StatRow(new Rect(farm.x + 16, farm.y + 134, farm.width - 32, 28), "Đã trưởng thành",
+                overview.AdultAnimalCount.ToString());
 
             DrawTimeControls(time, hud);
         }
@@ -102,8 +106,7 @@ namespace SecondSpring.UnityGame
                 bool selected = hud != null && hud.Speed == option.Speed;
                 if (!FarmGuiTheme.ActionButton(button, option.Label, selected)) continue;
 
-                if (hud != null) hud.SetSpeed(option.Speed);
-                else ShowUnavailable();
+                hud.Session.House.SetSpeed(option.Speed);
             }
             DrawNotice(new Rect(time.x + 285, time.y + 76, time.width - 300, 20));
         }

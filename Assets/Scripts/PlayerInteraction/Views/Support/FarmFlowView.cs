@@ -1,4 +1,5 @@
 using SecondSpring.Domain.Minigames;
+using SecondSpring.Domain.MainHouse;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -51,8 +52,9 @@ namespace SecondSpring.UnityGame
             _pointer = (new Vector2(p.x, Screen.height - p.y) - Origin) / Scale;
             bool click = mouse != null && mouse.leftButton.wasPressedThisFrame;
             bool esc = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-            if (!hud.Paused && (hud.Day > 365 || hud.Balance >= 100000))
-                FinishFarm(hud.Day <= 365);
+            var status = hud.Session.Conditions.Status;
+            if (_page != Page.End && status != GameStatus.InProgress)
+                FinishFarm(status == GameStatus.Won);
 
             switch (_page)
             {
