@@ -3,6 +3,8 @@ using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.Animals;
 using SecondSpring.Domain.MainHouse;
 using SecondSpring.Domain.Time;
+using SecondSpring.Infrastructure;
+using SecondSpring.Infrastructure.Persistence;
 using SecondSpring.UnityGame;
 
 namespace SecondSpring.Tests
@@ -53,6 +55,43 @@ namespace SecondSpring.Tests
             Assert.IsFalse(_farm.Minigames.Manager.CanSave);
             _farm.Clock.Advance(300);
             Assert.AreEqual(365, _farm.Clock.Day);
+        }
+
+        [Test]
+        public void DailyOrderCannotBeDeliveredTwiceOrAfterMidnight()
+        {
+            var order = _farm.Order;
+            var data = new DailyOrderSaveData { Day = 1, Item = "ChickenEgg", Reward = 100 };
+            Assert.IsTrue(order.TryRestoreState(data));
+            _farm.Store.StoreProducts(AnimalType.Chicken, 9);
+            Assert.IsFalse(order.Deliver());
+            Assert.AreEqual(9, _farm.Store.Count("ChickenEgg"));
+            _farm.Store.StoreProducts(AnimalType.Chicken, 11);
+            Assert.IsTrue(order.Deliver());
+            var completed = order.CaptureState();
+            Assert.IsTrue(order.TryRestoreState(completed));
+            Assert.IsFalse(order.Deliver());
+            Assert.AreEqual(10, _farm.Store.Count("ChickenEgg"));
+            Assert.AreEqual(1100, _farm.Store.Balance);
+            _farm.Clock.Advance(300);
+            Assert.IsFalse(order.Completed);
+            Assert.IsFalse(order.TryRestoreState(completed));
+        }
+
+        [Test]
+        public void PlantSuppliesAndProduceUseRealInventoryLimits()
+        {
+            var store = _farm.Store;
+            Assert.AreEqual(0, store.CaptureItems().Count);
+            Assert.IsFalse(store.BuySupply(Product.Find("Cow_Young"), 1));
+            Assert.IsTrue(store.BuySupply(Product.Find("Seed_Rice"), 50));
+            Assert.IsFalse(store.BuySupply(Product.Find("Seed_Rice"), 1));
+            Assert.AreEqual(500, store.Balance);
+            Assert.IsTrue(store.UseSupply("Seed_Rice"));
+            Assert.AreEqual(49, store.Count("Seed_Rice"));
+            Assert.IsTrue(store.StoreCrop("Product_Rice", 96));
+            Assert.IsFalse(store.StoreCrop("Product_Rice", 5));
+            Assert.AreEqual(96, store.Count("Product_Rice"));
         }
 
         [Test]

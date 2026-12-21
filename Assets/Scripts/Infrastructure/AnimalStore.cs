@@ -47,6 +47,51 @@ namespace SecondSpring.Infrastructure
             return true;
         }
 
+        public bool BuySupply(Product item, int quantity)
+        {
+            if (item == null || item.Species.HasValue || item.Buy <= 0 || quantity <= 0
+                || quantity > item.Capacity - Count(item.Icon) || item.Buy > Balance / quantity) return false;
+            Change(item.Icon, quantity);
+            return TrySpend(item.Buy * quantity);
+        }
+
+        public bool UseSupply(string key)
+        {
+            var item = Product.Find(key);
+            if (item == null || item.Buy == 0 || Count(key) < 1) return false;
+            Change(key, -1);
+            return true;
+        }
+
+        public bool StoreCrop(string key, int quantity)
+        {
+            var item = Product.Find(key);
+            if (item == null || item.Category != 4 || quantity <= 0 || quantity > item.Capacity - Count(key))
+                return false;
+            Change(key, quantity);
+            return true;
+        }
+
+        public Dictionary<string, int> CaptureItems() => new Dictionary<string, int>(_stock);
+
+        // Kiểm tra toàn bộ kho trước khi thay dữ liệu. Không phát lại giao dịch đã lưu.
+        internal bool TryRestore(int balance, Dictionary<string, int> items)
+        {
+            if (balance < 0 || items == null) return false;
+            foreach (var pair in items)
+            {
+                var item = Product.Find(pair.Key);
+                if (item == null || item.Species.HasValue || pair.Value <= 0 || pair.Value > item.Capacity)
+                    return false;
+            }
+
+            _stock.Clear();
+            foreach (var pair in items) _stock.Add(pair.Key, pair.Value);
+            Balance = balance;
+            Version++;
+            return true;
+        }
+
         public int ReceiveReward(MinigameReward item, int quantity)
         {
             if (quantity <= 0 || !Enum.IsDefined(typeof(MinigameReward), item)) return 0;
@@ -60,8 +105,7 @@ namespace SecondSpring.Infrastructure
 
         public bool SellProduct(string item, int quantity, int price)
         {
-            if (item == null || item.EndsWith("Feed", StringComparison.Ordinal)
-                || item.StartsWith("Fertilizer", StringComparison.Ordinal) || quantity <= 0
+            if (Product.Find(item)?.Sell is not > 0 || quantity <= 0
                 || quantity > Count(item) || price <= 0 || price > (int.MaxValue - Balance) / quantity)
                 return false;
 

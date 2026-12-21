@@ -90,22 +90,27 @@ namespace SecondSpring.UnityGame
 
         private void PressButton(Vector2 point)
         {
+            var store = FarmHud.Instance.Session.Store;
             if (CloseRect.Contains(point)) { Close(); return; }
             if (Plot.State == Phase.Ready)
             {
                 for (int i = 0; i < PlotPreview.Seeds.Length; i++)
-                    if (SeedRect(i).Contains(point)) Plot.Sow(PlotPreview.Seeds[i]);
+                    if (SeedRect(i).Contains(point) && store.UseSupply("Seed_" + PlotPreview.Seeds[i].SpriteKey))
+                        Plot.Sow(PlotPreview.Seeds[i]);
             }
             else if (Plot.Growing)
             {
                 if (Water.Contains(point)) Plot.Water();
-                else if (BoostRect(0).Contains(point)) Plot.Fertilize(Boost.Yield);
-                else if (BoostRect(1).Contains(point)) Plot.Fertilize(Boost.Speed);
+                else if (Plot.Fertilizer == Boost.None && BoostRect(0).Contains(point)
+                    && store.UseSupply("FertilizerYield")) Plot.Fertilize(Boost.Yield);
+                else if (Plot.Fertilizer == Boost.None && BoostRect(1).Contains(point)
+                    && store.UseSupply("FertilizerSpeed")) Plot.Fertilize(Boost.Speed);
             }
             else if (Primary.Contains(point))
             {
                 if (Plot.CanTill) Plot.Till();
-                else if (Plot.State == Phase.Ripe) Plot.Harvest();
+                else if (Plot.State == Phase.Ripe && store.StoreCrop("Product_" + Plot.Plant.SpriteKey, Plot.Yield))
+                    Plot.Harvest();
             }
         }
 
@@ -203,19 +208,25 @@ namespace SecondSpring.UnityGame
             }
             Label(new Rect(6, 118, 184, 32), ripe ? "Còn " + TimeLeft(Plot.HoursLeft) + " để thu"
                 : "Xới đất trước khi gieo", 13, false, TextAnchor.MiddleCenter);
+            if (ripe && FarmHud.Instance.Session.Store.Count("Product_" + Plot.Plant.SpriteKey) + Plot.Yield > 100)
+            {
+                Button(Primary, "Kho không đủ chỗ", Warning);
+                return;
+            }
             Button(Primary, ripe ? "Thu hoạch" : Plot.State == Phase.Untilled ? "Xới đất" : "Dọn và xới đất", Leaf);
         }
 
         private void DrawSeeds()
         {
-            ColoredLabel(new Rect(12, 53, 172, 32), "Chọn giống để gieo", Leaf, 15, true, TextAnchor.MiddleCenter);
+            ColoredLabel(new Rect(12, 53, 172, 32), "Mua giống tại chợ", Leaf, 15, true, TextAnchor.MiddleCenter);
             for (int i = 0; i < PlotPreview.Seeds.Length; i++)
             {
                 var seed = PlotPreview.Seeds[i];
                 var r = SeedRect(i);
-                Surface(r, r.Contains(_hover));
+                int count = FarmHud.Instance.Session.Store.Count("Seed_" + seed.SpriteKey);
+                Surface(r, count > 0 && r.Contains(_hover));
                 Icon(new Rect(r.x + 20, r.y + 4, 43, 36), _sprites["Seed_" + seed.SpriteKey]);
-                Label(new Rect(r.x, r.y + 38, r.width, 24), seed.Name, 13, true, TextAnchor.MiddleCenter);
+                Label(new Rect(r.x, r.y + 38, r.width, 24), seed.Name + " ×" + count, 11, true, TextAnchor.MiddleCenter, count == 0);
             }
         }
 
@@ -240,11 +251,12 @@ namespace SecondSpring.UnityGame
             {
                 var r = BoostRect(i);
                 bool used = Plot.Fertilizer == (i == 0 ? Boost.Yield : Boost.Speed);
-                bool enabled = Plot.Fertilizer == Boost.None;
+                int count = FarmHud.Instance.Session.Store.Count(i == 0 ? "FertilizerYield" : "FertilizerSpeed");
+                bool enabled = Plot.Fertilizer == Boost.None && count > 0;
                 Surface(r, used || (enabled && r.Contains(_hover)));
                 Icon(new Rect(r.x + 6, r.y + 3, 29, 29), _sprites[i == 0 ? "FertilizerYield" : "FertilizerSpeed"]);
-                Label(new Rect(r.x + 39, r.y, 133, r.height), i == 0 ? "Năng suất +50%" : "Thời gian −25%",
-                    13, used, TextAnchor.MiddleLeft, !enabled && !used);
+                Label(new Rect(r.x + 39, r.y, 133, r.height), (i == 0 ? "Năng suất +50%" : "Thời gian −25%") + " ×" + count,
+                    11, used, TextAnchor.MiddleLeft, !enabled && !used);
             }
         }
     }

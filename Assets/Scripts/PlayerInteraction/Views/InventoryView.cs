@@ -1,3 +1,4 @@
+using SecondSpring.Infrastructure;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -21,61 +22,12 @@ namespace SecondSpring.UnityGame
         private static readonly string[] Categories =
             { "Tất cả", "Giống cây", "Thức ăn", "Phân bón", "Nông sản", "Chăn nuôi" };
 
-        private sealed class StockItem
-        {
-            public readonly int Category;
-            public readonly string Name;
-            public readonly string Icon;
-            private readonly int _sampleQuantity;
-            public int Quantity => Category == 1 || Category == 2 || Category == 4
-                ? FarmHud.Instance.Animals.Store.Count(Icon) : _sampleQuantity;
-            public readonly int Capacity;
-            public readonly int SellPrice;
-            public readonly string Usage;
-
-            public bool IsProduct => Category >= 3;
-
-            public StockItem(int category, string name, string icon, int quantity, int sellPrice, string usage)
-            {
-                Category = category;
-                Name = name;
-                Icon = icon;
-                _sampleQuantity = quantity;
-                Capacity = category >= 3 ? 100 : 50;
-                SellPrice = sellPrice;
-                Usage = usage;
-            }
-        }
-
-        // Hạt giống và nông sản vẫn dùng số lượng mẫu.
+        private static IReadOnlyList<Product> Catalog => Product.All;
+        private AnimalStore _lastStore;
         private int _stockVersion = -1;
-        private static readonly StockItem[] Catalog =
-        {
-            new StockItem(0, "Hạt lúa", "Seed_Rice", 24, 0, "Trồng trọt"),
-            new StockItem(0, "Hạt ngô", "Seed_Corn", 15, 0, "Trồng trọt"),
-            new StockItem(0, "Giống dâu tây", "Seed_Strawberry", 8, 0, "Trồng trọt"),
-            new StockItem(0, "Giống hoa hồng", "Seed_Rose", 12, 0, "Trồng trọt"),
-            new StockItem(1, "Thức ăn gia cầm", "PoultryFeed", 0, 0, "Chuồng gà, vịt"),
-            new StockItem(1, "Thức ăn gia súc", "LivestockFeed", 0, 0, "Chuồng bò, lợn"),
-            new StockItem(1, "Thức ăn cho cá", "FishFeed", 0, 0, "Ao cá"),
-            new StockItem(2, "Phân năng suất", "FertilizerYield", 0, 0, "Bón cây"),
-            new StockItem(2, "Phân chín nhanh", "FertilizerSpeed", 0, 0, "Bón cây"),
-            new StockItem(3, "Lúa", "Product_Rice", 42, 8, "Bán / Giao đơn"),
-            new StockItem(3, "Ngô", "Product_Corn", 25, 12, "Bán / Giao đơn"),
-            new StockItem(3, "Dâu tây", "Product_Strawberry", 18, 14, "Bán / Giao đơn"),
-            new StockItem(3, "Táo", "Product_Apple", 12, 20, "Bán / Giao đơn"),
-            new StockItem(4, "Trứng gà", "ChickenEgg", 0, 5, "Bán / Giao đơn"),
-            new StockItem(4, "Trứng vịt", "DuckEgg", 0, 7, "Bán / Giao đơn"),
-            new StockItem(4, "Thịt gà", "ChickenMeat", 0, 70, "Bán / Giao đơn"),
-            new StockItem(4, "Thịt vịt", "DuckMeat", 0, 85, "Bán / Giao đơn"),
-            new StockItem(4, "Thịt lợn", "Pork", 0, 150, "Bán / Giao đơn"),
-            new StockItem(4, "Sữa bò", "Milk", 0, 18, "Bán / Giao đơn"),
-            new StockItem(4, "Thịt bò", "Beef", 0, 250, "Bán / Giao đơn"),
-            new StockItem(4, "Thịt cá", "FishMeat", 0, 20, "Bán / Giao đơn")
-        };
 
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
-        private readonly List<StockItem> _visible = new List<StockItem>();
+        private readonly List<Product> _visible = new List<Product>();
 
         private int _category = -1;
         private float _scroll;
@@ -137,7 +89,8 @@ namespace SecondSpring.UnityGame
 
         protected override void DrawContent(Rect area)
         {
-            if (_stockVersion != FarmHud.Instance.Animals.Store.Version) Rebuild();
+            var store = FarmHud.Instance.Animals.Store;
+            if (_lastStore != store || _stockVersion != store.Version) Rebuild();
             if (_sprites.Count == 0) LoadIcons();
             DrawCategories(CategoryBar(area));
             DrawGallery(Gallery(area));
@@ -186,7 +139,7 @@ namespace SecondSpring.UnityGame
             if (!Mathf.Approximately(_cachedNameWidth, textWidth))
             {
                 _cachedNameWidth = textWidth;
-                var names = new List<string>(Catalog.Length);
+                var names = new List<string>(Catalog.Count);
                 foreach (var item in Catalog)
                     names.Add(item.Name);
                 _galleryNameSize = FarmGuiTheme.FitSingleLineSize(names, textWidth, maxSize: 14, minSize: 9, bold: true);
@@ -203,7 +156,7 @@ namespace SecondSpring.UnityGame
                     if (y >= area.height || y + RowHeight <= 0) continue;
 
                     var card = new Rect(col * (cardWidth + CardGap), y, cardWidth, RowHeight - CardGap);
-                    StockItem item = _visible[i];
+                    Product item = _visible[i];
                     FarmGuiTheme.Surface(card);
                     DrawIcon(new Rect(card.x + 8, y + 12, 40, 40), item.Icon);
 
@@ -211,14 +164,14 @@ namespace SecondSpring.UnityGame
                     FarmGuiTheme.SingleLineFixedLabel(new Rect(textX, y + 10, textWidth, 20),
                         item.Name, _galleryNameSize, bold: true);
 
-                    float ratio = Mathf.Clamp01((float)item.Quantity / item.Capacity);
+                    float ratio = Mathf.Clamp01((float)_lastStore.Count(item.Icon) / item.Capacity);
                     Color qtyColor = ratio >= 1f
                         ? new Color32(196, 98, 72, 255)
                         : ratio >= 0.85f
                             ? new Color32(196, 134, 46, 255)
                             : new Color32(120, 96, 72, 255);
                     FarmGuiTheme.ColoredLabel(new Rect(textX, y + 31, textWidth, 16),
-                        item.Quantity + " / " + item.Capacity, qtyColor, 12, ratio >= 0.85f);
+                        _lastStore.Count(item.Icon) + " / " + item.Capacity, qtyColor, 12, ratio >= 0.85f);
 
                     var bar = new Rect(textX, y + 51, textWidth - 2, 5);
                     FarmGuiTheme.Fill(bar, new Color32(230, 214, 192, 255), 2.5f);
@@ -322,12 +275,14 @@ namespace SecondSpring.UnityGame
 
         private void Rebuild()
         {
-            _stockVersion = FarmHud.Instance.Animals.Store.Version;
+            _lastStore = FarmHud.Instance.Animals.Store;
+            _stockVersion = _lastStore.Version;
             _visible.Clear();
             foreach (var item in Catalog)
             {
-                if (item.Quantity <= 0) continue;
-                if (_category >= 0 && item.Category != _category) continue;
+                if (_lastStore.Count(item.Icon) <= 0) continue;
+                int category = item.Category == 0 ? 0 : item.Category - 1;
+                if (_category >= 0 && category != _category) continue;
                 _visible.Add(item);
             }
             _scroll = _scrollTarget = _velocity = 0;
