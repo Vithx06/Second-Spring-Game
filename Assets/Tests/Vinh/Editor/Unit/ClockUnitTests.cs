@@ -1,10 +1,11 @@
+using System;
 using NUnit.Framework;
 using SecondSpring.Domain.Time;
-using SecondSpring.Infrastructure.Persistence;
 
-namespace SecondSpring.Tests
+namespace SecondSpring.Tests.Vinh.Unit
 {
-    public sealed class ClockIntegrationTests
+    [Category("Vinh"), Category("Unit")]
+    public sealed class ClockUnitTests
     {
         [Test]
         public void DaylightFollowsSunsetMidnightAndDawn()
@@ -41,6 +42,23 @@ namespace SecondSpring.Tests
             Assert.AreEqual(.775, restored.Daylight, .000001);
             restored.Advance(1.375);
             Assert.AreEqual(.5, restored.Daylight, .000001);
+        }
+
+        [Test]
+        public void InvalidSaveCannotPartiallyChangeRunningClock()
+        {
+            var clock = new GameClock();
+            clock.SetSpeed(2);
+            clock.Advance(6.25);
+            var invalid = clock.CaptureState();
+            invalid.CurrentDay = 12;
+            invalid.ElapsedSeconds = double.NaN;
+
+            Assert.Throws<ArgumentException>(() => clock.RestoreState(invalid));
+            Assert.AreEqual(1, clock.Day);
+            Assert.AreEqual(8, clock.Hour);
+            Assert.AreEqual(2, clock.SpeedMultiplier);
+            Assert.AreEqual(0, clock.ElapsedSeconds);
         }
     }
 }
