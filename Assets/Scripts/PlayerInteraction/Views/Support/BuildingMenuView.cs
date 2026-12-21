@@ -116,8 +116,13 @@ namespace SecondSpring.UnityGame
             if (_flow.Draw()) return;
             if (_selected != null)
                 _selected.DrawWindow(Close);
-            else if (_plots != null)
-                _plots.DrawPanel();
+            else
+            {
+                foreach (var target in _targets)
+                    if (target is AnimalPenView pen && pen.isActiveAndEnabled && pen.Sprite != null)
+                        pen.DrawFeedReminder(_sceneCamera);
+                _plots?.DrawPanel();
+            }
         }
 
         [ContextMenu("Preview/Victory")]

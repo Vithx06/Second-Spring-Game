@@ -1,0 +1,104 @@
+using System;
+using System.Collections.Generic;
+using SecondSpring.Application.Interfaces;
+using SecondSpring.Domain.Animals;
+
+namespace SecondSpring.Infrastructure
+{
+    // Kho và ví trong bộ nhớ cho tới khi kết nối với kho và ví chung.
+    public sealed class AnimalStore : IAnimalStore
+    {
+        public const int FeedCapacity = 50;
+        public const int ProductCapacity = 100;
+        private readonly Dictionary<string, int> _stock = new Dictionary<string, int>();
+        public int Balance { get; private set; } = 1000;
+        public int Version { get; private set; }
+
+        public int Count(string item) => _stock.TryGetValue(item, out int count) ? count : 0;
+
+        private void Change(string item, int delta)
+        {
+            int count = Count(item) + delta;
+            if (count == 0) _stock.Remove(item);
+            else _stock[item] = count;
+            Version++;
+        }
+
+        public bool TrySpend(int amount)
+        {
+            if (amount <= 0 || amount > Balance) return false;
+            Balance -= amount;
+            return true;
+        }
+
+        public bool BuyFeed(string item, int quantity, int price)
+        {
+            if (item != "PoultryFeed" && item != "LivestockFeed" && item != "FishFeed") return false;
+            if (quantity <= 0 || quantity > FeedCapacity - Count(item)
+                || price <= 0 || price > Balance / quantity) return false;
+
+            Balance -= price * quantity;
+            Change(item, quantity);
+            return true;
+        }
+
+        public bool SellProduct(string item, int quantity, int price)
+        {
+            if (item == null || item.EndsWith("Feed", StringComparison.Ordinal) || quantity <= 0
+                || quantity > Count(item) || price <= 0 || price > (int.MaxValue - Balance) / quantity)
+                return false;
+
+            Change(item, -quantity);
+            Balance += price * quantity;
+            return true;
+        }
+
+        public static string FeedKey(AnimalCategory category) => category switch
+        {
+            AnimalCategory.Poultry => "PoultryFeed",
+            AnimalCategory.Livestock => "LivestockFeed",
+            AnimalCategory.Fish => "FishFeed",
+            _ => throw new ArgumentOutOfRangeException(nameof(category))
+        };
+
+        public bool TryConsumeFeed(AnimalCategory category, int quantity)
+        {
+            string item = FeedKey(category);
+            if (quantity <= 0 || quantity > Count(item)) return false;
+            Change(item, -quantity);
+            return true;
+        }
+
+        public bool TryStoreMeat(AnimalType type, int quantity)
+        {
+            string item = type switch
+            {
+                AnimalType.Chicken => "ChickenMeat",
+                AnimalType.Duck => "DuckMeat",
+                AnimalType.Cow => "Beef",
+                AnimalType.Pig => "Pork",
+                AnimalType.Fish => "FishMeat",
+                _ => throw new ArgumentOutOfRangeException(nameof(type))
+            };
+            if (quantity <= 0 || quantity > ProductCapacity - Count(item)) return false;
+            Change(item, quantity);
+            return true;
+        }
+
+        public int StoreProducts(AnimalType type, int quantity)
+        {
+            string item = type switch
+            {
+                AnimalType.Chicken => "ChickenEgg",
+                AnimalType.Duck => "DuckEgg",
+                AnimalType.Cow => "Milk",
+                _ => null
+            };
+            if (item == null || quantity <= 0) return 0;
+
+            int received = Math.Min(quantity, ProductCapacity - Count(item));
+            if (received > 0) Change(item, received);
+            return received;
+        }
+    }
+}

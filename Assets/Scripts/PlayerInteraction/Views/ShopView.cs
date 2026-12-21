@@ -1,3 +1,4 @@
+using SecondSpring.Domain.Animals;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -25,22 +26,22 @@ namespace SecondSpring.UnityGame
             public readonly int Buy;
             public readonly int Sell;
             public readonly string Icon;
+            public readonly AnimalType? Species;
 
-            public Product(int category, string name, int buy, int sell, string icon)
+            public Product(int category, string name, int buy, int sell, string icon, AnimalType? species = null)
             {
                 Category = category;
                 Name = name;
                 Buy = buy;
                 Sell = sell;
                 Icon = icon;
+                Species = species;
             }
         }
 
         private static readonly string[] Categories =
             { "Giống cây", "Con giống", "Thức ăn", "Phân bón", "Nông sản", "Chăn nuôi" };
 
-        // Bản xem trước danh mục dùng giá trong docs/gameplay. Khi triển khai chức năng
-        // mua bán, các giao dịch sẽ sử dụng kho đồ và ví tiền dùng chung.
         private static readonly Product[] Catalog =
         {
             new Product(0, "Hạt lúa", 10, 0, "Seed_Rice"),
@@ -51,11 +52,11 @@ namespace SecondSpring.UnityGame
             new Product(0, "Cây giống cam", 120, 0, "Seed_Orange"),
             new Product(0, "Giống hoa hồng", 20, 0, "Seed_Rose"),
             new Product(0, "Giống hoa lan", 35, 0, "Seed_Orchid"),
-            new Product(1, "Gà con", 20, 0, "Chicken_Young"),
-            new Product(1, "Vịt con", 25, 0, "Duck_Young"),
-            new Product(1, "Bê", 200, 0, "Cow_Young"),
-            new Product(1, "Lợn con", 100, 0, "Pig_Young"),
-            new Product(1, "Cá giống", 10, 0, "Fish_Young"),
+            new Product(1, "Gà con", 20, 0, "Chicken_Young", AnimalType.Chicken),
+            new Product(1, "Vịt con", 25, 0, "Duck_Young", AnimalType.Duck),
+            new Product(1, "Bê", 200, 0, "Cow_Young", AnimalType.Cow),
+            new Product(1, "Lợn con", 100, 0, "Pig_Young", AnimalType.Pig),
+            new Product(1, "Cá giống", 10, 0, "Fish_Young", AnimalType.Fish),
             new Product(2, "Thức ăn gia cầm", 5, 0, "PoultryFeed"),
             new Product(2, "Thức ăn gia súc", 5, 0, "LivestockFeed"),
             new Product(2, "Thức ăn cho cá", 5, 0, "FishFeed"),
@@ -108,6 +109,7 @@ namespace SecondSpring.UnityGame
         private int _selected;
         private int _quantity = 1;
         private float _feedbackUntil;
+        private string _feedback;
         private float _cachedNameWidth = -1;
         private int _galleryNameSize = 12;
 
@@ -299,7 +301,7 @@ namespace SecondSpring.UnityGame
             {
                 float ticks = mouse.scroll.ReadValue().y;
                 if (InputSystem.settings.scrollDeltaBehavior == InputSettings.ScrollDeltaBehavior.KeepPlatformSpecificInputRange
-                    && Application.platform is RuntimePlatform.WindowsEditor or RuntimePlatform.WindowsPlayer)
+                    && UnityEngine.Application.platform is RuntimePlatform.WindowsEditor or RuntimePlatform.WindowsPlayer)
                     ticks /= 120f;
                 _scrollTarget = Mathf.Clamp(_scrollTarget - ticks * 60f, 0, limit);
             }
@@ -374,11 +376,41 @@ namespace SecondSpring.UnityGame
                 new Color32(118, 168, 65, 255), 8);
             bool feedback = Time.unscaledTime < _feedbackUntil;
             if (!feedback) DrawCart(new Rect(action.x + 17, action.y + 9, 19, 18));
-            FarmGuiTheme.ColoredLabel(new Rect(action.x + 30, action.y, action.width - 36, action.height - 2),
-                feedback ? "Đang phát triển" : (Selling ? "Bán hàng" : "Mua hàng"),
+            FarmGuiTheme.ColoredLabel(feedback ? action : new Rect(action.x + 30, action.y, action.width - 36, action.height - 2),
+                feedback ? _feedback : (Selling ? "Bán hàng" : "Mua hàng"),
                 Color.white, feedback ? 12 : 14, true, TextAnchor.MiddleCenter);
             if (FarmGuiTheme.Pressed(action))
+            {
+                _feedback = Trade(item);
                 _feedbackUntil = Time.unscaledTime + 1.5f;
+            }
+        }
+
+        private string Trade(Product item)
+        {
+            var farm = FarmHud.Instance.Animals;
+            if (item.Species.HasValue && !Selling)
+            {
+                return farm.Purchases.BuyAnimal(item.Species.Value, _quantity, item.Buy) switch
+                {
+                    AnimalPurchaseResult.Success => "Đã mua " + _quantity + " con",
+                    AnimalPurchaseResult.PenFull => "Không đủ chỗ",
+                    AnimalPurchaseResult.NotEnoughMoney => "Không đủ tiền",
+                    AnimalPurchaseResult.InvalidQuantity => "Sai số lượng",
+                    _ => "Không thể mua"
+                };
+            }
+
+            if (item.Category == 2 && !Selling)
+            {
+                if (farm.Store.Balance < _quantity * item.Buy) return "Không đủ tiền";
+                return farm.Store.BuyFeed(item.Icon, _quantity, item.Buy) ? "Đã mua thức ăn" : "Kho không đủ chỗ";
+            }
+
+            if (item.Category == 5 && Selling)
+                return farm.Store.SellProduct(item.Icon, _quantity, item.Sell) ? "Đã bán" : "Không đủ hàng";
+
+            return "Đang phát triển";
         }
 
         private static void DrawStepperButton(Rect rect, string sign, bool enabled, Color outline, Color fill)

@@ -83,7 +83,8 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Label(new Rect(farm.x + 16, farm.y + 12, farm.width - 32, 26),
                 "Nông trại của bạn", 16, true);
             StatRow(new Rect(farm.x + 16, farm.y + 58, farm.width - 32, 30), "Cây trồng", "—");
-            StatRow(new Rect(farm.x + 16, farm.y + 104, farm.width - 32, 30), "Vật nuôi", "—");
+            StatRow(new Rect(farm.x + 16, farm.y + 104, farm.width - 32, 30), "Vật nuôi",
+                hud != null ? hud.Animals.Registry.GetTotalAnimalCount().ToString() : "—");
 
             DrawTimeControls(time, hud);
         }

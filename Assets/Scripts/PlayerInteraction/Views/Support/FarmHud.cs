@@ -7,8 +7,8 @@ namespace SecondSpring.UnityGame
     public sealed class FarmHud : MonoBehaviour
     {
         public static FarmHud Instance { get; private set; }
-        // Số dư tạm thời trong khi chờ kết nối với ví tiền.
-        public int Balance { get; private set; } = 1000;
+        public AnimalController Animals { get; private set; }
+        public int Balance => Animals.Store.Balance;
 
         private GameClockController _clockController;
         public int Speed => _clockController.Clock.SpeedMultiplier;
@@ -41,6 +41,7 @@ namespace SecondSpring.UnityGame
             if (!TryGetComponent(out _clockController))
                 _clockController = gameObject.AddComponent<GameClockController>();
 
+            Animals = new AnimalController(_clockController.Clock);
             Instance = this;
             _camera = GetComponent<Camera>();
             _coin = Resources.Load<Sprite>("Market/GoldCoin");
@@ -96,6 +97,7 @@ namespace SecondSpring.UnityGame
 
         private void OnDestroy()
         {
+            Animals?.Dispose();
             if (Instance == this) Instance = null;
         }
     }
