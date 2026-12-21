@@ -37,6 +37,16 @@ namespace SecondSpring.Domain.Time
             IsStopped = true;
         }
 
+        // Dựng đồng hồ riêng khi tải. Không phát thông báo giờ hay kết toán ngày.
+        internal static GameClock FromState(int day, int hour, double seconds, int speed)
+        {
+            if (day < 1 || hour < 0 || hour >= HoursPerDay || double.IsNaN(seconds)
+                || seconds < 0 || seconds >= SecondsPerHour) return null;
+
+            var clock = new GameClock { Day = day, Hour = hour, ElapsedSeconds = seconds };
+            return clock.SetSpeed(speed) ? clock : null;
+        }
+
         // Chỉ sao chép danh sách khi có thay đổi để tránh cấp phát mỗi khung hình.
         public void Subscribe(IGameTimeListener listener)
         {
