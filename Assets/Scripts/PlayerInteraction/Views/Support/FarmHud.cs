@@ -1,3 +1,5 @@
+using SecondSpring.Application.Interfaces;
+using SecondSpring.Infrastructure.Persistence;
 using UnityEngine;
 
 namespace SecondSpring.UnityGame
@@ -7,7 +9,8 @@ namespace SecondSpring.UnityGame
     public sealed class FarmHud : MonoBehaviour
     {
         public static FarmHud Instance { get; private set; }
-        public FarmSession Session { get; private set; }
+        private FarmSessionController _sessions;
+        public FarmSession Session => _sessions.Current;
         public AnimalController Animals => Session.Animals;
         public MinigameController Minigames => Session.Minigames;
         public int Balance => Animals.Store.Balance;
@@ -43,10 +46,26 @@ namespace SecondSpring.UnityGame
             if (!TryGetComponent(out _clockController))
                 _clockController = gameObject.AddComponent<GameClockController>();
 
-            Session = new FarmSession(_clockController.Clock, GetComponent<BuildingMenuView>().Plots);
+            _sessions = new FarmSessionController(_clockController.Clock, GetComponent<BuildingMenuView>().Plots,
+                new JsonSaveRepository(UnityEngine.Application.persistentDataPath));
             Instance = this;
             _camera = GetComponent<Camera>();
             _coin = Resources.Load<Sprite>("Market/GoldCoin");
+        }
+
+        public SaveResult SaveGame(bool overwrite = false) => RunStorage(() => Session.House.SaveGame(overwrite));
+        public SaveResult LoadGame() => RunStorage(Session.House.LoadGame);
+
+        private SaveResult RunStorage(System.Func<SaveResult> action)
+        {
+            bool paused = Paused;
+            Paused = true;
+            try { return action(); }
+            finally
+            {
+                _clockController.ResumeAfterStorage(Session.Clock);
+                Paused = paused;
+            }
         }
 
         public void SetSpeed(float speed)
@@ -99,7 +118,7 @@ namespace SecondSpring.UnityGame
 
         private void OnDestroy()
         {
-            Session?.Dispose();
+            _sessions?.Dispose();
             if (Instance == this) Instance = null;
         }
     }

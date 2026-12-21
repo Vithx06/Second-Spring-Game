@@ -1,3 +1,4 @@
+using SecondSpring.Application.Interfaces;
 using UnityEngine;
 
 namespace SecondSpring.UnityGame
@@ -14,6 +15,9 @@ namespace SecondSpring.UnityGame
         };
         private Page _page;
         private SettingsPage _settingsPage;
+        private enum Confirmation { None, Overwrite, Load }
+        private Confirmation _confirm;
+        private string _notice;
         private float _noticeUntil;
 
         protected override string Title => "Nhà chính";
@@ -38,6 +42,7 @@ namespace SecondSpring.UnityGame
                 if (FarmGuiTheme.ActionButton(rect, Pages[i], _page == (Page)i, fontSize: 15))
                 {
                     _page = (Page)i;
+                    _confirm = Confirmation.None;
                     _noticeUntil = 0;
                 }
             }
@@ -108,7 +113,6 @@ namespace SecondSpring.UnityGame
 
                 hud.Session.House.SetSpeed(option.Speed);
             }
-            DrawNotice(new Rect(time.x + 285, time.y + 76, time.width - 300, 20));
         }
 
         private static void StatRow(Rect row, string name, string value)
@@ -124,15 +128,38 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Surface(card);
             FarmGuiTheme.Label(new Rect(card.x + 22, card.y + 20, card.width - 44, 28),
                 "Tiến trình nông trại", 18, true);
-            FarmGuiTheme.Label(new Rect(card.x + 22, card.y + 57, card.width - 44, 45),
-                "Lưu tiến trình hoặc tiếp tục từ ván đã lưu.", 13);
+            var hud = FarmHud.Instance;
+            bool exists = hud.Session.House.HasSave;
+            string prompt = _confirm switch
+            {
+                Confirmation.Overwrite => "Ghi đè sẽ thay thế bản lưu trước đó.",
+                Confirmation.Load => "Tải lại sẽ mất phần tiến trình chưa lưu.",
+                _ => "Lưu thủ công hoặc tiếp tục từ lần lưu gần nhất."
+            };
+            FarmGuiTheme.Label(new Rect(card.x + 22, card.y + 57, card.width - 44, 45), prompt, 13);
             FarmGuiTheme.Label(new Rect(card.x + 22, card.y + 110, card.width - 44, 27),
-                "Bản lưu: —", 14, true);
-            float buttonWidth = (card.width - 54) / 2;
-            if (FarmGuiTheme.ActionButton(new Rect(card.x + 22, card.y + 160, buttonWidth, 42), "Lưu tiến trình", fontSize: 14))
-                ShowUnavailable();
-            if (FarmGuiTheme.ActionButton(new Rect(card.x + 32 + buttonWidth, card.y + 160, buttonWidth, 42), "Tải ván", fontSize: 14))
-                ShowUnavailable();
+                exists ? "Đã có bản lưu" : "Chưa có bản lưu", 14, true);
+            float width = (card.width - 54) / 2;
+            var left = new Rect(card.x + 22, card.y + 160, width, 42);
+            var right = new Rect(left.xMax + 10, left.y, width, 42);
+            if (_confirm == Confirmation.None)
+            {
+                if (FarmGuiTheme.ActionButton(left, "Lưu tiến trình", fontSize: 14))
+                {
+                    if (exists) Confirm(Confirmation.Overwrite);
+                    else Notify(hud.SaveGame(), false);
+                }
+                else if (FarmGuiTheme.ActionButton(right, "Tải ván", enabled: exists, fontSize: 14))
+                    Confirm(Confirmation.Load);
+            }
+            else
+            {
+                bool load = _confirm == Confirmation.Load;
+                if (FarmGuiTheme.ActionButton(left, load ? "Xác nhận tải" : "Xác nhận ghi đè", fontSize: 14))
+                    Notify(load ? hud.LoadGame() : hud.SaveGame(true), load);
+                else if (FarmGuiTheme.ActionButton(right, "Hủy", fontSize: 14))
+                    _confirm = Confirmation.None;
+            }
             DrawNotice(new Rect(card.x + 22, card.y + 210, card.width - 44, 27));
         }
 
@@ -145,6 +172,7 @@ namespace SecondSpring.UnityGame
                     SettingsPages[i], _settingsPage == (SettingsPage)i, fontSize: 13))
                 {
                     _settingsPage = (SettingsPage)i;
+                    _confirm = Confirmation.None;
                     _noticeUntil = 0;
                 }
             }
@@ -188,19 +216,43 @@ namespace SecondSpring.UnityGame
                 "Đồ án Lập trình hướng đối tượng · Nhóm 77", 12, false, TextAnchor.MiddleLeft, true);
         }
 
-        private void ShowUnavailable()
+        private void Confirm(Confirmation action)
         {
+            _confirm = action;
+            _noticeUntil = 0;
+        }
+
+        internal static string StorageMessage(SaveResult result) => result switch
+        {
+            SaveResult.Blocked => "Không thể lưu hoặc tải vào lúc này.",
+            SaveResult.Missing => "Không tìm thấy bản lưu.",
+            SaveResult.InvalidData => "Bản lưu bị hỏng hoặc không tương thích.",
+            _ => "Không thể truy cập tệp lưu."
+        };
+
+        private void Notify(SaveResult result, bool load)
+        {
+            if (result == SaveResult.ConfirmationRequired)
+            {
+                Confirm(Confirmation.Overwrite);
+                return;
+            }
+            _confirm = Confirmation.None;
+            _notice = result == SaveResult.Success
+                ? (load ? "Đã tải lại nông trại." : "Đã lưu tiến trình.")
+                : StorageMessage(result);
             _noticeUntil = Time.unscaledTime + 2.5f;
         }
 
         private void DrawNotice(Rect area)
         {
             if (Time.unscaledTime < _noticeUntil)
-                FarmGuiTheme.Label(area, "Đang phát triển", 12, false, TextAnchor.MiddleLeft, true);
+                FarmGuiTheme.Label(area, _notice, 12, false, TextAnchor.MiddleLeft, true);
         }
 
         public override void OnMenuClosed()
         {
+            _confirm = Confirmation.None;
             _noticeUntil = 0;
         }
     }

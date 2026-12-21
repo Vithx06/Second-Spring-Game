@@ -1,3 +1,4 @@
+using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.Minigames;
 using SecondSpring.Domain.MainHouse;
 using UnityEngine;
@@ -17,6 +18,8 @@ namespace SecondSpring.UnityGame
         private bool _won;
         private Vector2 _pointer;
         private static MinigameController Games => FarmHud.Instance.Minigames;
+        private string _loadError;
+        private static readonly Rect Continue = new Rect(517, 490, 246, 48);
         private static readonly Rect Start = new Rect(517, 400, 246, 66);
         private static readonly Rect Accept = new Rect(984, 150, 130, 40);
         private static readonly Rect Reject = new Rect(1124, 150, 118, 40);
@@ -59,7 +62,18 @@ namespace SecondSpring.UnityGame
             switch (_page)
             {
                 case Page.Home:
-                    if ((click && Start.Contains(_pointer)) ||
+                    if (click && Continue.Contains(_pointer) && hud.Session.House.HasSave)
+                    {
+                        var result = hud.LoadGame();
+                        if (result != SaveResult.Success)
+                        {
+                            _loadError = MainHouseView.StorageMessage(result);
+                            break;
+                        }
+                        hud.Paused = false;
+                        _page = Page.Farm;
+                    }
+                    else if ((click && Start.Contains(_pointer)) ||
                         (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame))
                     {
                         hud.Paused = false;
@@ -111,6 +125,13 @@ namespace SecondSpring.UnityGame
             Fill(new Rect(Start.x + 6, y + 6, Start.width - 12, Start.height - 12),
                 hover ? new Color32(68, 140, 52, 255) : Leaf, 10);
             DrawFlowText(Start.x, y + 11, Start.width, "Bắt đầu ván mới", 24, Cream);
+            if (FarmHud.Instance.Session.House.HasSave)
+                DrawButton(_pointer, Continue, "Tiếp tục ván đã lưu");
+            if (!string.IsNullOrEmpty(_loadError))
+            {
+                Fill(new Rect(420, 546, 440, 42), Ink, 10);
+                DrawFlowText(420, 548, 440, _loadError, 16, Cream);
+            }
             Fill(new Rect(439, 598, 402, 50), new Color32(53, 36, 20, 235), 13);
             DrawFlowText(439, 605, 402, "Tích lũy 100.000 $ trong 365 ngày", 19, Cream);
         }
