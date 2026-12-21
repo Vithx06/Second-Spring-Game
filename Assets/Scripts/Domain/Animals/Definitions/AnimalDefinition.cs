@@ -1,5 +1,5 @@
-using System;
 using System.Collections.Generic;
+using System;
 
 namespace SecondSpring.Domain.Animals
 {
@@ -12,6 +12,28 @@ namespace SecondSpring.Domain.Animals
         public int FeedStartHour { get; }
         public int MaturityDays { get; }
         public int MaxAgeDays { get; }
+        public string FeedItem => Category switch
+        {
+            AnimalCategory.Poultry => "PoultryFeed",
+            AnimalCategory.Livestock => "LivestockFeed",
+            _ => "FishFeed"
+        };
+        public string ProductItem => Type switch
+        {
+            AnimalType.Chicken => "ChickenEgg",
+            AnimalType.Duck => "DuckEgg",
+            AnimalType.Cow => "Milk",
+            _ => null
+        };
+        public string HarvestItem => Type switch
+        {
+            AnimalType.Chicken => "ChickenMeat",
+            AnimalType.Duck => "DuckMeat",
+            AnimalType.Cow => "Beef",
+            AnimalType.Pig => "Pork",
+            AnimalType.Fish => "FishMeat",
+            _ => throw new ArgumentOutOfRangeException()
+        };
         public int HarvestYield { get; }
 
         // Lợn và cá chỉ cho thịt nên không có chu kỳ sản xuất.

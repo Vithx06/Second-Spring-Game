@@ -1,5 +1,5 @@
-using System;
 using System.Collections.Generic;
+using System;
 
 namespace SecondSpring.Domain.Animals
 {
@@ -13,7 +13,18 @@ namespace SecondSpring.Domain.Animals
         public IReadOnlyList<Animal> Animals { get; }
         public int FedDay { get; private set; }
         public int StoredProducts { get; private set; }
-        public int FeedRequired => (_animals.Count + 4) / 5;
+        public int AnimalCount => _animals.Count;
+        public int AdultCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (var animal in _animals)
+                    if (animal.GetHarvestYield() > 0) count++;
+                return count;
+            }
+        }
+        public int GetFeedRequired() => (AnimalCount + 4) / 5;
 
         internal AnimalPen(AnimalDefinition definition, int day, int fedDay = 0, int products = 0)
         {
@@ -28,10 +39,30 @@ namespace SecondSpring.Domain.Animals
 
         internal void Add(Animal animal)
         {
-            if (!CanAdd(1) || animal.Definition != Definition || animal.IsDead)
+            if (!CanAdd(1) || animal.Definition != Definition || animal.IsDead())
                 throw new InvalidOperationException("Không thể thêm vật nuôi vào chuồng.");
 
             _animals.Add(animal);
+        }
+
+        internal bool CanAddAnimals(IReadOnlyList<Animal> animals)
+        {
+            if (animals == null || !CanAdd(animals.Count)) return false;
+            var ids = new HashSet<int>();
+            foreach (var existing in _animals) ids.Add(existing.Id);
+            foreach (var animal in animals)
+                if (animal == null || animal.Definition != Definition || animal.IsDead() || !ids.Add(animal.Id))
+                    return false;
+
+            return true;
+        }
+
+        public bool AddAnimals(IReadOnlyList<Animal> animals)
+        {
+            if (!CanAddAnimals(animals)) return false;
+            // Không thêm một phần nếu một cá thể sai loài hoặc trùng mã.
+            _animals.AddRange(animals);
+            return true;
         }
 
         public bool CanFeed(int day, int hour)
@@ -40,10 +71,28 @@ namespace SecondSpring.Domain.Animals
                 && hour >= Definition.FeedStartHour && hour < 24;
         }
 
-        internal void MarkFed() => FedDay = _currentDay;
+        public bool Feed(int day)
+        {
+            if (day != _currentDay || FedDay == day || AnimalCount == 0) return false;
+            FedDay = day;
+            return true;
+        }
+
+        public AnimalPenSaveData CaptureState() => new AnimalPenSaveData
+        {
+            Type = Definition.Type, FedDay = FedDay, StoredProducts = new Dictionary<string, int>(GetStoredProducts()),
+            Animals = _animals.ConvertAll(animal => animal.CaptureState())
+        };
+
+        public IReadOnlyDictionary<string, int> GetStoredProducts()
+        {
+            var products = new Dictionary<string, int>();
+            if (Definition.ProductItem != null) products.Add(Definition.ProductItem, StoredProducts);
+            return products;
+        }
 
         // Mọi con trong chuồng lúc kết thúc ngày đều hưởng bữa ăn của ngày đó.
-        internal void ApplyDailyUpdate(int day)
+        public void ApplyDailyUpdate(int day)
         {
             while (_currentDay < day)
             {
@@ -56,7 +105,7 @@ namespace SecondSpring.Domain.Animals
             }
         }
 
-        private void RemoveDeadAnimals() => _animals.RemoveAll(animal => animal.IsDead);
+        private void RemoveDeadAnimals() => _animals.RemoveAll(animal => animal.IsDead());
 
         public Animal GetAdultById(int id) =>
             _animals.Find(animal => animal.Id == id && animal.GetHarvestYield() > 0);
@@ -64,18 +113,21 @@ namespace SecondSpring.Domain.Animals
         public IReadOnlyList<Animal> GetAllAdults() =>
             _animals.FindAll(animal => animal.GetHarvestYield() > 0).AsReadOnly();
 
-        internal void RemoveAdults(IReadOnlyList<Animal> adults)
+        public bool RemoveAdults(IReadOnlyList<Animal> adults)
         {
-            foreach (var adult in adults)
-                _animals.Remove(adult);
+            if (adults == null || adults.Count == 0) return false;
+            var selected = new HashSet<Animal>();
+            foreach (var animal in adults)
+                if (!_animals.Contains(animal) || animal.GetHarvestYield() <= 0 || !selected.Add(animal)) return false;
+            _animals.RemoveAll(selected.Contains);
+            return true;
         }
 
-        internal void TakeProducts(int quantity)
+        public bool CollectProducts(string itemType, int quantity)
         {
-            if (quantity < 0 || quantity > StoredProducts)
-                throw new ArgumentOutOfRangeException(nameof(quantity));
-
+            if (Definition.ProductItem != itemType || quantity <= 0 || quantity > StoredProducts) return false;
             StoredProducts -= quantity;
+            return true;
         }
     }
 }

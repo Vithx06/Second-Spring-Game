@@ -24,8 +24,16 @@ namespace SecondSpring.Domain.Animals
             return true;
         }
 
-        protected override int ProduceOneDay()
+        public override AnimalSaveData CaptureState()
         {
+            var data = base.CaptureState();
+            data.ProductionProgress = ProductionProgress;
+            return data;
+        }
+
+        protected override int ProduceOneDay(bool penFed)
+        {
+            if (!penFed) return 0;
             ProductionProgress++;
             if (ProductionProgress < Definition.ProductionCycleDays) return 0;
 

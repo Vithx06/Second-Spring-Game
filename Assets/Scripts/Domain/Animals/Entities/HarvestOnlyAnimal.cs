@@ -11,6 +11,6 @@ namespace SecondSpring.Domain.Animals
         }
 
         // Lợn và cá chỉ cho thịt khi thu hoạch.
-        protected override int ProduceOneDay() => 0;
+        protected override int ProduceOneDay(bool penFed) => 0;
     }
 }

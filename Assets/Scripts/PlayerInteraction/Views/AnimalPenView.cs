@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using SecondSpring.Domain.Animals;
-using SecondSpring.Infrastructure;
-using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine;
 
 namespace SecondSpring.UnityGame
 {
@@ -176,7 +175,7 @@ namespace SecondSpring.UnityGame
             var badge = new Rect(Mathf.Clamp(point.x - 43, 0, Screen.width - 86),
                 Mathf.Max(0, Screen.height - point.y - height - gap), 86, height);
             FarmGuiTheme.Surface(badge, true);
-            DrawIcon(new Rect(badge.x + 5, badge.y + 3, 20, 20), AnimalStore.FeedKey(Pen.Definition.Category));
+            DrawIcon(new Rect(badge.x + 5, badge.y + 3, 20, 20), Pen.Definition.FeedItem);
             FarmGuiTheme.Label(new Rect(badge.x + 25, badge.y, 56, badge.height),
                 "Cho ăn", 12, true, TextAnchor.MiddleCenter);
         }
@@ -522,8 +521,8 @@ namespace SecondSpring.UnityGame
             if (Animals.Count == 0) return "Mua con giống tại chợ";
             if (Pen.FedDay == FarmHud.Instance.Day) return "Đã cho ăn hôm nay";
             if (!Farm.Service.NeedsFeed(Profile.Type)) return $"Cho ăn từ {Pen.Definition.FeedStartHour:00}:00";
-            int available = Farm.Store.Count(AnimalStore.FeedKey(Pen.Definition.Category));
-            return $"Cần {Pen.FeedRequired} thức ăn, kho có {available}";
+            int available = Farm.Store.Count(Pen.Definition.FeedItem);
+            return $"Cần {Pen.GetFeedRequired()} thức ăn, kho có {available}";
         }
 
         private void Feed()
@@ -539,7 +538,10 @@ namespace SecondSpring.UnityGame
                 Notify("Chưa có sản phẩm");
                 return;
             }
-            int received = Farm.Service.CollectProducts(Profile.Type);
+            int before = Pen.StoredProducts;
+            if (Pen.Definition.ProductItem != null)
+                Farm.Service.CollectProducts(Profile.Type, Pen.Definition.ProductItem);
+            int received = before - Pen.StoredProducts;
             Notify(received > 0 ? $"Đã thu {received}, còn {Pen.StoredProducts}" : "Kho đã đầy");
         }
 

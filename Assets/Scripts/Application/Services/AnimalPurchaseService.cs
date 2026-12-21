@@ -1,21 +1,28 @@
 using System;
-using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.Animals;
 using SecondSpring.Domain.Time;
+using SecondSpring.Application.Interfaces;
 
 namespace SecondSpring.Application.Services
 {
     public sealed class AnimalPurchaseService
     {
         private readonly AnimalPenRegistry _registry;
-        private readonly IAnimalStore _store;
+        private readonly IAnimalStore _wallet;
         private readonly GameClock _clock;
 
         public AnimalPurchaseService(AnimalPenRegistry registry, IAnimalStore store, GameClock clock)
         {
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
-            _store = store ?? throw new ArgumentNullException(nameof(store));
+            _wallet = store ?? throw new ArgumentNullException(nameof(store));
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));
+        }
+
+        private IAnimalCreator ResolveCreator(AnimalDefinition definition)
+        {
+            foreach (var creator in _registry.Creators)
+                if (creator.CanCreate(definition)) return creator;
+            return null;
         }
 
         public AnimalPurchaseResult BuyAnimal(AnimalType type, int quantity, int unitPrice)
@@ -27,10 +34,9 @@ namespace SecondSpring.Application.Services
 
             // Chỉ trừ tiền khi cả đàn mới đều có chỗ trong chuồng.
             if (!pen.CanAdd(quantity)) return AnimalPurchaseResult.PenFull;
-            if (!_store.TrySpend(unitPrice * quantity)) return AnimalPurchaseResult.NotEnoughMoney;
-
-            _registry.AddNewborns(pen, quantity);
-            return AnimalPurchaseResult.Success;
+            var creator = ResolveCreator(pen.Definition);
+            if (creator == null) return AnimalPurchaseResult.TransactionFailed;
+            return _registry.AddNewborns(pen, quantity, creator, () => _wallet.TrySpend(unitPrice * quantity));
         }
     }
 }

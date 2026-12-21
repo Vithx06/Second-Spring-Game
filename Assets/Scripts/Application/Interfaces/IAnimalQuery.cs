@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using SecondSpring.Domain.Animals;
 
-namespace SecondSpring.Domain.Animals
+namespace SecondSpring.Application.Interfaces
 {
     public interface IAnimalQuery
     {

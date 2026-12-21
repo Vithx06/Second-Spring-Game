@@ -8,7 +8,7 @@ namespace SecondSpring.Domain.Animals
         public AnimalDefinition Definition { get; }
         public int Age { get; private set; }
         public int GrowthProgress { get; private set; }
-        public bool IsDead => Age >= Definition.MaxAgeDays;
+        public bool IsDead() => Age >= Definition.MaxAgeDays;
 
         protected Animal(int id, AnimalDefinition definition)
         {
@@ -21,16 +21,16 @@ namespace SecondSpring.Domain.Animals
         // Mức trưởng thành phụ thuộc vào số ngày được ăn đủ.
         public bool IsAdult() => GrowthProgress >= Definition.MaturityDays;
 
-        public int GetHarvestYield() => !IsDead && IsAdult() ? Definition.HarvestYield : 0;
+        public int GetHarvestYield() => !IsDead() && IsAdult() ? Definition.HarvestYield : 0;
 
         // Trả về số trứng hoặc lượng sữa tạo ra khi kết thúc ngày.
         public int AdvanceOneDay(bool penFed)
         {
-            if (IsDead) return 0;
+            if (IsDead()) return 0;
 
             // Vật nuôi vẫn tăng tuổi khi bỏ ăn. Con chết già không tạo sản phẩm.
             Age++;
-            if (IsDead || !penFed) return 0;
+            if (IsDead() || !penFed) return 0;
 
             // Con vừa trưởng thành chỉ bắt đầu sản xuất từ ngày hôm sau.
             if (!IsAdult())
@@ -39,7 +39,7 @@ namespace SecondSpring.Domain.Animals
                 return 0;
             }
 
-            return ProduceOneDay();
+            return ProduceOneDay(penFed);
         }
 
         // Khôi phục trực tiếp để không tính lại sản lượng của những ngày đã qua.
@@ -53,6 +53,18 @@ namespace SecondSpring.Domain.Animals
             return true;
         }
 
-        protected abstract int ProduceOneDay();
+        public virtual AnimalSaveData CaptureState() => new AnimalSaveData
+        {
+            Id = Id, Age = Age, GrowthProgress = GrowthProgress
+        };
+
+        public virtual void RestoreState(AnimalSaveData data)
+        {
+            if (data == null || data.Id != Id || (Definition.IsPeriodicProducer && !data.ProductionProgress.HasValue)
+                || !TryRestoreProgress(data.Age, data.GrowthProgress, data.ProductionProgress ?? 0))
+                throw new ArgumentException("Tuổi hoặc tiến độ của vật nuôi không hợp lệ.");
+        }
+
+        protected abstract int ProduceOneDay(bool penFed);
     }
 }

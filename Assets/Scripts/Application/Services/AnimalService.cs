@@ -1,5 +1,5 @@
-using System;
 using System.Collections.Generic;
+using System;
 using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.Animals;
 using SecondSpring.Domain.Time;
@@ -11,12 +11,16 @@ namespace SecondSpring.Application.Services
         private readonly GameClock _clock;
         private readonly AnimalPenRegistry _registry;
         private readonly IAnimalStore _store;
+        private int _currentDay;
+        private int _currentHour;
 
         public AnimalService(GameClock clock, AnimalPenRegistry registry, IAnimalStore store)
         {
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
             _store = store ?? throw new ArgumentNullException(nameof(store));
+            // Ván tải lúc 10 giờ phải cho ăn được ngay, không đợi qua mốc 11 giờ.
+            OnHourChanged(clock.GetCurrentDay(), clock.GetCurrentHour());
             _clock.Subscribe(this);
         }
 
@@ -25,26 +29,28 @@ namespace SecondSpring.Application.Services
         private bool IsActive => !_clock.IsStopped && _clock.Day <= 365;
 
         public bool NeedsFeed(AnimalType type) =>
-            IsActive && _registry.TryGetPen(type, out var pen) && pen.CanFeed(_clock.Day, _clock.Hour);
+            IsActive && _registry.TryGetPen(type, out var pen) && pen.CanFeed(_currentDay, _currentHour);
 
         public bool FeedPen(AnimalType type)
         {
             if (!NeedsFeed(type)) return false;
             var pen = _registry.GetPen(type);
-            if (!_store.TryConsumeFeed(pen.Definition.Category, pen.FeedRequired)) return false;
-
-            pen.MarkFed();
-            return true;
+            return _store.TryConsumeFeed(pen.Definition.Category, pen.GetFeedRequired())
+                && pen.Feed(_currentDay);
         }
+
+        public bool CollectProducts(AnimalType type, string itemType) =>
+            _registry.TryGetPen(type, out var pen) && pen.Definition.ProductItem == itemType
+            && CollectProducts(type) > 0;
 
         public int CollectProducts(AnimalType type)
         {
             if (!IsActive || !_registry.TryGetPen(type, out var pen) || pen.StoredProducts == 0)
                 return 0;
 
+            if (pen.Definition.ProductItem == null) return 0;
             int received = _store.StoreProducts(type, pen.StoredProducts);
-            pen.TakeProducts(received);
-            return received;
+            return pen.CollectProducts(pen.Definition.ProductItem, received) ? received : 0;
         }
 
         public bool HarvestAnimal(AnimalType type, int id)
@@ -66,9 +72,7 @@ namespace SecondSpring.Application.Services
             foreach (var animal in adults) total += animal.GetHarvestYield();
 
             // Chỉ loại vật nuôi sau khi kho nhận đủ thịt của cả lượt thu.
-            if (!_store.TryStoreMeat(pen.Definition.Type, total)) return false;
-            pen.RemoveAdults(adults);
-            return true;
+            return _store.TryStoreMeat(pen.Definition.Type, total) && pen.RemoveAdults(adults);
         }
 
         public void OnDayChanged(int day)
@@ -79,6 +83,10 @@ namespace SecondSpring.Application.Services
         }
 
         public void OnTimeElapsed(float elapsedGameHours) { }
-        public void OnHourChanged(int day, int hour) { }
+        public void OnHourChanged(int day, int hour)
+        {
+            _currentDay = day;
+            _currentHour = hour;
+        }
     }
 }

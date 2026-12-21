@@ -1,5 +1,6 @@
-using System;
 using System.Collections.Generic;
+using System;
+using SecondSpring.Application.Interfaces;
 
 namespace SecondSpring.Domain.Animals
 {
@@ -24,14 +25,7 @@ namespace SecondSpring.Domain.Animals
         public AnimalPen GetPen(AnimalType type) => _pens[type];
         public bool TryGetPen(AnimalType type, out AnimalPen pen) => _pens.TryGetValue(type, out pen);
         public int GetOwnedCount(AnimalType type) => GetPen(type).Animals.Count;
-        public int GetAdultCount(AnimalType type)
-        {
-            int count = 0;
-            var animals = GetPen(type).Animals;
-            for (int i = 0; i < animals.Count; i++)
-                if (animals[i].GetHarvestYield() > 0) count++;
-            return count;
-        }
+        public int GetAdultCount(AnimalType type) => GetPen(type).AdultCount;
         public int GetCapacity(AnimalType type) => _pens.ContainsKey(type) ? AnimalPen.Capacity : 0;
 
         public IReadOnlyList<int> GetAdultIds(AnimalType type)
@@ -48,6 +42,21 @@ namespace SecondSpring.Domain.Animals
             return count;
         }
 
+        public List<AnimalPenSaveData> CaptureState()
+        {
+            var result = new List<AnimalPenSaveData>();
+            foreach (var pen in Pens) result.Add(pen.CaptureState());
+            return result;
+        }
+
+        public void RestoreState(List<AnimalPenSaveData> data, int nextId, int day, int hour)
+        {
+            var herd = new AnimalHerdSaveData { Pens = data?.ToArray(), NextId = nextId };
+            if (!herd.TryRestore(this, day, hour)) throw new ArgumentException("Dữ liệu đàn không hợp lệ.");
+        }
+
+        internal IReadOnlyList<IAnimalCreator> Creators => _creators;
+
         internal Animal CreateAnimal(int id, AnimalDefinition definition)
         {
             foreach (var creator in _creators)
@@ -56,16 +65,33 @@ namespace SecondSpring.Domain.Animals
             throw new InvalidOperationException("Chưa hỗ trợ loài vật nuôi này.");
         }
 
-        internal void AddNewborns(AnimalPen pen, int quantity)
+        internal AnimalPurchaseResult AddNewborns(AnimalPen pen, int quantity, IAnimalCreator creator, Func<bool> pay)
         {
+            var animals = new List<Animal>(quantity);
             for (int i = 0; i < quantity; i++)
-                pen.Add(CreateAnimal(NextId++, pen.Definition));
+                animals.Add(creator.CreateAnimal(NextId + i, pen.Definition));
+            // Kiểm tra cả lô trước khi trừ tiền để giao dịch thất bại không làm mất vàng.
+            if (!pen.CanAddAnimals(animals)) return AnimalPurchaseResult.TransactionFailed;
+            if (!pay()) return AnimalPurchaseResult.NotEnoughMoney;
+            foreach (var animal in animals) pen.Add(animal);
+            NextId += quantity;
+            return AnimalPurchaseResult.Success;
         }
 
         // Chỉ thay đàn hiện tại sau khi kiểm tra xong toàn bộ bản lưu.
         internal void ReplacePens(Dictionary<AnimalType, AnimalPen> pens, int nextId)
         {
+            EnsureNextId(pens.Values, nextId);
             _pens = pens;
+        }
+
+        // Mã kế tiếp thuộc từng ván, phải lớn hơn mọi mã đã cấp trong đàn.
+        private void EnsureNextId(IEnumerable<AnimalPen> pens, int nextId)
+        {
+            if (nextId < 1) throw new ArgumentOutOfRangeException(nameof(nextId));
+            foreach (var pen in pens)
+                foreach (var animal in pen.Animals)
+                    if (animal.Id >= nextId) throw new ArgumentException("Mã kế tiếp không hợp lệ.");
             NextId = nextId;
         }
     }
