@@ -1,7 +1,8 @@
-using SecondSpring.Infrastructure;
 using System.Collections.Generic;
-using UnityEngine;
+using SecondSpring.Domain.Inventory;
+using SecondSpring.Infrastructure;
 using UnityEngine.InputSystem;
+using UnityEngine;
 
 namespace SecondSpring.UnityGame
 {
@@ -23,7 +24,7 @@ namespace SecondSpring.UnityGame
             { "Tất cả", "Giống cây", "Thức ăn", "Phân bón", "Nông sản", "Chăn nuôi" };
 
         private static IReadOnlyList<Product> Catalog => Product.All;
-        private AnimalStore _lastStore;
+        private Inventory _lastStore;
         private int _stockVersion = -1;
 
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
@@ -89,7 +90,7 @@ namespace SecondSpring.UnityGame
 
         protected override void DrawContent(Rect area)
         {
-            var store = FarmHud.Instance.Animals.Store;
+            var store = FarmHud.Instance.Session.Inventory;
             if (_lastStore != store || _stockVersion != store.Version) Rebuild();
             if (_sprites.Count == 0) LoadIcons();
             DrawCategories(CategoryBar(area));
@@ -164,14 +165,14 @@ namespace SecondSpring.UnityGame
                     FarmGuiTheme.SingleLineFixedLabel(new Rect(textX, y + 10, textWidth, 20),
                         item.Name, _galleryNameSize, bold: true);
 
-                    float ratio = Mathf.Clamp01((float)_lastStore.Count(item.Icon) / item.Capacity);
+                    float ratio = Mathf.Clamp01((float)_lastStore.GetQuantity(item.Definition.Type) / item.Capacity);
                     Color qtyColor = ratio >= 1f
                         ? new Color32(196, 98, 72, 255)
                         : ratio >= 0.85f
                             ? new Color32(196, 134, 46, 255)
                             : new Color32(120, 96, 72, 255);
                     FarmGuiTheme.ColoredLabel(new Rect(textX, y + 31, textWidth, 16),
-                        _lastStore.Count(item.Icon) + " / " + item.Capacity, qtyColor, 12, ratio >= 0.85f);
+                        _lastStore.GetQuantity(item.Definition.Type) + " / " + item.Capacity, qtyColor, 12, ratio >= 0.85f);
 
                     var bar = new Rect(textX, y + 51, textWidth - 2, 5);
                     FarmGuiTheme.Fill(bar, new Color32(230, 214, 192, 255), 2.5f);
@@ -275,12 +276,12 @@ namespace SecondSpring.UnityGame
 
         private void Rebuild()
         {
-            _lastStore = FarmHud.Instance.Animals.Store;
+            _lastStore = FarmHud.Instance.Session.Inventory;
             _stockVersion = _lastStore.Version;
             _visible.Clear();
             foreach (var item in Catalog)
             {
-                if (_lastStore.Count(item.Icon) <= 0) continue;
+                if (item.Definition == null || _lastStore.GetQuantity(item.Definition.Type) <= 0) continue;
                 int category = item.Category == 0 ? 0 : item.Category - 1;
                 if (_category >= 0 && category != _category) continue;
                 _visible.Add(item);

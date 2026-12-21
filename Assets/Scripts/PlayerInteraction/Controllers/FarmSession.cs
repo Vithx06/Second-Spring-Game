@@ -1,3 +1,5 @@
+using SecondSpring.Domain.Inventory;
+using SecondSpring.Domain.Wallet;
 using System;
 using System.Collections.Generic;
 using SecondSpring.Application.Interfaces;
@@ -26,24 +28,35 @@ namespace SecondSpring.UnityGame
         bool IFarmSession.TryRestoreStore(int balance, Dictionary<string, int> items) =>
             Store.TryRestore(balance, items);
 
-        public FarmSession(GameClock clock, IFarmingQuery plots, int goal = WinConditionManager.DefaultGoal,
+        public Inventory Inventory => Store.Inventory;
+        public Wallet Wallet => Store.Wallet;
+        public FarmingService Farming { get; }
+        public ShopFacade Shop { get; }
+
+        public FarmSession(GameClock clock, string[] ids, int goal = WinConditionManager.DefaultGoal,
+            ISaveActions saves = null) : this(clock, ids, null, goal, saves) { }
+
+        internal FarmSession(GameClock clock, string[] ids, IFarmingQuery plots, int goal,
             ISaveActions saves = null)
         {
             Clock = clock ?? throw new ArgumentNullException(nameof(clock));
-            if (plots == null) throw new ArgumentNullException(nameof(plots));
+
             Store = new AnimalStore();
             Conditions = new WinConditionManager(clock, Store, goal);
             Animals = new AnimalController(clock, Store);
             Minigames = new MinigameController(clock, Store);
             Conditions.Finished += Minigames.Manager.EndFarm;
-            Order = new DailyOrderService(clock, Store);
-            House = new MainHouseFacade(plots, Animals.Registry, Store, clock, Conditions, saves);
+            Farming = new FarmingService(clock, Inventory, ids);
+            Shop = new ShopFacade(clock, Inventory, Wallet, Product.Shop, Animals.Purchases);
+            Order = new DailyOrderService(Shop);
+            House = new MainHouseFacade(plots ?? Farming, Animals.Registry, Store, clock, Conditions, saves);
         }
 
         public void Dispose()
         {
             Conditions.Finished -= Minigames.Manager.EndFarm;
-            Order.Dispose();
+            Shop.Dispose();
+            Farming.Dispose();
             Conditions.Dispose();
             Minigames.Dispose();
             Animals.Dispose();

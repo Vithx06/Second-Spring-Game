@@ -1,3 +1,5 @@
+using SecondSpring.Domain.Inventory;
+using SecondSpring.Domain.Wallet;
 using System;
 using System.Collections.Generic;
 using SecondSpring.Application.Interfaces;
@@ -6,34 +8,33 @@ using SecondSpring.Domain.Minigames;
 
 namespace SecondSpring.Infrastructure
 {
-    // Kho và ví trong bộ nhớ cho tới khi kết nối với kho và ví chung.
+    // Chuyển mã vật phẩm của chuồng và minigame sang kho chung của ván.
     public sealed class AnimalStore : IAnimalStore, IMinigameInventory, IBalanceSource
     {
         public const int SupplyCapacity = 50;
         public const int FeedCapacity = SupplyCapacity;
         public const int ProductCapacity = 100;
-        private readonly Dictionary<string, int> _stock = new Dictionary<string, int>();
-        public int Balance { get; private set; } = 1000;
-        public event Action<int> BalanceChanged;
-        public int Version { get; private set; }
-
-        public int Count(string item) => _stock.TryGetValue(item, out int count) ? count : 0;
-
-        private void Change(string item, int delta)
+        public Inventory Inventory { get; } = new Inventory(Product.Items);
+        public Wallet Wallet { get; } = new Wallet(1000);
+        public int Balance => Wallet.Balance;
+        public event Action<int> BalanceChanged
         {
-            int count = Count(item) + delta;
-            if (count == 0) _stock.Remove(item);
-            else _stock[item] = count;
-            Version++;
+            add => Wallet.BalanceChanged += value;
+            remove => Wallet.BalanceChanged -= value;
+        }
+        public int Version => Inventory.Version;
+        public int Count(string item) => Product.Find(item)?.Definition is ItemDefinition definition
+            ? Inventory.GetQuantity(definition.Type) : 0;
+
+        private bool Change(string item, int delta)
+        {
+            var definition = Product.Find(item)?.Definition;
+            if (definition == null) return false;
+            return delta > 0 ? Inventory.TryAdd(definition.Type, delta)
+                : Inventory.TryRemove(definition.Type, -delta);
         }
 
-        public bool TrySpend(int amount)
-        {
-            if (amount <= 0 || amount > Balance) return false;
-            Balance -= amount;
-            BalanceChanged?.Invoke(Balance);
-            return true;
-        }
+        public bool TrySpend(int amount) => amount > 0 && Wallet.TrySpend(amount);
 
         public bool BuyFeed(string item, int quantity, int price)
         {
@@ -41,10 +42,7 @@ namespace SecondSpring.Infrastructure
             if (quantity <= 0 || quantity > FeedCapacity - Count(item)
                 || price <= 0 || price > Balance / quantity) return false;
 
-            Balance -= price * quantity;
-            Change(item, quantity);
-            BalanceChanged?.Invoke(Balance);
-            return true;
+            return Change(item, quantity) && TrySpend(price * quantity);
         }
 
         public bool BuySupply(Product item, int quantity)
@@ -72,7 +70,13 @@ namespace SecondSpring.Infrastructure
             return true;
         }
 
-        public Dictionary<string, int> CaptureItems() => new Dictionary<string, int>(_stock);
+        public Dictionary<string, int> CaptureItems()
+        {
+            var items = new Dictionary<string, int>();
+            foreach (var stack in Inventory.GetItems())
+                items.Add(Product.Find(stack.Item.Type).Icon, stack.Quantity);
+            return items;
+        }
 
         // Kiểm tra toàn bộ kho trước khi thay dữ liệu. Không phát lại giao dịch đã lưu.
         internal bool TryRestore(int balance, Dictionary<string, int> items)
@@ -85,10 +89,10 @@ namespace SecondSpring.Infrastructure
                     return false;
             }
 
-            _stock.Clear();
-            foreach (var pair in items) _stock.Add(pair.Key, pair.Value);
-            Balance = balance;
-            Version++;
+            var restored = new Dictionary<ItemType, int>();
+            foreach (var pair in items) restored.Add(Product.Find(pair.Key).Definition.Type, pair.Value);
+            Inventory.RestoreState(restored);
+            Wallet.RestoreState(balance);
             return true;
         }
 
@@ -109,10 +113,7 @@ namespace SecondSpring.Infrastructure
                 || quantity > Count(item) || price <= 0 || price > (int.MaxValue - Balance) / quantity)
                 return false;
 
-            Change(item, -quantity);
-            Balance += price * quantity;
-            BalanceChanged?.Invoke(Balance);
-            return true;
+            return Change(item, -quantity) && Wallet.TryEarn(price * quantity);
         }
 
         public static string FeedKey(AnimalCategory category) => category switch

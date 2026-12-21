@@ -45,7 +45,7 @@ namespace SecondSpring.UnityGame
             if (!TryGetComponent(out _clockController))
                 _clockController = gameObject.AddComponent<GameClockController>();
 
-            _sessions = new FarmSessionController(_clockController.Clock, GetComponent<BuildingMenuView>().Plots,
+            _sessions = new FarmSessionController(_clockController.Clock, GetComponent<BuildingMenuView>().Plots.PlotIds(),
                 new JsonSaveRepository(UnityEngine.Application.persistentDataPath));
             Instance = this;
             _camera = GetComponent<Camera>();
