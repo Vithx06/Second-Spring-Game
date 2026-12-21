@@ -660,6 +660,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &132493295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132493293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 132493296}
+  frames:
+  - {fileID: 21300001, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
+  - {fileID: 21300002, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
+  - {fileID: 21300003, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
+  - {fileID: 21300004, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0
+  _horizontalBound: 10.5
 --- !u!212 &132493296
 SpriteRenderer:
   serializedVersion: 3
@@ -1850,6 +1873,7 @@ GameObject:
   - component: {fileID: 382608753}
   - component: {fileID: 382608752}
   - component: {fileID: 651138679}
+  - component: {fileID: 11000000010}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1931,6 +1955,18 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 382608748}
   m_Enabled: 1
+--- !u!114 &382608752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382608748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b05d9120fbed4ee18b4e83b80cd599cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneCamera
 --- !u!114 &382608753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2142,7 +2178,7 @@ Transform:
   m_GameObject: {fileID: 453981201}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.27, y: -1.2212, z: 0}
+  m_LocalPosition: {x: 3.19, y: -1.27, z: 0}
   m_LocalScale: {x: 1.0283, y: 1.0283, z: 1.2339602}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2466,7 +2502,7 @@ SpriteRenderer:
   m_Size: {x: 21.7, y: 2.16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!4 &512890585
@@ -2657,6 +2693,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &535701873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535701871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 535701874}
+  frames:
+  - {fileID: 21300001, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300002, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300003, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300004, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0
+  _horizontalBound: 10.5
 --- !u!212 &535701874
 SpriteRenderer:
   serializedVersion: 3
@@ -3554,6 +3613,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &651138679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382608748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f9685a39e64391b2f4d67751b8103a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.BuildingMenuView
+  _targets:
+  - {fileID: 11000000001}
+  - {fileID: 11000000002}
+  - {fileID: 11000000003}
+  - {fileID: 11000000004}
+  - {fileID: 11000000005}
+  - {fileID: 11000000006}
+  - {fileID: 11000000007}
+  - {fileID: 11000000008}
+  - {fileID: 11000000009}
 --- !u!1 &677818443
 GameObject:
   m_ObjectHideFlags: 0
@@ -3643,7 +3724,7 @@ SpriteRenderer:
   m_Size: {x: 21.69, y: 2.15}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &685506019
@@ -3673,7 +3754,7 @@ Transform:
   m_GameObject: {fileID: 685506019}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.03, y: -0.086725, z: 0}
+  m_LocalPosition: {x: 2.93, y: -0.02, z: 0}
   m_LocalScale: {x: 1.0724509, y: 1.0724509, z: 1.0724509}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5258,6 +5339,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &892864533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 892864531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 0}
+  frames: []
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0.115
+  phase: 0
+  _horizontalBound: 10.5
 --- !u!212 &892864534
 SpriteRenderer:
   serializedVersion: 3
@@ -5859,6 +5959,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &975933510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 975933508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 975933511}
+  frames:
+  - {fileID: 21300001, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
+  - {fileID: 21300002, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
+  - {fileID: 21300003, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
+  - {fileID: 21300004, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0
+  _horizontalBound: 10.5
 --- !u!212 &975933511
 SpriteRenderer:
   serializedVersion: 3
@@ -6509,6 +6632,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1055186667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055186665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 0}
+  frames: []
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0.09
+  phase: 0
+  _horizontalBound: 10.5
 --- !u!212 &1055186668
 SpriteRenderer:
   serializedVersion: 3
@@ -6974,6 +7116,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1241731956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241731954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 0}
+  frames: []
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0.14
+  phase: 0
+  _horizontalBound: 10.5
 --- !u!212 &1241731957
 SpriteRenderer:
   serializedVersion: 3
@@ -7723,7 +7884,7 @@ Transform:
   m_GameObject: {fileID: 1413768756}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.36, y: -2.619, z: 0}
+  m_LocalPosition: {x: 3.34, y: -2.68, z: 0}
   m_LocalScale: {x: 1.0354, y: 1.0354, z: 1.0354}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9145,6 +9306,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1630189287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1630189285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 0}
+  frames: []
+  framesPerSecond: 6
+  rotationSpeed: -16
+  driftSpeed: 0
+  phase: 0
+  _horizontalBound: 10.5
 --- !u!212 &1630189288
 SpriteRenderer:
   serializedVersion: 3
@@ -9700,6 +9880,29 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1679563509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679563507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 1679563508}
+  frames:
+  - {fileID: 21300001, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
+  - {fileID: 21300002, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
+  - {fileID: 21300003, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
+  - {fileID: 21300004, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0.3
+  phase: 0.2
+  _horizontalBound: 10.5
 --- !u!4 &1679563510
 Transform:
   m_ObjectHideFlags: 0
@@ -10304,6 +10507,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514444277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1793313970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793313968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 1793313971}
+  frames:
+  - {fileID: 21300001, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300002, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300003, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  - {fileID: 21300004, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
+  framesPerSecond: 6
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0.3
+  _horizontalBound: 10.5
 --- !u!212 &1793313971
 SpriteRenderer:
   serializedVersion: 3
@@ -10781,6 +11007,35 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1861674545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861674542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
+  target: {fileID: 1861674544}
+  frames:
+  - {fileID: 21300000, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300002, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300004, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300006, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300008, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300010, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300012, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300014, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300016, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  - {fileID: 21300018, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
+  framesPerSecond: 4
+  rotationSpeed: 0
+  driftSpeed: 0
+  phase: 0
+  _horizontalBound: 10.5
 --- !u!1 &1884209612
 GameObject:
   m_ObjectHideFlags: 0
@@ -12030,250 +12285,6 @@ Transform:
   - {fileID: 1861674543}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &132493295
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 132493293}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 132493296}
-  frames:
-  - {fileID: 21300001, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
-  - {fileID: 21300002, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
-  - {fileID: 21300003, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
-  - {fileID: 21300004, guid: 04fc50ce4f4e4fe381054571e35388b0, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0
---- !u!114 &382608752
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 382608748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b05d9120fbed4ee18b4e83b80cd599cb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneCamera
---- !u!114 &535701873
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 535701871}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 535701874}
-  frames:
-  - {fileID: 21300001, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300002, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300003, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300004, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0
---- !u!114 &892864533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 892864531}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 0}
-  frames: []
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0.115
-  phase: 0
---- !u!114 &975933510
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 975933508}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 975933511}
-  frames:
-  - {fileID: 21300001, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
-  - {fileID: 21300002, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
-  - {fileID: 21300003, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
-  - {fileID: 21300004, guid: a46eafde91c24850a711466dc5f1f805, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0
---- !u!114 &1055186667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1055186665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 0}
-  frames: []
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0.09
-  phase: 0
---- !u!114 &1241731956
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241731954}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 0}
-  frames: []
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0.14
-  phase: 0
---- !u!114 &1630189287
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1630189285}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 0}
-  frames: []
-  framesPerSecond: 6
-  rotationSpeed: -16
-  driftSpeed: 0
-  phase: 0
---- !u!114 &1679563509
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1679563507}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 1679563508}
-  frames:
-  - {fileID: 21300001, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
-  - {fileID: 21300002, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
-  - {fileID: 21300003, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
-  - {fileID: 21300004, guid: bb27310dd72c43f09f2f251c33b8be9b, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0.3
-  phase: 0.2
---- !u!114 &1793313970
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1793313968}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 1793313971}
-  frames:
-  - {fileID: 21300001, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300002, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300003, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  - {fileID: 21300004, guid: 10c4118f59b5450e9108a492a109aa5b, type: 3}
-  framesPerSecond: 6
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0.3
---- !u!114 &1861674545
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1861674542}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9800330591e045339442c709b9c24bbb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmSceneMotion
-  target: {fileID: 1861674544}
-  frames:
-  - {fileID: 21300000, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300002, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300004, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300006, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300008, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300010, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300012, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300014, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300016, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  - {fileID: 21300018, guid: 3209b044987a4fe0a91fff1a2d654a6e, type: 3}
-  framesPerSecond: 4
-  rotationSpeed: 0
-  driftSpeed: 0
-  phase: 0
---- !u!114 &651138679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 382608748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59f9685a39e64391b2f4d67751b8103a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.BuildingMenuView
-  _targets:
-  - {fileID: 11000000001}
-  - {fileID: 11000000002}
-  - {fileID: 11000000003}
-  - {fileID: 11000000004}
-  - {fileID: 11000000005}
-  - {fileID: 11000000006}
-  - {fileID: 11000000007}
-  - {fileID: 11000000008}
-  - {fileID: 11000000009}
 --- !u!114 &11000000001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12284,9 +12295,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
-  _title: "Chu\u1ed3ng b\u00f2"
+  _title: "Chu\u1ED3ng b\xF2"
 --- !u!114 &11000000002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12297,9 +12308,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
-  _title: "Chu\u1ed3ng l\u1ee3n"
+  _title: "Chu\u1ED3ng l\u1EE3n"
 --- !u!114 &11000000003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12310,9 +12321,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
-  _title: "Chu\u1ed3ng v\u1ecbt"
+  _title: "Chu\u1ED3ng v\u1ECBt"
 --- !u!114 &11000000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12323,9 +12334,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
-  _title: "Chu\u1ed3ng g\u00e0"
+  _title: "Chu\u1ED3ng g\xE0"
 --- !u!114 &11000000005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12336,9 +12347,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
-  _title: "Ao c\u00e1"
+  _title: "Ao c\xE1"
 --- !u!114 &11000000006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12349,7 +12360,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89c44c5abe2f436cbd12947adb2b3d38, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.MarketView
 --- !u!114 &11000000007
 MonoBehaviour:
@@ -12361,7 +12372,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 293b0eec0db042c0844594c8bf3c3f92, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.MainHouseView
 --- !u!114 &11000000008
 MonoBehaviour:
@@ -12373,7 +12384,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4bc773c466e4839b03873127a025751, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.WarehouseView
 --- !u!114 &11000000009
 MonoBehaviour:
@@ -12385,8 +12396,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 27884e02d4934b9bbc21339b4b49e774, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.WorkshopView
+--- !u!114 &11000000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382608748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 395e8c94d2604abdbd7c4e7b5ed1a187, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.FarmHud
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

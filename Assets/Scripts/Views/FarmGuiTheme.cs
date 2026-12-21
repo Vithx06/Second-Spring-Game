@@ -44,7 +44,8 @@ namespace SecondSpring.UnityGame
         // Content receives the available area in window coordinates. Other menus can
         // draw categories, lists or forms here without duplicating the frame.
         public static void Window(int windowId, string title, Action<Rect> drawContent, Action onClose,
-            Action<Rect> drawHeader = null)
+            Action<Rect> drawHeader = null, string[] helpItems = null, bool showHelp = false,
+            Action onToggleHelp = null)
         {
             InitializeStyles();
             Matrix4x4 previousMatrix = GUI.matrix;
@@ -69,9 +70,20 @@ namespace SecondSpring.UnityGame
                     Fill(new Rect(26, 64, width - 52, 1), Trim);
                     Fill(new Rect(22, 78, width - 44, height - 104), Content, 12);
 
-                    GUI.Label(new Rect(28, 18, width - 100, 34), title, _title);
-                    drawHeader?.Invoke(new Rect(132, 14, width - 264, 42));
-                    drawContent?.Invoke(ContentArea);
+                    bool hasHelp = helpItems != null && helpItems.Length > 0;
+                    GUI.Label(new Rect(28, 18, width - (hasHelp ? 148 : 100), 34), title, _title);
+                    if (!showHelp)
+                    {
+                        drawHeader?.Invoke(new Rect(132, 14, width - 264, 42));
+                        drawContent?.Invoke(ContentArea);
+                    }
+                    else
+                    {
+                        DrawHelpContent(ContentArea, title, helpItems, onToggleHelp);
+                    }
+
+                    if (hasHelp)
+                        DrawHeaderIcon(GetHelpRect(), "?", showHelp);
 
                     if (Button(GetCloseRect(), "×", 18))
                         onClose?.Invoke();
@@ -92,6 +104,11 @@ namespace SecondSpring.UnityGame
         public static bool IsCloseButtonAt(Vector2 screenPosition)
         {
             return GetCloseRect().Contains(WindowPoint(screenPosition));
+        }
+
+        public static bool IsHelpButtonAt(Vector2 screenPosition)
+        {
+            return GetHelpRect().Contains(WindowPoint(screenPosition));
         }
 
         public static void ConsumePointerPress()
@@ -233,8 +250,10 @@ namespace SecondSpring.UnityGame
 
         private static float GetScale()
         {
-            return Mathf.Min(1.25f, Mathf.Min(Mathf.Max(1, Screen.width) / 800f,
+            float top = FarmHud.Instance != null ? FarmHud.Instance.BottomInset : 0;
+            float originalScale = Mathf.Min(1.25f, Mathf.Min(Mathf.Max(1, Screen.width) / 800f,
                 Mathf.Max(1, Screen.height) / 540f));
+            return Mathf.Min(originalScale, Mathf.Max(1, Screen.height - 2 * top) / PanelHeight);
         }
 
         private static Rect GetPanelRect(float scale)
@@ -246,6 +265,45 @@ namespace SecondSpring.UnityGame
         private static Rect GetCloseRect()
         {
             return new Rect(PanelWidth - 62, 17, 36, 36);
+        }
+
+        private static Rect GetHelpRect()
+        {
+            return new Rect(PanelWidth - 106, 17, 36, 36);
+        }
+
+        private static void DrawHeaderIcon(Rect rect, string text, bool active)
+        {
+            var mouse = Mouse.current;
+            bool hover = mouse != null && rect.Contains(WindowPoint(mouse.position.ReadValue()));
+            Fill(rect, Border, 18);
+            Fill(new Rect(rect.x + 1, rect.y + 1, rect.width - 2, rect.height - 2),
+                active || hover ? ButtonHover : ButtonColor, 17);
+            Label(rect, text, 15, active, TextAnchor.MiddleCenter);
+        }
+
+        private static void DrawHelpContent(Rect area, string title, string[] items, Action onClose)
+        {
+            Surface(area);
+            Label(new Rect(area.x + 18, area.y + 12, area.width - 36, 26),
+                "Hướng dẫn — " + title, 16, true);
+            Fill(new Rect(area.x + 18, area.y + 42, area.width - 36, 1), Trim);
+
+            float y = area.y + 54;
+            float textWidth = area.width - 54;
+            var bodyStyle = GetLabelStyle(13, false, TextAnchor.UpperLeft, false);
+            foreach (var item in items)
+            {
+                if (string.IsNullOrWhiteSpace(item)) continue;
+                float height = Mathf.Max(22, bodyStyle.CalcHeight(new GUIContent(item), textWidth));
+                Fill(new Rect(area.x + 22, y + 7, 5, 5), Border, 2.5f);
+                GUI.Label(new Rect(area.x + 34, y, textWidth, height + 2), item, bodyStyle);
+                y += height + 8;
+            }
+
+            var back = new Rect(area.xMax - 124, area.yMax - 42, 108, 30);
+            if (ActionButton(back, "Quay lại", true, fontSize: 12))
+                onClose?.Invoke();
         }
 
         private static void InitializeStyles()

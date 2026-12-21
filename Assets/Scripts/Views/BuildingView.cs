@@ -8,6 +8,10 @@ namespace SecondSpring.UnityGame
     {
         public SpriteRenderer Sprite { get; private set; }
         protected abstract string Title { get; }
+        protected virtual string[] HelpItems => null;
+        public bool HasHelp => HelpItems != null && HelpItems.Length > 0;
+        public bool IsShowingHelp => _showHelp;
+        private bool _showHelp;
 
         protected virtual void Awake()
         {
@@ -16,7 +20,19 @@ namespace SecondSpring.UnityGame
 
         public void DrawWindow(Action onClose)
         {
-            FarmGuiTheme.Window(GetHashCode(), Title, DrawContent, onClose, DrawHeader);
+            FarmGuiTheme.Window(GetHashCode(), Title, DrawContent, onClose, DrawHeader,
+                HelpItems, _showHelp, CloseHelp);
+        }
+
+        public void ToggleHelp()
+        {
+            if (HasHelp)
+                _showHelp = !_showHelp;
+        }
+
+        public void CloseHelp()
+        {
+            _showHelp = false;
         }
 
         public virtual void UpdateInput() { }
