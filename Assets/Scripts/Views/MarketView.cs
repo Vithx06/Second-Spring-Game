@@ -8,6 +8,16 @@ namespace SecondSpring.UnityGame
     {
         protected override string Title => "Chợ";
 
+        private static readonly string[] MarketHelp =
+        {
+            "Vật phẩm mua sẽ vào Nhà kho; con giống đưa thẳng vào chuồng hoặc ao tương ứng.",
+            "Giống cây, phân bón, thức ăn và con giống chỉ mua; nông sản và sản phẩm chăn nuôi chỉ bán (không bán vật nuôi sống).",
+            "Giao dịch chỉ thành công khi đủ tiền và đủ chỗ chứa; nếu thiếu sẽ hoàn nguyên toàn bộ.",
+            "Mỗi ngày có 1 đơn hàng yêu cầu 10 đơn vị cùng loại, giao đủ 1 lần nhận thưởng 2 × 10 × giá bán lẻ.",
+            "Qua ngày mới, đơn chưa giao sẽ hết hạn (không phạt) và được thay bằng đơn mới."
+        };
+        protected override string[] HelpItems => MarketHelp;
+
         private sealed class Product
         {
             public readonly int Category;
@@ -66,7 +76,7 @@ namespace SecondSpring.UnityGame
             new Product(5, "Thịt vịt", 0, 85, "DuckMeat"),
             new Product(5, "Thịt bò", 0, 250, "Beef"),
             new Product(5, "Thịt lợn", 0, 150, "Pork"),
-            new Product(5, "Cá", 0, 35, "Fish_Adult")
+            new Product(5, "Thịt cá", 0, 35, "FishMeat")
         };
 
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
@@ -401,6 +411,8 @@ namespace SecondSpring.UnityGame
             Rect source = sprite.rect;
             Texture2D texture = sprite.texture;
             float scale = Mathf.Min(area.width / source.width, area.height / source.height);
+            if (item.Icon == "Fish_Young")
+                scale *= 0.68f;
             var destination = new Rect(area.center.x - source.width * scale / 2,
                 area.center.y - source.height * scale / 2, source.width * scale, source.height * scale);
             var uv = new Rect(source.x / texture.width, source.y / texture.height,

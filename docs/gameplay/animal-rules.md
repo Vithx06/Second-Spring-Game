@@ -4,17 +4,18 @@ Theo đặc tả thiết kế v3, mục 4. Xem thêm bảng giá và thời gian
 
 ## Loài và sinh trưởng
 
-| Loài | Ngày nuôi đủ để trưởng thành | Sản phẩm định kỳ khi trưởng thành | Thu một con trưởng thành |
-|---|---:|---|---|
-| Gà | 3 | 1 trứng/con/ngày đủ ăn | 2 thịt gà |
-| Vịt | 4 | 1 trứng/con/2 ngày đủ ăn | 3 thịt vịt |
-| Lợn | 5 | — | 6 thịt lợn |
-| Bò | 7 | 2 sữa/con/2 ngày đủ ăn | 8 thịt bò |
-| Cá | 4 | — | 1 đơn vị cá |
+| Loài | Ngày nuôi đủ để trưởng thành | Tuổi tối đa | Sản phẩm định kỳ khi trưởng thành | Thu một con trưởng thành |
+|---|---:|---:|---|---|
+| Gà | 3 | 18 ngày | 1 trứng/con/ngày đủ ăn | 2 thịt gà |
+| Vịt | 4 | 22 ngày | 1 trứng/con/2 ngày đủ ăn | 3 thịt vịt |
+| Lợn | 5 | 20 ngày | — | 6 thịt lợn |
+| Bò | 7 | 35 ngày | 2 sữa/con/2 ngày đủ ăn | 8 thịt bò |
+| Cá | 4 | 15 ngày | — | 1 đơn vị cá |
 
 - Có đúng hai giai đoạn: con non và trưởng thành. Có năm loại vật nuôi, mỗi loại một giống; cá được gộp thành một loại.
 - Người chơi mua con non về nuôi; không có sinh sản, bệnh tật hoặc chết đói.
-- Tuổi tăng theo ngày; tiến độ trưởng thành chỉ tăng khi chuồng hoặc ao được cho ăn hợp lệ. Số ngày trong bảng là số ngày nuôi đủ ăn cần tích lũy.
+- Con non mới mua có tuổi khởi điểm là **0 ngày**. Tuổi tăng **+1** sau mỗi lần kết toán qua ngày (`00:00`), kể cả ngày không cho ăn; tiến độ trưởng thành chỉ tăng khi chuồng hoặc ao được cho ăn hợp lệ. Số ngày trong bảng là số ngày nuôi đủ ăn cần tích lũy.
+- Khi kết toán qua ngày mà `Tuổi >= Tuổi tối đa`, cá thể **chết già** và bị loại khỏi chuồng hoặc ao, không tạo thịt hay cá. Trứng và sữa đã tích sẵn tại chuồng vẫn giữ nguyên.
 - Mỗi cá thể có ID riêng, loại, tuổi, giai đoạn, tiến độ trưởng thành và tiến độ sản xuất tương ứng.
 - Không quản lý giới tính, sức khỏe, tâm trạng hoặc thanh đói riêng.
 
@@ -64,7 +65,7 @@ Gà và vịt dùng thức ăn gia cầm; lợn và bò dùng thức ăn gia sú
 
 - Người chơi chủ động thu trứng hoặc sữa vào kho dùng chung.
 - Nếu kho chỉ nhận được một phần, thu phần đó và giữ phần còn lại tại chuồng.
-- Lấy thịt hoặc thu cá chỉ áp dụng cho con trưởng thành. Người chơi chọn **số lượng**; hệ thống chọn các con trưởng thành theo **ID tăng dần**.
+- Lấy thịt hoặc thu cá chỉ áp dụng cho con trưởng thành. Với bò, người chơi chọn từng con trưởng thành hoặc thu hết bò trưởng thành. Với các loài khác, người chơi chọn số lượng; hệ thống chọn con trưởng thành theo **ID tăng dần**.
 - Phải nhập đủ toàn bộ sản lượng của lượt thu vào kho mới loại các con tương ứng khỏi đàn. Kho thiếu chỗ thì cả đàn và kho giữ nguyên.
 - Ví dụ thu 1 bò cho 8 thịt bò khi kho chỉ còn 7 chỗ: không mất bò và không thêm thịt.
 - Cá được thu trực tiếp theo số lượng; minigame hiện hành là cắt cỏ và đập chuột.

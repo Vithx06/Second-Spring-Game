@@ -81,13 +81,13 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 `AnimalPenRegistry` quản lý chuồng theo `AnimalType`. `AnimalPurchaseService` mua con non. `AnimalService` đọc ngày và giờ từ `GameClock` dùng chung để kiểm tra `FeedPen`, kể cả ngay sau khi tải. Mỗi chuồng hoặc ao chứa tối đa 20 con.
 
-| Loài | Bắt đầu cho ăn | Ngày nuôi đủ để trưởng thành | Sản phẩm định kỳ khi đã trưởng thành | Khi thu một con |
-| - | -: | -: | - | - |
-| Gà | 07:00 | 3 | 1 trứng/ngày đủ ăn | 2 thịt gà |
-| Vịt | 09:00 | 4 | 1 trứng/2 ngày đủ ăn | 3 thịt vịt |
-| Lợn | 11:00 | 5 | — | 6 thịt lợn |
-| Bò | 14:00 | 7 | 2 sữa/2 ngày đủ ăn | 8 thịt bò |
-| Cá | 17:00 | 4 | — | 1 đơn vị cá |
+| Loài | Bắt đầu cho ăn | Ngày nuôi đủ để trưởng thành | Tuổi tối đa | Sản phẩm định kỳ khi đã trưởng thành | Khi thu một con |
+| - | -: | -: | -: | - | - |
+| Gà | 07:00 | 3 | 18 | 1 trứng/ngày đủ ăn | 2 thịt gà |
+| Vịt | 09:00 | 4 | 22 | 1 trứng/2 ngày đủ ăn | 3 thịt vịt |
+| Lợn | 11:00 | 5 | 20 | — | 6 thịt lợn |
+| Bò | 14:00 | 7 | 35 | 2 sữa/2 ngày đủ ăn | 8 thịt bò |
+| Cá | 17:00 | 4 | 15 | — | 1 đơn vị cá |
 
 - Cho ăn cả đàn một lần trong ngày, từ giờ bắt đầu đến hết ngày. Lượng thức ăn bằng số con lúc bấm cho ăn chia 5, làm tròn lên. Gia cầm, gia súc và cá dùng ba loại thức ăn tương ứng.
 
@@ -97,9 +97,11 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 - Bỏ ăn tạm dừng tiến độ. Bò ăn ngày 1, nghỉ ngày 2, ăn ngày 3 thì cuối ngày 3 đủ chu kỳ cho 2 sữa nếu đã trưởng thành từ đầu chu kỳ. Vật nuôi không ốm, chết đói hay tự sinh sản.
 
+- Con non mới mua bắt đầu từ **0 ngày** tuổi. Mỗi lần kết toán qua ngày (`00:00`), tuổi tăng **+1** kể cả ngày không cho ăn. Khi `Tuổi >= Tuổi tối đa`, cá thể chết già và bị loại khỏi chuồng/ao, không tạo thịt hay cá; trứng và sữa đã tích tại chuồng vẫn giữ nguyên.
+
 - Trứng và sữa tích trong chuồng không giới hạn. Thu gom tối đa lượng kho còn chứa được. Sản phẩm còn lại vẫn ở chuồng kể cả khi đàn đã được thu hết.
 
-- Khi lấy thịt hoặc cá, người chơi chọn số lượng. `SelectAdults` chọn các con trưởng thành theo **ID tăng dần**. Chỉ loại chúng khỏi đàn sau khi toàn bộ sản lượng đã nhập kho thành công. Người chơi bán sản phẩm, không bán vật nuôi sống.
+- Khi lấy thịt bò, người chơi chọn từng bò trưởng thành hoặc thu hết bò trưởng thành. Với các loài khác, người chơi chọn số lượng và `SelectAdults` chọn các con trưởng thành theo **ID tăng dần**. Chỉ loại chúng khỏi đàn sau khi toàn bộ sản lượng đã nhập kho thành công. Người chơi bán sản phẩm, không bán vật nuôi sống.
 
 # 5. Kho và ví tiền
 
@@ -127,7 +129,7 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 - `OnTimeElapsed` truyền số giờ game đã trôi để cập nhật xới và sinh trưởng. `OnHourChanged` phục vụ lịch ăn và mời chơi. `OnDayChanged` kết toán ngày trước, kiểm tra hạn và đổi đơn. Khi chạy nhanh phải xử lý đủ các mốc đã đi qua.
 
-- `MainHouseFacade.GetOverview()` lấy thống kê cây qua `IFarmingQuery`, thống kê đàn qua `IAnimalQuery`, rồi tổng hợp cùng số dư, mục tiêu và số ngày còn lại vào `FarmOverviewData`. Nhà chính cung cấp chỉnh tốc độ và lưu/tải. Âm lượng và hướng dẫn thuộc cài đặt.
+- `MainHouseFacade.GetOverview()` lấy thống kê cây qua `IFarmingQuery`, thống kê đàn qua `IAnimalQuery`, rồi tổng hợp cùng số dư, mục tiêu và số ngày còn lại vào `FarmOverviewData`. Nhà chính cung cấp chỉnh tốc độ và lưu/tải. Hướng dẫn thuộc cài đặt.
 
 - `WinConditionManager` chuyển sang `Won` ngay khi số dư hiện tại đạt **100.000 $** trong hạn 365 ngày. Đến **00:00 ngày 366** nếu chưa thắng thì chuyển `Lost` trước nghiệp vụ ngày mới, dừng đồng hồ, hủy lượt minigame và chặn thao tác tiếp. Mục tiêu tiền là thông số để đánh giá lại khi cân bằng game.
 

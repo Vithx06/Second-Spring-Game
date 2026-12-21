@@ -14,7 +14,7 @@ Theo đặc tả thiết kế v3, mục 3, 7 và 9. Gameplay hiện hành không
 - Hiển thị tổng quan cây trồng, đàn vật nuôi, số dư ví, mục tiêu tiền và số ngày còn lại.
 - Cho chọn tốc độ **×1, ×2, ×5**; xem thời gian.
 - Lưu tiến trình thủ công và tải ván đã lưu; xem lưu và tải.
-- Âm lượng, hướng dẫn sử dụng và thông tin nhà phát triển thuộc phần cài đặt.
+- Hướng dẫn sử dụng và thông tin nhà phát triển thuộc phần cài đặt.
 - Đồng hồ vẫn chạy khi mở nhà chính hoặc cài đặt; tạm ngừng cập nhật trong lúc lưu.
 
 ## Thắng và thua
