@@ -1,23 +1,33 @@
+using SecondSpring.Application.Interfaces;
+using SecondSpring.Infrastructure.Persistence;
 using UnityEngine;
 
 namespace SecondSpring.UnityGame
 {
-    // Dùng chung trạng thái ban đầu trong khi chờ kết nối với mô hình ví tiền và đồng hồ.
     [DefaultExecutionOrder(-100)]
-    [RequireComponent(typeof(Camera))]
+    [RequireComponent(typeof(Camera), typeof(GameClockController))]
     public sealed class FarmHud : MonoBehaviour
     {
         public static FarmHud Instance { get; private set; }
-        public int Balance { get; private set; } = 1000;
-        public float Speed { get; private set; } = 1;
-        public float DeltaHours { get; private set; }
-        public bool Paused { get; set; } = true;
-        public int Day => Mathf.FloorToInt(_minutes / 1440f) + 1;
-        public int Hour => Mathf.FloorToInt(_minutes / 60f) % 24;
-        public int Minute => Mathf.FloorToInt(_minutes) % 60;
-        public int DisplayMinute => Minute / 10 * 10;
-        public string TimeLabel => "Ngày " + Day + " | " + Hour.ToString("00") + ":" + DisplayMinute.ToString("00");
-        private float _minutes = 7 * 60;
+        private FarmSessionController _sessions;
+        public FarmSession Session => _sessions.Current;
+        public AnimalController Animals => Session.Animals;
+        public MinigameController Minigames => Session.Minigames;
+        public int Balance => Animals.Store.Balance;
+
+        private GameClockController _clockController;
+        public int Speed => _clockController.Clock.SpeedMultiplier;
+        public float DeltaHours => _clockController.DeltaHours;
+        public bool Paused
+        {
+            get => _clockController.Paused;
+            set => _clockController.Paused = value;
+        }
+
+        public int Day => _clockController.Clock.Day;
+        public int Hour => _clockController.Clock.Hour;
+        public int Minute => _clockController.Clock.Minute;
+        public string TimeLabel => "Ngày " + Day + " | " + Hour.ToString("00") + ":" + Minute.ToString("00");
         private Camera _camera;
         private Sprite _coin;
         private const float Margin = 12;
@@ -31,21 +41,36 @@ namespace SecondSpring.UnityGame
 
         private void Awake()
         {
+            // Bổ sung bộ điều khiển cho các cảnh đã có FarmHud từ trước.
+            if (!TryGetComponent(out _clockController))
+                _clockController = gameObject.AddComponent<GameClockController>();
+
+            _sessions = new FarmSessionController(_clockController.Clock, GetComponent<BuildingMenuView>().Plots,
+                new JsonSaveRepository(UnityEngine.Application.persistentDataPath));
             Instance = this;
             _camera = GetComponent<Camera>();
             _coin = Resources.Load<Sprite>("Market/GoldCoin");
         }
 
-        private void Update()
+        public SaveResult SaveGame(bool overwrite = false) => RunStorage(() => Session.House.SaveWithResult(overwrite));
+        public SaveResult LoadGame() => RunStorage(Session.House.LoadWithResult);
+
+        private SaveResult RunStorage(System.Func<SaveResult> action)
         {
-            // Ở tốc độ ×1, một ngày trong trò chơi kéo dài 5 phút thực.
-            DeltaHours = Paused ? 0 : Time.deltaTime * Speed * 24f / 300f;
-            _minutes += DeltaHours * 60f;
+            bool paused = Paused;
+            Paused = true;
+            try { return action(); }
+            finally
+            {
+                _clockController.ResumeAfterStorage(Session.Clock);
+                Paused = paused;
+            }
         }
 
         public void SetSpeed(float speed)
         {
-            if (speed == 1 || speed == 2 || speed == 5) Speed = speed;
+            if (speed == Mathf.Floor(speed))
+                _clockController.SetSpeed((int)speed);
         }
 
         public bool ContainsScreenPoint(Vector2 point)
@@ -92,6 +117,7 @@ namespace SecondSpring.UnityGame
 
         private void OnDestroy()
         {
+            _sessions?.Dispose();
             if (Instance == this) Instance = null;
         }
     }

@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
+using SecondSpring.Application.Interfaces;
+using SecondSpring.Infrastructure.Persistence;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static SecondSpring.UnityGame.FarmGuiTheme;
@@ -9,14 +12,21 @@ using Boost = SecondSpring.UnityGame.PlantPlotView.PlotPreview.Boost;
 namespace SecondSpring.UnityGame
 {
     // Nhóm ô đất quản lý các ô có thể nhấp và thành phần hiển thị cây trồng bên dưới mỗi ô.
-    public sealed class PlantSystemView : MonoBehaviour
+    public sealed class PlantSystemView : MonoBehaviour, IFarmPlotStorage
     {
         [SerializeField] private Sprite[] _plotSprites;
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
         private readonly List<PlantPlotView> _tiles = new List<PlantPlotView>();
         private PlantPlotView _selected;
         private Camera _camera;
+        private readonly HashSet<PlantPlotView> _visited = new HashSet<PlantPlotView>();
+        private bool _dragging;
+        private PlotPreview.Seed _dragSeed;
+        private Vector2 _lastPointer;
         private PlotPreview Plot => _selected.Preview;
+        public int TotalPlotCount => _tiles.Count;
+        public int PlantedCropCount => _tiles.Count(t => t.Preview.Growing || t.Preview.State == Phase.Ripe);
+        public int MatureCropCount => _tiles.Count(t => t.Preview.State == Phase.Ripe);
 
         private void Awake()
         {
@@ -37,7 +47,60 @@ namespace SecondSpring.UnityGame
             }
         }
 
-        public void Close() => _selected = null;
+        public void Close()
+        {
+            EndDrag();
+            _selected = null;
+        }
+
+        private void OnDisable() => Close();
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused) EndDrag();
+        }
+
+        private void EndDrag()
+        {
+            _dragging = false;
+            _dragSeed = null;
+            _visited.Clear();
+        }
+
+        public FarmPlotSaveData[] CapturePlots() =>
+            _tiles.Select(tile => tile.Preview.Capture(tile.Soil.name)).ToArray();
+
+        public bool TryRestorePlots(FarmPlotSaveData[] plots)
+        {
+            if (plots == null || plots.Length != _tiles.Count) return false;
+            var states = new Dictionary<string, PlotPreview>();
+            foreach (var data in plots)
+            {
+                if (data == null || string.IsNullOrEmpty(data.Id) || states.ContainsKey(data.Id)) return false;
+                var preview = PlotPreview.Restore(data);
+                if (preview == null) return false;
+                states.Add(data.Id, preview);
+            }
+
+            if (_tiles.Any(tile => !states.ContainsKey(tile.Soil.name))) return false;
+            var original = _tiles.Select(tile => tile.Preview).ToArray();
+            try
+            {
+                foreach (var tile in _tiles)
+                {
+                    tile.Preview = states[tile.Soil.name];
+                    tile.Refresh(_sprites);
+                }
+                Close();
+                return true;
+            }
+            catch (KeyNotFoundException)
+            {
+                for (int i = 0; i < _tiles.Count; i++) _tiles[i].Preview = original[i];
+                foreach (var tile in _tiles) tile.Refresh(_sprites);
+                return false;
+            }
+        }
 
         // Thửa ruộng đầu tiên bắt đầu ở mốc 16% của vùng nhìn sau khi căn chỉnh máy quay.
         private const float Width = 196;
@@ -61,14 +124,21 @@ namespace SecondSpring.UnityGame
             _camera = camera;
             if (_selected != null && new Rect(0, 0, Width, Height).Contains(PanelPoint(pointer)))
             {
+                _lastPointer = pointer;
                 PressButton(PanelPoint(pointer));
                 if (_selected != null) _selected.Refresh(_sprites);
                 return true;
             }
 
-            Vector2 world = camera.ScreenToWorldPoint(new Vector3(pointer.x, pointer.y, -camera.transform.position.z));
+            _selected = TileAt(pointer);
+            return _selected != null;
+        }
+
+        private PlantPlotView TileAt(Vector2 pointer)
+        {
+            Vector2 world = _camera.ScreenToWorldPoint(new Vector3(pointer.x, pointer.y, -_camera.transform.position.z));
             float nearest = float.PositiveInfinity;
-            _selected = null;
+            PlantPlotView hit = null;
             foreach (var tile in _tiles)
             {
                 var bounds = tile.Collider.bounds;
@@ -78,29 +148,100 @@ namespace SecondSpring.UnityGame
                 float distance = delta.sqrMagnitude;
                 if (distance >= nearest) continue;
                 nearest = distance;
-                _selected = tile;
+                hit = tile;
             }
-            return _selected != null;
+            return hit;
+        }
+
+        // Bấm một lần vẫn áp dụng ngay cho ô đang chọn. Giữ chuột để làm tiếp các ô khác.
+        private void BeginDrag(PlotPreview.Seed seed)
+        {
+            _dragSeed = seed;
+            _dragging = ApplyTool(_selected);
+            if (!_dragging) EndDrag();
+        }
+
+        private bool ApplyTool(PlantPlotView tile)
+        {
+            if (tile == null || _visited.Contains(tile)) return false;
+            var plot = tile.Preview;
+            if (_dragSeed == null)
+            {
+                if (!plot.CanTill) return false;
+                plot.Till();
+            }
+            else
+            {
+                if (plot.State != Phase.Ready) return false;
+                if (!FarmHud.Instance.Session.Store.UseSupply("Seed_" + _dragSeed.SpriteKey)) return false;
+                plot.Sow(_dragSeed);
+            }
+            // Ô chưa xới xong vẫn có thể gieo khi rê lại sau đó.
+            _visited.Add(tile);
+            return true;
+        }
+
+        public bool HandleDrag(Mouse mouse)
+        {
+            if (!_dragging) return false;
+            if (mouse == null || !mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame
+                || Scale <= 0 || FarmHud.Instance.Paused)
+            {
+                EndDrag();
+                return false;
+            }
+
+            Vector2 pointer = mouse.position.ReadValue();
+            var viewport = _camera.pixelRect;
+            if (pointer == _lastPointer) return true;
+
+            // Lấy mẫu dọc đường rê để không bỏ qua ô nằm giữa hai khung hình.
+            if (viewport.Contains(pointer))
+            {
+                if (!viewport.Contains(_lastPointer)) _lastPointer = pointer;
+                float tileWidth = _selected.Collider.bounds.size.x * _camera.pixelHeight / (2 * _camera.orthographicSize);
+                int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(_lastPointer, pointer) / Mathf.Max(1, tileWidth / 4)));
+                var panel = new Rect(0, 0, Width, Height + 40);
+                for (int i = 1; i <= steps; i++)
+                {
+                    var point = Vector2.Lerp(_lastPointer, pointer, (float)i / steps);
+                    if (panel.Contains(PanelPoint(point)) || FarmHud.Instance.ContainsScreenPoint(point)) continue;
+                    var tile = TileAt(point);
+                    if (!ApplyTool(tile)) continue;
+                    tile.Refresh(_sprites);
+                    _selected = tile;
+                }
+            }
+            _lastPointer = pointer;
+            return true;
         }
 
         private void PressButton(Vector2 point)
         {
+            var store = FarmHud.Instance.Session.Store;
             if (CloseRect.Contains(point)) { Close(); return; }
             if (Plot.State == Phase.Ready)
             {
                 for (int i = 0; i < PlotPreview.Seeds.Length; i++)
-                    if (SeedRect(i).Contains(point)) Plot.Sow(PlotPreview.Seeds[i]);
+                {
+                    if (!SeedRect(i).Contains(point)) continue;
+                    BeginDrag(PlotPreview.Seeds[i]);
+                    return;
+                }
             }
             else if (Plot.Growing)
             {
                 if (Water.Contains(point)) Plot.Water();
-                else if (BoostRect(0).Contains(point)) Plot.Fertilize(Boost.Yield);
-                else if (BoostRect(1).Contains(point)) Plot.Fertilize(Boost.Speed);
+                else if (Plot.Fertilizer == Boost.None && BoostRect(0).Contains(point)
+                    && store.UseSupply("FertilizerYield")) Plot.Fertilize(Boost.Yield);
+                else if (Plot.Fertilizer == Boost.None && BoostRect(1).Contains(point)
+                    && store.UseSupply("FertilizerSpeed")) Plot.Fertilize(Boost.Speed);
             }
             else if (Primary.Contains(point))
             {
-                if (Plot.CanTill) Plot.Till();
-                else if (Plot.State == Phase.Ripe) Plot.Harvest();
+                if (Plot.CanTill) BeginDrag(null);
+                else if (Plot.State == Phase.Ripe && store.StoreCrop("Product_" + Plot.Plant.SpriteKey, Plot.Yield))
+                    Plot.Harvest();
             }
         }
 
@@ -134,6 +275,16 @@ namespace SecondSpring.UnityGame
                 Surface(CloseRect, CloseRect.Contains(_hover));
                 Label(CloseRect, "×", 20, true, TextAnchor.MiddleCenter);
                 Fill(new Rect(12, 48, 172, 1), Sand);
+
+                if (_dragging)
+                {
+                    int count = _dragSeed == null ? 0 : FarmHud.Instance.Session.Store.Count("Seed_" + _dragSeed.SpriteKey);
+                    string action = _dragSeed == null ? "Đang xới đất" :
+                        count == 0 ? "Hết hạt " + _dragSeed.Name : "Gieo " + _dragSeed.Name + " ×" + count;
+                    var bar = new Rect(0, Height + 6, Width, 34);
+                    Fill(bar, _dragSeed != null && count == 0 ? Warning : Leaf, 9);
+                    ColoredLabel(bar, action, Color.white, 14, true, TextAnchor.MiddleCenter);
+                }
 
                 if (Plot.State == Phase.Ready) DrawSeeds();
                 else if (Plot.Growing) DrawCare();
@@ -197,20 +348,28 @@ namespace SecondSpring.UnityGame
                 return;
             }
             Label(new Rect(6, 118, 184, 32), ripe ? "Còn " + TimeLeft(Plot.HoursLeft) + " để thu"
-                : "Xới đất trước khi gieo", 13, false, TextAnchor.MiddleCenter);
+                : "Giữ và rê để xới nhiều ô", 13, false, TextAnchor.MiddleCenter);
+            if (ripe && FarmHud.Instance.Session.Store.Count("Product_" + Plot.Plant.SpriteKey) + Plot.Yield > 100)
+            {
+                Button(Primary, "Kho không đủ chỗ", Warning);
+                return;
+            }
             Button(Primary, ripe ? "Thu hoạch" : Plot.State == Phase.Untilled ? "Xới đất" : "Dọn và xới đất", Leaf);
         }
 
         private void DrawSeeds()
         {
-            ColoredLabel(new Rect(12, 53, 172, 32), "Chọn giống để gieo", Leaf, 15, true, TextAnchor.MiddleCenter);
+            bool hasSeeds = PlotPreview.Seeds.Any(seed => FarmHud.Instance.Session.Store.Count("Seed_" + seed.SpriteKey) > 0);
+            ColoredLabel(new Rect(12, 53, 172, 32), hasSeeds ? "Giữ hạt và rê để gieo" : "Mua giống tại chợ",
+                Leaf, 14, true, TextAnchor.MiddleCenter);
             for (int i = 0; i < PlotPreview.Seeds.Length; i++)
             {
                 var seed = PlotPreview.Seeds[i];
                 var r = SeedRect(i);
-                Surface(r, r.Contains(_hover));
+                int count = FarmHud.Instance.Session.Store.Count("Seed_" + seed.SpriteKey);
+                Surface(r, count > 0 && r.Contains(_hover));
                 Icon(new Rect(r.x + 20, r.y + 4, 43, 36), _sprites["Seed_" + seed.SpriteKey]);
-                Label(new Rect(r.x, r.y + 38, r.width, 24), seed.Name, 13, true, TextAnchor.MiddleCenter);
+                Label(new Rect(r.x, r.y + 38, r.width, 24), seed.Name + " ×" + count, 11, true, TextAnchor.MiddleCenter, count == 0);
             }
         }
 
@@ -235,11 +394,12 @@ namespace SecondSpring.UnityGame
             {
                 var r = BoostRect(i);
                 bool used = Plot.Fertilizer == (i == 0 ? Boost.Yield : Boost.Speed);
-                bool enabled = Plot.Fertilizer == Boost.None;
+                int count = FarmHud.Instance.Session.Store.Count(i == 0 ? "FertilizerYield" : "FertilizerSpeed");
+                bool enabled = Plot.Fertilizer == Boost.None && count > 0;
                 Surface(r, used || (enabled && r.Contains(_hover)));
                 Icon(new Rect(r.x + 6, r.y + 3, 29, 29), _sprites[i == 0 ? "FertilizerYield" : "FertilizerSpeed"]);
-                Label(new Rect(r.x + 39, r.y, 133, r.height), i == 0 ? "Năng suất +50%" : "Thời gian −25%",
-                    13, used, TextAnchor.MiddleLeft, !enabled && !used);
+                Label(new Rect(r.x + 39, r.y, 133, r.height), (i == 0 ? "Năng suất +50%" : "Thời gian −25%") + " ×" + count,
+                    11, used, TextAnchor.MiddleLeft, !enabled && !used);
             }
         }
     }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
-using UnityEngine;
+using SecondSpring.Domain.Animals;
 using UnityEngine.InputSystem;
+using UnityEngine;
 
 namespace SecondSpring.UnityGame
 {
@@ -15,60 +16,32 @@ namespace SecondSpring.UnityGame
             public readonly string YoungLabel;
             public readonly string YoungIcon;
             public readonly string AdultIcon;
-            public readonly int GrowthDays;
-            public readonly int MaxAge;
-            public readonly int ProduceCycleDays;
+            public readonly AnimalType Type;
             public readonly string ProduceRowLabel;
             public readonly string ProduceActionLabel;
             public readonly string ProduceIcon;
             public readonly string HarvestOneLabel;
             public readonly string HarvestAllLabel;
-            public readonly int HarvestYield;
-            public readonly int SampleProduce;
             public readonly string[] Help;
 
-            public bool HasProduce => ProduceCycleDays > 0;
+            public bool HasProduce => AnimalDefinition.Get(Type).IsPeriodicProducer;
 
-            public PenProfile(string listTitle, string namePrefix, string youngLabel,
-                string youngIcon, string adultIcon, int growthDays, int maxAge,
-                int produceCycleDays, string produceRowLabel, string produceActionLabel, string produceIcon,
-                string harvestOneLabel, string harvestAllLabel, int harvestYield, int sampleProduce,
-                string[] help)
+            public PenProfile(AnimalType type, string listTitle, string namePrefix, string youngLabel,
+                string youngIcon, string adultIcon, string produceRowLabel, string produceActionLabel,
+                string produceIcon, string harvestOneLabel, string harvestAllLabel, string[] help)
             {
+                Type = type;
                 ListTitle = listTitle;
                 NamePrefix = namePrefix;
                 YoungLabel = youngLabel;
                 YoungIcon = youngIcon;
                 AdultIcon = adultIcon;
-                GrowthDays = growthDays;
-                MaxAge = maxAge;
-                ProduceCycleDays = produceCycleDays;
                 ProduceRowLabel = produceRowLabel;
                 ProduceActionLabel = produceActionLabel;
                 ProduceIcon = produceIcon;
                 HarvestOneLabel = harvestOneLabel;
                 HarvestAllLabel = harvestAllLabel;
-                HarvestYield = harvestYield;
-                SampleProduce = sampleProduce;
                 Help = help;
-            }
-        }
-
-        private sealed class AnimalPreview
-        {
-            public int Id;
-            public int Age;
-            public int GrowthDays;
-            public int ProduceDays;
-            public bool Adult;
-
-            public AnimalPreview(int id, int age, int growthDays, bool adult, int produceDays = 0)
-            {
-                Id = id;
-                Age = age;
-                GrowthDays = growthDays;
-                Adult = adult;
-                ProduceDays = produceDays;
             }
         }
 
@@ -116,39 +89,38 @@ namespace SecondSpring.UnityGame
             "Mỗi con cá trưởng thành cho 2 đơn vị thịt cá. Thu theo ID tăng dần khi kho đủ chỗ."
         };
 
-        private static readonly PenProfile CowProfile = new PenProfile(
-            "Danh sách bò", "Bò", "Bê", "Cow_Young", "Cow_Adult", 7, 35,
-            2, "Tạo sữa", "Thu sữa", "Milk", "Thu thịt", "Thu thịt cả chuồng", 8, 2, CowHelp);
+        private static readonly PenProfile CowProfile = new PenProfile(AnimalType.Cow,
+            "Danh sách bò", "Bò", "Bê", "Cow_Young", "Cow_Adult",
+            "Tạo sữa", "Thu sữa", "Milk", "Thu thịt", "Thu thịt cả chuồng", CowHelp);
 
-        private static readonly PenProfile ChickenProfile = new PenProfile(
-            "Danh sách gà", "Gà", "Gà con", "Chicken_Young", "Chicken_Adult", 3, 18,
-            1, "Đẻ trứng", "Thu trứng", "ChickenEgg", "Thu thịt", "Thu thịt cả chuồng", 2, 3, ChickenHelp);
+        private static readonly PenProfile ChickenProfile = new PenProfile(AnimalType.Chicken,
+            "Danh sách gà", "Gà", "Gà con", "Chicken_Young", "Chicken_Adult",
+            "Đẻ trứng", "Thu trứng", "ChickenEgg", "Thu thịt", "Thu thịt cả chuồng", ChickenHelp);
 
-        private static readonly PenProfile DuckProfile = new PenProfile(
-            "Danh sách vịt", "Vịt", "Vịt con", "Duck_Young", "Duck_Adult", 4, 22,
-            2, "Đẻ trứng", "Thu trứng", "DuckEgg", "Thu thịt", "Thu thịt cả chuồng", 3, 2, DuckHelp);
+        private static readonly PenProfile DuckProfile = new PenProfile(AnimalType.Duck,
+            "Danh sách vịt", "Vịt", "Vịt con", "Duck_Young", "Duck_Adult",
+            "Đẻ trứng", "Thu trứng", "DuckEgg", "Thu thịt", "Thu thịt cả chuồng", DuckHelp);
 
-        private static readonly PenProfile PigProfile = new PenProfile(
-            "Danh sách lợn", "Lợn", "Lợn con", "Pig_Young", "Pig_Adult", 5, 20,
-            0, null, null, null, "Thu thịt", "Thu thịt cả chuồng", 6, 0, PigHelp);
+        private static readonly PenProfile PigProfile = new PenProfile(AnimalType.Pig,
+            "Danh sách lợn", "Lợn", "Lợn con", "Pig_Young", "Pig_Adult",
+            null, null, null, "Thu thịt", "Thu thịt cả chuồng", PigHelp);
 
-        private static readonly PenProfile FishProfile = new PenProfile(
-            "Danh sách cá", "Cá", "Cá giống", "Fish_Young", "Fish_Adult", 4, 15,
-            0, null, null, null, "Thu thịt cá", "Thu thịt cá cả ao", 2, 0, FishHelp);
+        private static readonly PenProfile FishProfile = new PenProfile(AnimalType.Fish,
+            "Danh sách cá", "Cá", "Cá giống", "Fish_Young", "Fish_Adult",
+            null, null, null, "Thu thịt cá", "Thu thịt cá cả ao", FishHelp);
 
         private readonly Dictionary<string, Sprite> _icons = new Dictionary<string, Sprite>();
-        private readonly List<AnimalPreview> _animals = new List<AnimalPreview>();
+        private AnimalController Farm => FarmHud.Instance.Animals;
+        private AnimalPen Pen => Farm.Registry.GetPen(Profile.Type);
+        private IReadOnlyList<Animal> Animals => Pen.Animals;
         private PenProfile _profile;
-        private bool _initialized;
-
-        private const int PenCapacity = 20;
+        private string _notice;
+        private int _selectedId;
+        private const int PenCapacity = AnimalPen.Capacity;
         private const float RowHeight = 49;
         private const float ListWidth = 438;
         private const float ListTop = 58;
         private const float ListHeight = 204;
-        private int _selected;
-        private int _previewHarvested;
-        private int _previewProduce;
         private float _scroll;
         private float _scrollTarget;
         private float _scrollVelocity;
@@ -168,12 +140,6 @@ namespace SecondSpring.UnityGame
         private static Rect ListViewport => new Rect(FarmGuiTheme.ContentArea.x + 12,
             FarmGuiTheme.ContentArea.y + ListTop, ListWidth - 24, ListHeight);
 
-        protected override void Awake()
-        {
-            base.Awake();
-            EnsurePreviewData();
-        }
-
         private PenProfile ResolveProfile()
         {
             return _title switch
@@ -186,33 +152,37 @@ namespace SecondSpring.UnityGame
             };
         }
 
-        private void EnsurePreviewData()
+        internal void DrawFeedReminder(Camera camera)
         {
-            if (_initialized) return;
-            _initialized = true;
-            _profile = ResolveProfile();
-            _previewProduce = _profile.SampleProduce;
-            _animals.Clear();
+            if (!Farm.Service.NeedsFeed(Profile.Type)) return;
+            // Neo vào đỉnh mái hoặc bờ ao, bỏ qua phần trong suốt phía trên ảnh.
+            var anchor = Profile.Type switch
+            {
+                AnimalType.Cow => new Vector2(.678f, .777f),
+                AnimalType.Pig => new Vector2(.670f, .777f),
+                AnimalType.Chicken => new Vector2(.680f, .838f),
+                AnimalType.Duck => new Vector2(.5f, .990f),
+                AnimalType.Fish => new Vector2(.5f, .985f),
+                _ => new Vector2(.5f, 1f)
+            };
+            var bounds = Sprite.bounds;
+            var point = camera.WorldToScreenPoint(new Vector3(
+                bounds.min.x + bounds.size.x * anchor.x,
+                bounds.min.y + bounds.size.y * anchor.y, bounds.center.z));
+            if (point.z <= 0) return;
 
-            // Dùng dữ liệu mẫu theo từng loài để xem trước bố cục. Sau này sẽ dùng dữ liệu thực của chuồng.
-            int g = _profile.GrowthDays;
-            int max = _profile.MaxAge;
-            int cycle = _profile.ProduceCycleDays;
-            _animals.Add(new AnimalPreview(1, max - 1, g, true, cycle > 1 ? cycle - 1 : 0));
-            _animals.Add(new AnimalPreview(2, g + 3, g, true, 0));
-            _animals.Add(new AnimalPreview(3, g + 1, g, true, cycle > 1 ? 1 : 0));
-            _animals.Add(new AnimalPreview(4, Mathf.Max(1, g - 1), Mathf.Max(1, g - 1), false));
-            _animals.Add(new AnimalPreview(5, Mathf.Max(1, g - 2), Mathf.Max(0, g - 2), false));
-            _animals.Add(new AnimalPreview(6, 1, 0, false));
+            const float height = 26, gap = 2;
+            var badge = new Rect(Mathf.Clamp(point.x - 43, 0, Screen.width - 86),
+                Mathf.Max(0, Screen.height - point.y - height - gap), 86, height);
+            FarmGuiTheme.Surface(badge, true);
+            DrawIcon(new Rect(badge.x + 5, badge.y + 3, 20, 20), Pen.Definition.FeedItem);
+            FarmGuiTheme.Label(new Rect(badge.x + 25, badge.y, 56, badge.height),
+                "Cho ăn", 12, true, TextAnchor.MiddleCenter);
         }
 
         protected override void DrawContent(Rect area)
         {
-            EnsurePreviewData();
-            if (_icons.Count == 0)
-                foreach (var sprite in Resources.LoadAll<Sprite>("Market"))
-                    _icons[sprite.name] = sprite;
-
+            SyncSelection();
             var list = new Rect(area.x, area.y, ListWidth, area.height);
             var details = new Rect(list.xMax + 12, area.y, area.width - list.width - 12, area.height);
             DrawList(list);
@@ -221,7 +191,6 @@ namespace SecondSpring.UnityGame
 
         protected override void DrawHeader(Rect area)
         {
-            EnsurePreviewData();
 
             const float barHeight = 20;
             float barX = area.x + 12;
@@ -234,7 +203,7 @@ namespace SecondSpring.UnityGame
             float innerRadius = inner.height / 2;
             FarmGuiTheme.Fill(inner, new Color32(228, 211, 187, 255), innerRadius);
 
-            int count = Mathf.Clamp(_animals.Count, 0, PenCapacity);
+            int count = Mathf.Clamp(Animals.Count, 0, PenCapacity);
             float ratio = PenCapacity > 0 ? (float)count / PenCapacity : 0f;
             float fillWidth = count > 0 ? Mathf.Max(inner.height, inner.width * ratio) : 0f;
             Color fillColor = ratio >= 1f
@@ -280,6 +249,9 @@ namespace SecondSpring.UnityGame
             var profile = Profile;
             FarmGuiTheme.Surface(panel);
             FarmGuiTheme.Label(new Rect(panel.x + 12, panel.y + 8, 180, 24), profile.ListTitle, 15, true);
+            string status = Time.unscaledTime < _noticeUntil ? _notice : FeedStatus();
+            FarmGuiTheme.Label(new Rect(panel.x + 190, panel.y + 8, panel.width - 204, 24),
+                status, 12, true, TextAnchor.MiddleRight);
             FarmGuiTheme.Label(new Rect(panel.x + 20, panel.y + 34, 155, 20), "CÁ THỂ", 10, true,
                 TextAnchor.MiddleLeft, true);
             FarmGuiTheme.Label(new Rect(panel.x + 210, panel.y + 34, 114, 20), "GIAI ĐOẠN", 10, true,
@@ -288,7 +260,7 @@ namespace SecondSpring.UnityGame
                 TextAnchor.MiddleCenter, true);
 
             var viewport = ListViewport;
-            float contentHeight = _animals.Count * RowHeight;
+            float contentHeight = Animals.Count * RowHeight;
             float limit = Mathf.Max(0, contentHeight - viewport.height);
             if (limit > 0)
             {
@@ -304,20 +276,20 @@ namespace SecondSpring.UnityGame
             GUI.BeginGroup(new Rect(viewport.x, viewport.y, viewport.width - 18, viewport.height));
             try
             {
-                for (int i = 0; i < _animals.Count; i++)
+                for (int i = 0; i < Animals.Count; i++)
                 {
-                    var animal = _animals[i];
+                    var animal = Animals[i];
                     float y = i * RowHeight - _scroll;
                     if (y >= viewport.height || y + RowHeight <= 0) continue;
                     var row = new Rect(0, y, viewport.width - 20, RowHeight - 5);
-                    FarmGuiTheme.Surface(row, _selected == i);
-                    DrawIcon(new Rect(8, y + 4, 42, 36), animal.Adult ? profile.AdultIcon : profile.YoungIcon);
+                    FarmGuiTheme.Surface(row, _selectedId == animal.Id);
+                    DrawIcon(new Rect(8, y + 4, 42, 36), animal.IsAdult() ? profile.AdultIcon : profile.YoungIcon);
                     FarmGuiTheme.Label(new Rect(58, y + 5, 130, 34),
-                        profile.NamePrefix + " " + animal.Id.ToString("00"), 13, true);
+                        DisplayName(i), 13, true);
                     FarmGuiTheme.Label(new Rect(198, y + 5, 114, 34),
-                        animal.Adult ? "Trưởng thành" : profile.YoungLabel, 11);
+                        animal.IsAdult() ? "Trưởng thành" : profile.YoungLabel, 11);
                     string ageText = animal.Age + " ngày";
-                    if (profile.MaxAge - animal.Age <= 2)
+                    if (animal.Definition.MaxAgeDays - animal.Age <= 2)
                         FarmGuiTheme.ColoredLabel(new Rect(318, y + 5, 68, 34), ageText,
                             new Color32(196, 98, 72, 255), 11, true, TextAnchor.MiddleCenter);
                     else
@@ -344,9 +316,9 @@ namespace SecondSpring.UnityGame
                 float harvestW = innerW - feedW - produceW - btnGap * 2;
 
                 if (FarmGuiTheme.ActionButton(new Rect(btnX, btnY, feedW, btnHeight), "Cho ăn", fontSize: 12))
-                    ShowUnavailable();
+                    Feed();
                 if (DrawProduceAction(new Rect(btnX + feedW + btnGap, btnY, produceW, btnHeight), profile))
-                    ShowUnavailable();
+                    CollectProducts();
                 if (FarmGuiTheme.ActionButton(new Rect(btnX + feedW + produceW + btnGap * 2, btnY, harvestW, btnHeight),
                     profile.HarvestAllLabel, enabled: HasAdult(), fontSize: 12))
                     HarvestAll();
@@ -355,7 +327,7 @@ namespace SecondSpring.UnityGame
             {
                 float halfW = (innerW - btnGap) / 2;
                 if (FarmGuiTheme.ActionButton(new Rect(btnX, btnY, halfW, btnHeight), "Cho ăn", fontSize: 12))
-                    ShowUnavailable();
+                    Feed();
                 if (FarmGuiTheme.ActionButton(new Rect(btnX + halfW + btnGap, btnY, halfW, btnHeight),
                     profile.HarvestAllLabel, enabled: HasAdult(), fontSize: 12))
                     HarvestAll();
@@ -366,7 +338,7 @@ namespace SecondSpring.UnityGame
         {
             var mouse = Mouse.current;
             bool hover = mouse != null && rect.Contains(FarmGuiTheme.WindowPoint(mouse.position.ReadValue()));
-            bool hasProduce = _previewProduce > 0;
+            bool hasProduce = Pen.StoredProducts > 0;
 
             Color border = hasProduce ? new Color32(177, 148, 115, 255) : new Color32(215, 191, 161, 255);
             Color fill = hasProduce || hover
@@ -376,8 +348,9 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Fill(new Rect(rect.x + 1, rect.y + 1, rect.width - 2, rect.height - 2), fill, 7);
 
             DrawIcon(new Rect(rect.x + 8, rect.center.y - 10, 20, 20), profile.ProduceIcon);
-            FarmGuiTheme.ColoredLabel(new Rect(rect.x + 30, rect.y, 26, rect.height),
-                _previewProduce.ToString(), new Color32(143, 88, 34, 255), 13, true, TextAnchor.MiddleCenter);
+            FarmGuiTheme.ColoredLabel(new Rect(rect.x + 28, rect.y, 30, rect.height),
+                Pen.StoredProducts.ToString(), new Color32(143, 88, 34, 255),
+                Pen.StoredProducts >= 1000 ? 10 : 13, true, TextAnchor.MiddleCenter);
 
             FarmGuiTheme.Fill(new Rect(rect.x + 59, rect.y + 7, 1, rect.height - 14),
                 new Color32(215, 191, 161, 255));
@@ -392,37 +365,37 @@ namespace SecondSpring.UnityGame
         {
             var profile = Profile;
             FarmGuiTheme.Surface(card);
-            if (_animals.Count == 0)
+            if (Animals.Count == 0)
             {
                 FarmGuiTheme.Message(card, _title == "Ao cá" ? "Ao đang trống" : "Chuồng đang trống");
                 return;
             }
-            var animal = _animals[_selected];
+            int index = SelectedIndex();
+            if (index < 0) return;
+            var animal = Animals[index];
             FarmGuiTheme.Label(new Rect(card.x + 10, card.y + 8, card.width - 20, 22), "Thông tin cá thể", 13, true,
                 TextAnchor.MiddleCenter);
             DrawIcon(new Rect(card.center.x - 36, card.y + 34, 72, 54),
-                animal.Adult ? profile.AdultIcon : profile.YoungIcon);
+                animal.IsAdult() ? profile.AdultIcon : profile.YoungIcon);
             FarmGuiTheme.Label(new Rect(card.x + 10, card.y + 92, card.width - 20, 22),
-                profile.NamePrefix + " " + animal.Id.ToString("00"), 14, true, TextAnchor.MiddleCenter);
+                DisplayName(index), 14, true, TextAnchor.MiddleCenter);
 
-            DetailRow(card, 122, "Giai đoạn", animal.Adult ? "Trưởng thành" : profile.YoungLabel);
-            DetailRow(card, 146, "Tuổi", animal.Age + " / " + profile.MaxAge + " ngày",
-                profile.MaxAge - animal.Age <= 2 ? new Color32(196, 98, 72, 255) : (Color?)null);
-            DetailRow(card, 170, "Phát triển", animal.GrowthDays + " / " + profile.GrowthDays + " ngày ăn");
+            DetailRow(card, 122, "Giai đoạn", animal.IsAdult() ? "Trưởng thành" : profile.YoungLabel);
+            DetailRow(card, 146, "Tuổi", animal.Age + " / " + animal.Definition.MaxAgeDays + " ngày",
+                animal.Definition.MaxAgeDays - animal.Age <= 2 ? new Color32(196, 98, 72, 255) : (Color?)null);
+            DetailRow(card, 170, "Phát triển", animal.GrowthProgress + " / " + animal.Definition.MaturityDays + " ngày ăn");
             if (profile.HasProduce)
             {
+                int progress = ((PeriodicProductAnimal)animal).ProductionProgress;
                 DetailRow(card, 194, profile.ProduceRowLabel,
-                    animal.Adult ? animal.ProduceDays + " / " + profile.ProduceCycleDays + " ngày ăn" : "Chưa đủ tuổi");
+                    animal.IsAdult() ? progress + " / " + animal.Definition.ProductionCycleDays + " ngày ăn" : "Chưa đủ tuổi");
             }
 
             FarmGuiTheme.Fill(new Rect(card.x + 10, card.y + 226, card.width - 20, 1),
                 new Color32(226, 206, 181, 255));
-            if (animal.Adult && FarmGuiTheme.ActionButton(new Rect(card.x + 10, card.y + 234,
+            if (animal.IsAdult() && FarmGuiTheme.ActionButton(new Rect(card.x + 10, card.y + 234,
                 card.width - 20, 30), profile.HarvestOneLabel, fontSize: 12))
-                HarvestSelected();
-            if (Time.unscaledTime < _noticeUntil)
-                FarmGuiTheme.Label(new Rect(card.x + 10, card.yMax - 36, card.width - 20, 26),
-                    "Đang phát triển", 11, false, TextAnchor.MiddleCenter, true);
+                HarvestSelected(animal.Id);
         }
 
         private static void DetailRow(Rect card, float y, string label, string value, Color? valueColor = null)
@@ -443,11 +416,10 @@ namespace SecondSpring.UnityGame
         public override void UpdateInput()
         {
             if (Mouse.current == null) return;
-            EnsurePreviewData();
             var mouse = Mouse.current;
             var viewport = ListViewport;
             var point = FarmGuiTheme.WindowPoint(mouse.position.ReadValue());
-            float contentHeight = _animals.Count * RowHeight;
+            float contentHeight = Animals.Count * RowHeight;
             float limit = Mathf.Max(0, contentHeight - viewport.height);
             float thumbHeight = ThumbHeight(viewport, contentHeight);
             float travel = viewport.height - thumbHeight;
@@ -478,7 +450,7 @@ namespace SecondSpring.UnityGame
                     if (!_dragging && !_draggingThumb && viewport.Contains(point))
                     {
                         int index = Mathf.FloorToInt((_pressPoint.y - viewport.y + _startScroll) / RowHeight);
-                        if (index >= 0 && index < _animals.Count) _selected = index;
+                    if (index >= 0 && index < Animals.Count) _selectedId = Animals[index].Id;
                     }
                     _pointerDown = _dragging = _draggingThumb = false;
                 }
@@ -488,7 +460,7 @@ namespace SecondSpring.UnityGame
             {
                 float ticks = mouse.scroll.ReadValue().y;
                 if (InputSystem.settings.scrollDeltaBehavior == InputSettings.ScrollDeltaBehavior.KeepPlatformSpecificInputRange
-                    && Application.platform is RuntimePlatform.WindowsEditor or RuntimePlatform.WindowsPlayer)
+                    && UnityEngine.Application.platform is RuntimePlatform.WindowsEditor or RuntimePlatform.WindowsPlayer)
                     ticks /= 120f;
                 _scrollTarget = Mathf.Clamp(_scrollTarget - ticks * 48f, 0, limit);
             }
@@ -498,6 +470,10 @@ namespace SecondSpring.UnityGame
 
         private void DrawIcon(Rect area, string name)
         {
+            if (_icons.Count == 0)
+                foreach (var icon in Resources.LoadAll<Sprite>("Market"))
+                    _icons[icon.name] = icon;
+
             if (string.IsNullOrEmpty(name) || !_icons.TryGetValue(name, out var sprite) || sprite == null) return;
             Rect source = sprite.rect;
             Texture2D texture = sprite.texture;
@@ -516,39 +492,78 @@ namespace SecondSpring.UnityGame
             GUI.DrawTextureWithTexCoords(destination, texture, uv, true);
         }
 
-        private bool HasAdult()
+        // Đánh số theo vị trí trong từng chuồng, vẫn dùng ID để chọn đúng cá thể.
+        private string DisplayName(int index) => Profile.NamePrefix + " " + (index + 1).ToString("00");
+
+        private int SelectedIndex()
         {
-            foreach (var animal in _animals)
-                if (animal.Adult) return true;
-            return false;
+            for (int i = 0; i < Animals.Count; i++)
+                if (Animals[i].Id == _selectedId) return i;
+            return -1;
         }
 
-        private void HarvestSelected()
+        private void SyncSelection()
         {
-            if (_selected < 0 || _selected >= _animals.Count || !_animals[_selected].Adult) return;
-            _animals.RemoveAt(_selected);
-            _previewHarvested += Profile.HarvestYield;
-            ResetAfterHarvest();
+            if (SelectedIndex() < 0) _selectedId = Animals.Count == 0 ? 0 : Animals[0].Id;
+            float limit = Mathf.Max(0, Animals.Count * RowHeight - ListViewport.height);
+            _scroll = Mathf.Clamp(_scroll, 0, limit);
+            _scrollTarget = Mathf.Clamp(_scrollTarget, 0, limit);
+        }
+
+        private bool HasAdult()
+        {
+            foreach (var animal in Animals)
+                if (animal.IsAdult()) return true;
+            return false;
+        }
+        private string FeedStatus()
+        {
+            if (Animals.Count == 0) return "Mua con giống tại chợ";
+            if (Pen.FedDay == FarmHud.Instance.Day) return "Đã cho ăn hôm nay";
+            if (!Farm.Service.NeedsFeed(Profile.Type)) return $"Cho ăn từ {Pen.Definition.FeedStartHour:00}:00";
+            int available = Farm.Store.Count(Pen.Definition.FeedItem);
+            return $"Cần {Pen.GetFeedRequired()} thức ăn, kho có {available}";
+        }
+
+        private void Feed()
+        {
+            if (!Farm.Service.NeedsFeed(Profile.Type)) Notify(FeedStatus());
+            else Notify(Farm.Service.FeedPen(Profile.Type) ? "Đã cho ăn" : "Không đủ thức ăn");
+        }
+
+        private void CollectProducts()
+        {
+            if (Pen.StoredProducts == 0)
+            {
+                Notify("Chưa có sản phẩm");
+                return;
+            }
+            int before = Pen.StoredProducts;
+            if (Pen.Definition.ProductItem != null)
+                Farm.Service.CollectProducts(Profile.Type, Pen.Definition.ProductItem);
+            int received = before - Pen.StoredProducts;
+            Notify(received > 0 ? $"Đã thu {received}, còn {Pen.StoredProducts}" : "Kho đã đầy");
+        }
+
+        private void HarvestSelected(int id)
+        {
+            bool success = Farm.Service.HarvestAnimal(Profile.Type, id);
+            Notify(success ? "Đã nhập thịt vào kho" : "Không đủ chỗ trong kho");
+            SyncSelection();
         }
 
         private void HarvestAll()
         {
-            int harvested = _animals.RemoveAll(animal => animal.Adult);
-            _previewHarvested += harvested * Profile.HarvestYield;
-            ResetAfterHarvest();
+            bool success = Farm.Service.HarvestAllAdults(Profile.Type);
+            Notify(success ? "Đã thu tất cả con trưởng thành" : "Không đủ chỗ trong kho");
+            SyncSelection();
         }
 
-        private void ResetAfterHarvest()
+        private void Notify(string message)
         {
-            _selected = Mathf.Clamp(_selected, 0, Mathf.Max(0, _animals.Count - 1));
-            float limit = Mathf.Max(0, _animals.Count * RowHeight - ListViewport.height);
-            _scroll = Mathf.Clamp(_scroll, 0, limit);
-            _scrollTarget = _scroll;
-            _scrollVelocity = 0;
-            _noticeUntil = 0;
+            _notice = message;
+            _noticeUntil = Time.unscaledTime + 2.5f;
         }
-
-        private void ShowUnavailable() => _noticeUntil = Time.unscaledTime + 2.5f;
 
         public override void OnMenuClosed()
         {

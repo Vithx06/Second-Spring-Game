@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SecondSpring.Infrastructure.Persistence;
 using UnityEngine;
 using Phase = SecondSpring.UnityGame.PlantPlotView.PlotPreview.Phase;
 
@@ -8,18 +9,26 @@ namespace SecondSpring.UnityGame
     {
         public readonly BoxCollider2D Collider;
         public readonly SpriteRenderer Soil, Crop;
-        public readonly PlotPreview Preview = new PlotPreview();
+        public PlotPreview Preview { get; set; } = new PlotPreview();
+        private readonly Sprite _untilled;
 
         public PlantPlotView(BoxCollider2D collider)
         {
             Collider = collider;
             Soil = collider.GetComponent<SpriteRenderer>();
+            _untilled = Soil.sprite;
             Crop = collider.transform.GetChild(0).GetComponent<SpriteRenderer>();
         }
 
         public void Refresh(IReadOnlyDictionary<string, Sprite> sprites)
         {
             var plot = Preview;
+            if (plot.State == Phase.Untilled)
+            {
+                Soil.sprite = _untilled;
+                Crop.enabled = false;
+                return;
+            }
             string soil = plot.State switch
             {
                 Phase.Tilling => "Soil_Tilling",
@@ -35,7 +44,7 @@ namespace SecondSpring.UnityGame
             Crop.sprite = sprites[plot.Plant.SpriteKey + stage];
         }
 
-        // Dữ liệu tạm của từng ô đất để xem trước giao diện. Các thao tác ở đây không làm thay đổi kho.
+        // Trạng thái ô đất hiện được lưu theo tên ô trong cảnh.
         internal sealed class PlotPreview
         {
             public enum Phase { Untilled, Tilling, Ready, Seedling, Growing, Regrowing, Ripe, Residue, Rotten }
@@ -78,6 +87,73 @@ namespace SecondSpring.UnityGame
             private float _duration;
             private float _nextStageFactor = 1;
             private bool _droughtLoss;
+
+            public FarmPlotSaveData Capture(string id) => new FarmPlotSaveData
+            {
+                Id = id, Phase = (int)State, Duration = _duration, HoursLeft = HoursLeft,
+                Crop = Plant == null ? null : new CropSaveData
+                {
+                    Species = Plant.SpriteKey, Waterings = Waterings, DryHours = DryHours,
+                    Fertilizer = (int)Fertilizer, NextStageFactor = _nextStageFactor,
+                    DroughtLoss = _droughtLoss, Yield = Yield
+                }
+            };
+
+            // Khôi phục trực tiếp sản lượng đã chốt. Gọi Begin sẽ làm tròn ngẫu nhiên lại.
+            public static PlotPreview Restore(FarmPlotSaveData data)
+            {
+                if (!System.Enum.IsDefined(typeof(Phase), data.Phase)
+                    || !(data.Duration >= 0 && data.Duration <= 120)
+                    || !(data.HoursLeft >= 0 && data.HoursLeft <= data.Duration)) return null;
+
+                var plot = new PlotPreview
+                {
+                    State = (Phase)data.Phase, HoursLeft = data.HoursLeft, _duration = data.Duration
+                };
+                var crop = data.Crop;
+                if (plot.State <= Phase.Ready)
+                {
+                    bool tilling = plot.State == Phase.Tilling;
+                    if (crop != null || data.Duration != (tilling ? 1 : 0) || (tilling && data.HoursLeft == 0))
+                        return null;
+                    return plot;
+                }
+
+                if (crop == null || !System.Enum.IsDefined(typeof(Boost), crop.Fertilizer)
+                    || crop.Waterings < 0 || crop.Waterings > 4 || !(crop.DryHours >= 0 && crop.DryHours < 24)
+                    || (crop.NextStageFactor != 1 && crop.NextStageFactor != .75f)) return null;
+
+                var plant = System.Array.Find(Seeds, p => p.SpriteKey == crop.Species);
+                if (plant == null || (plot.State == Phase.Regrowing && plant.RegrowthHours == 0)) return null;
+                float expectedDuration = plot.State switch
+                {
+                    Phase.Seedling => plant.StageHours,
+                    Phase.Growing => plant.StageHours * crop.NextStageFactor,
+                    Phase.Regrowing => plant.RegrowthHours,
+                    Phase.Ripe => 48,
+                    _ => 0
+                };
+                if (data.Duration != expectedDuration || (expectedDuration > 0 && data.HoursLeft == 0)
+                    || (crop.NextStageFactor != 1 && crop.Fertilizer != (int)Boost.Speed)
+                    || (!plot.Growing && (crop.Waterings != 0 || crop.DryHours != 0))) return null;
+
+                if (plot.State == Phase.Ripe)
+                {
+                    float amount = plant.BaseYield * (1 + (crop.Fertilizer == (int)Boost.Yield ? .5f : 0)
+                        - (crop.DroughtLoss ? .25f : 0));
+                    if (System.Math.Abs(crop.Yield - amount) > .5f) return null;
+                }
+                else if (crop.Yield != 0) return null;
+
+                plot.Plant = plant;
+                plot.Waterings = crop.Waterings;
+                plot.DryHours = crop.DryHours;
+                plot.Fertilizer = (Boost)crop.Fertilizer;
+                plot._nextStageFactor = crop.NextStageFactor;
+                plot._droughtLoss = crop.DroughtLoss;
+                plot.Yield = crop.Yield;
+                return plot;
+            }
 
             private void Begin(Phase state, float hours = 0)
             {

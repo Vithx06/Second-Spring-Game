@@ -8,6 +8,7 @@ namespace SecondSpring.UnityGame
     {
         [SerializeField] private BuildingView[] _targets = new BuildingView[0];
         [SerializeField] private PlantSystemView _plots;
+        internal PlantSystemView Plots => _plots;
         [SerializeField] private Texture2D _farmDay, _gate;
         [SerializeField] private Texture2D _grass, _rock, _mole, _hole;
         private FarmFlowView _flow;
@@ -58,6 +59,7 @@ namespace SecondSpring.UnityGame
                 _plots?.Close();
                 return;
             }
+            if (_plots != null && _plots.HandleDrag(mouse)) return;
             if (mouse == null || !mouse.leftButton.wasPressedThisFrame || _targets == null)
                 return;
 
@@ -116,8 +118,13 @@ namespace SecondSpring.UnityGame
             if (_flow.Draw()) return;
             if (_selected != null)
                 _selected.DrawWindow(Close);
-            else if (_plots != null)
-                _plots.DrawPanel();
+            else
+            {
+                foreach (var target in _targets)
+                    if (target is AnimalPenView pen && pen.isActiveAndEnabled && pen.Sprite != null)
+                        pen.DrawFeedReminder(_sceneCamera);
+                _plots?.DrawPanel();
+            }
         }
 
         [ContextMenu("Preview/Victory")]
