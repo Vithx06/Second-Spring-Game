@@ -7,17 +7,31 @@ namespace SecondSpring.UnityGame
     public sealed class BuildingMenuView : MonoBehaviour
     {
         [SerializeField] private BuildingView[] _targets = new BuildingView[0];
+        [SerializeField] private PlantSystemView _plots;
+        [SerializeField] private Texture2D _farmDay, _gate;
+        [SerializeField] private Texture2D _grass, _rock, _mole, _hole;
+        private FarmFlowView _flow;
         private Camera _sceneCamera;
         private BuildingView _selected;
 
         private void Awake()
         {
             _sceneCamera = GetComponent<Camera>();
+            _flow = new FarmFlowView(_sceneCamera, _farmDay, _gate, _grass, _rock, _mole, _hole);
         }
 
         private void Update()
         {
             var mouse = Mouse.current;
+            if (_flow.Tick())
+            {
+                if (_flow.IsModal)
+                {
+                    _plots?.Close();
+                    Close();
+                }
+                return;
+            }
             if (_selected != null)
             {
                 if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -39,6 +53,11 @@ namespace SecondSpring.UnityGame
                 return;
             }
 
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                _plots?.Close();
+                return;
+            }
             if (mouse == null || !mouse.leftButton.wasPressedThisFrame || _targets == null)
                 return;
 
@@ -46,6 +65,8 @@ namespace SecondSpring.UnityGame
             if (FarmHud.Instance != null && FarmHud.Instance.ContainsScreenPoint(pointer))
                 return;
             if (!_sceneCamera.pixelRect.Contains(pointer))
+                return;
+            if (_plots != null && _plots.HandlePress(_sceneCamera, pointer))
                 return;
 
             var ray = _sceneCamera.ScreenPointToRay(pointer);
@@ -92,9 +113,17 @@ namespace SecondSpring.UnityGame
 
         private void OnGUI()
         {
+            if (_flow.Draw()) return;
             if (_selected != null)
                 _selected.DrawWindow(Close);
+            else if (_plots != null)
+                _plots.DrawPanel();
         }
+
+        [ContextMenu("Preview/Victory")]
+        private void PreviewVictory() => _flow?.FinishFarm(true);
+        [ContextMenu("Preview/Defeat")]
+        private void PreviewDefeat() => _flow?.FinishFarm(false);
 
         private void Close()
         {
@@ -108,6 +137,7 @@ namespace SecondSpring.UnityGame
 
         private void OnDisable()
         {
+            if (_plots != null) _plots.Close();
             Close();
         }
     }
