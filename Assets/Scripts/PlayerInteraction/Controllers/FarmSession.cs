@@ -17,7 +17,8 @@ namespace SecondSpring.UnityGame
         public DailyOrderService Order { get; }
         public MainHouseFacade House { get; }
 
-        public FarmSession(GameClock clock, IFarmingQuery plots, int goal = WinConditionManager.DefaultGoal)
+        public FarmSession(GameClock clock, IFarmingQuery plots, int goal = WinConditionManager.DefaultGoal,
+            ISaveActions saves = null)
         {
             Clock = clock ?? throw new ArgumentNullException(nameof(clock));
             if (plots == null) throw new ArgumentNullException(nameof(plots));
@@ -27,7 +28,7 @@ namespace SecondSpring.UnityGame
             Minigames = new MinigameController(clock, Store);
             Conditions.Finished += Minigames.Manager.EndFarm;
             Order = new DailyOrderService(clock, Store);
-            House = new MainHouseFacade(plots, Animals.Registry, Store, clock, Conditions);
+            House = new MainHouseFacade(plots, Animals.Registry, Store, clock, Conditions, saves);
         }
 
         public void Dispose()

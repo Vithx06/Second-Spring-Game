@@ -14,15 +14,17 @@ namespace SecondSpring.Application.Services
         private readonly IBalanceSource _wallet;
         private readonly GameClock _clock;
         private readonly WinConditionManager _conditions;
+        private readonly ISaveActions _saves;
 
         public MainHouseFacade(IFarmingQuery plots, IAnimalQuery animals, IBalanceSource wallet,
-            GameClock clock, WinConditionManager conditions)
+            GameClock clock, WinConditionManager conditions, ISaveActions saves)
         {
             _plots = plots;
             _animals = animals;
             _wallet = wallet;
             _clock = clock;
             _conditions = conditions;
+            _saves = saves;
         }
 
         // Đọc lại số liệu khi vẽ vì nông trại vẫn hoạt động trong lúc mở nhà chính.
@@ -36,5 +38,9 @@ namespace SecondSpring.Application.Services
         }
 
         public bool SetSpeed(int multiplier) => !_clock.IsStopped && _clock.SetSpeed(multiplier);
+
+        public bool HasSave => _saves?.HasSave == true;
+        public SaveResult SaveGame(bool overwrite = false) => _saves?.SaveGame(overwrite) ?? SaveResult.Blocked;
+        public SaveResult LoadGame() => _saves?.LoadGame() ?? SaveResult.Blocked;
     }
 }

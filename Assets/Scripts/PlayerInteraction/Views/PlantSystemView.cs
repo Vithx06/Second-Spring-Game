@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using SecondSpring.Application.Interfaces;
+using SecondSpring.Infrastructure.Persistence;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static SecondSpring.UnityGame.FarmGuiTheme;
@@ -11,7 +12,7 @@ using Boost = SecondSpring.UnityGame.PlantPlotView.PlotPreview.Boost;
 namespace SecondSpring.UnityGame
 {
     // Nhóm ô đất quản lý các ô có thể nhấp và thành phần hiển thị cây trồng bên dưới mỗi ô.
-    public sealed class PlantSystemView : MonoBehaviour, IFarmingQuery
+    public sealed class PlantSystemView : MonoBehaviour, IFarmPlotStorage
     {
         [SerializeField] private Sprite[] _plotSprites;
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
@@ -43,6 +44,41 @@ namespace SecondSpring.UnityGame
         }
 
         public void Close() => _selected = null;
+
+        public FarmPlotSaveData[] CapturePlots() =>
+            _tiles.Select(tile => tile.Preview.Capture(tile.Soil.name)).ToArray();
+
+        public bool TryRestorePlots(FarmPlotSaveData[] plots)
+        {
+            if (plots == null || plots.Length != _tiles.Count) return false;
+            var states = new Dictionary<string, PlotPreview>();
+            foreach (var data in plots)
+            {
+                if (data == null || string.IsNullOrEmpty(data.Id) || states.ContainsKey(data.Id)) return false;
+                var preview = PlotPreview.Restore(data);
+                if (preview == null) return false;
+                states.Add(data.Id, preview);
+            }
+
+            if (_tiles.Any(tile => !states.ContainsKey(tile.Soil.name))) return false;
+            var original = _tiles.Select(tile => tile.Preview).ToArray();
+            try
+            {
+                foreach (var tile in _tiles)
+                {
+                    tile.Preview = states[tile.Soil.name];
+                    tile.Refresh(_sprites);
+                }
+                Close();
+                return true;
+            }
+            catch (KeyNotFoundException)
+            {
+                for (int i = 0; i < _tiles.Count; i++) _tiles[i].Preview = original[i];
+                foreach (var tile in _tiles) tile.Refresh(_sprites);
+                return false;
+            }
+        }
 
         // Thửa ruộng đầu tiên bắt đầu ở mốc 16% của vùng nhìn sau khi căn chỉnh máy quay.
         private const float Width = 196;
