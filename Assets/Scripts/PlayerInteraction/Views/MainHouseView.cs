@@ -8,6 +8,10 @@ namespace SecondSpring.UnityGame
         private enum SettingsPage { Guide, About }
         private static readonly string[] Pages = { "Tổng quan", "Lưu & tải", "Cài đặt" };
         private static readonly string[] SettingsPages = { "Hướng dẫn", "Giới thiệu" };
+        private static readonly (int Speed, string Label)[] TimeSpeeds =
+        {
+            (1, "×1"), (2, "×2"), (5, "×5")
+        };
         private Page _page;
         private SettingsPage _settingsPage;
         private float _noticeUntil;
@@ -51,6 +55,7 @@ namespace SecondSpring.UnityGame
 
         private void DrawOverview(Rect area)
         {
+            var hud = FarmHud.Instance;
             const float gap = 12;
             float leftWidth = 262;
             var goal = new Rect(area.x, area.y, leftWidth, 177);
@@ -65,33 +70,39 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Label(new Rect(goal.x + 16, goal.y + 47, goal.width - 32, 25),
                 "Số dư hiện tại", 12, false, TextAnchor.MiddleLeft, true);
             FarmGuiTheme.Label(new Rect(goal.x + 16, goal.y + 73, goal.width - 32, 32),
-                (FarmHud.Instance != null ? FarmHud.Instance.Balance.ToString("N0") : "—") + " / 100.000 $", 20, true);
+                (hud != null ? hud.Balance.ToString("N0") : "—") + " / 100.000 $", 20, true);
             FarmGuiTheme.Fill(new Rect(goal.x + 16, goal.y + 118, goal.width - 32, 8),
                 new Color32(227, 211, 188, 255), 4);
-            if (FarmHud.Instance != null)
+            if (hud != null)
                 FarmGuiTheme.Fill(new Rect(goal.x + 16, goal.y + 118,
-                    (goal.width - 32) * Mathf.Clamp01(FarmHud.Instance.Balance / 100000f), 8),
+                    (goal.width - 32) * Mathf.Clamp01(hud.Balance / 100000f), 8),
                     new Color32(156, 177, 107, 255), 4);
             FarmGuiTheme.Label(new Rect(goal.x + 16, goal.y + 137, goal.width - 32, 24),
-                "Còn lại: " + (FarmHud.Instance != null ? Mathf.Max(0, 366 - FarmHud.Instance.Day).ToString() : "—") + " / 365 ngày", 12, false, TextAnchor.MiddleLeft, true);
+                "Còn lại: " + (hud != null ? Mathf.Max(0, 366 - hud.Day).ToString() : "—") + " / 365 ngày", 12, false, TextAnchor.MiddleLeft, true);
 
             FarmGuiTheme.Label(new Rect(farm.x + 16, farm.y + 12, farm.width - 32, 26),
                 "Nông trại của bạn", 16, true);
             StatRow(new Rect(farm.x + 16, farm.y + 58, farm.width - 32, 30), "Cây trồng", "—");
             StatRow(new Rect(farm.x + 16, farm.y + 104, farm.width - 32, 30), "Vật nuôi", "—");
 
+            DrawTimeControls(time, hud);
+        }
+
+        private void DrawTimeControls(Rect time, FarmHud hud)
+        {
             FarmGuiTheme.Label(new Rect(time.x + 16, time.y + 12, 170, 25), "Thời gian", 16, true);
-            FarmGuiTheme.Label(new Rect(time.x + 16, time.y + 42, 240, 25), FarmHud.Instance != null ? FarmHud.Instance.TimeLabel : "Ngày — | —:—", 15, true);
+            FarmGuiTheme.Label(new Rect(time.x + 16, time.y + 42, 240, 25),
+                hud != null ? hud.TimeLabel : "Ngày — | —:—", 15, true);
             FarmGuiTheme.Label(new Rect(time.x + 285, time.y + 12, 135, 23), "Tốc độ", 12, true);
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < TimeSpeeds.Length; i++)
             {
-                string label = i == 0 ? "×1" : i == 1 ? "×2" : "×5";
-                float speed = i == 0 ? 1 : i == 1 ? 2 : 5;
-                if (FarmGuiTheme.ActionButton(new Rect(time.x + 285 + i * 68, time.y + 41, 58, 32), label, FarmHud.Instance != null && FarmHud.Instance.Speed == speed))
-                {
-                    if (FarmHud.Instance != null) FarmHud.Instance.SetSpeed(speed);
-                    else ShowUnavailable();
-                }
+                var option = TimeSpeeds[i];
+                var button = new Rect(time.x + 285 + i * 68, time.y + 41, 58, 32);
+                bool selected = hud != null && hud.Speed == option.Speed;
+                if (!FarmGuiTheme.ActionButton(button, option.Label, selected)) continue;
+
+                if (hud != null) hud.SetSpeed(option.Speed);
+                else ShowUnavailable();
             }
             DrawNotice(new Rect(time.x + 285, time.y + 76, time.width - 300, 20));
         }

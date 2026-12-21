@@ -2,22 +2,28 @@ using UnityEngine;
 
 namespace SecondSpring.UnityGame
 {
-    // Dùng chung trạng thái ban đầu trong khi chờ kết nối với mô hình ví tiền và đồng hồ.
     [DefaultExecutionOrder(-100)]
-    [RequireComponent(typeof(Camera))]
+    [RequireComponent(typeof(Camera), typeof(GameClockController))]
     public sealed class FarmHud : MonoBehaviour
     {
         public static FarmHud Instance { get; private set; }
+        // Số dư tạm thời trong khi chờ kết nối với ví tiền.
         public int Balance { get; private set; } = 1000;
-        public float Speed { get; private set; } = 1;
-        public float DeltaHours { get; private set; }
-        public bool Paused { get; set; } = true;
-        public int Day => Mathf.FloorToInt(_minutes / 1440f) + 1;
-        public int Hour => Mathf.FloorToInt(_minutes / 60f) % 24;
-        public int Minute => Mathf.FloorToInt(_minutes) % 60;
+
+        private GameClockController _clockController;
+        public int Speed => _clockController.Clock.SpeedMultiplier;
+        public float DeltaHours => _clockController.DeltaHours;
+        public bool Paused
+        {
+            get => _clockController.Paused;
+            set => _clockController.Paused = value;
+        }
+
+        public int Day => _clockController.Clock.Day;
+        public int Hour => _clockController.Clock.Hour;
+        public int Minute => _clockController.Clock.Minute;
         public int DisplayMinute => Minute / 10 * 10;
         public string TimeLabel => "Ngày " + Day + " | " + Hour.ToString("00") + ":" + DisplayMinute.ToString("00");
-        private float _minutes = 7 * 60;
         private Camera _camera;
         private Sprite _coin;
         private const float Margin = 12;
@@ -31,21 +37,19 @@ namespace SecondSpring.UnityGame
 
         private void Awake()
         {
+            // Bổ sung bộ điều khiển cho các cảnh đã có FarmHud từ trước.
+            if (!TryGetComponent(out _clockController))
+                _clockController = gameObject.AddComponent<GameClockController>();
+
             Instance = this;
             _camera = GetComponent<Camera>();
             _coin = Resources.Load<Sprite>("Market/GoldCoin");
         }
 
-        private void Update()
-        {
-            // Ở tốc độ ×1, một ngày trong trò chơi kéo dài 5 phút thực.
-            DeltaHours = Paused ? 0 : Time.deltaTime * Speed * 24f / 300f;
-            _minutes += DeltaHours * 60f;
-        }
-
         public void SetSpeed(float speed)
         {
-            if (speed == 1 || speed == 2 || speed == 5) Speed = speed;
+            if (speed == Mathf.Floor(speed))
+                _clockController.SetSpeed((int)speed);
         }
 
         public bool ContainsScreenPoint(Vector2 point)
