@@ -1,10 +1,13 @@
-using System;
 using System.Collections.Generic;
+using System.Linq;
+using System;
 using SecondSpring.Domain.Animals;
+using SecondSpring.Domain.Inventory;
+using SecondSpring.Domain.Trading;
 
 namespace SecondSpring.Infrastructure
 {
-    // Dùng chung danh mục hiện có của chợ để kiểm tra mã vật phẩm khi tải kho.
+    // Dữ liệu tên, biểu tượng và giá dùng để khởi tạo hai danh mục kho và chợ.
     public sealed class Product
     {
         public readonly int Category;
@@ -15,6 +18,8 @@ namespace SecondSpring.Infrastructure
         public int Capacity => Sell > 0 ? 100 : 50;
         public readonly AnimalType? Species;
 
+        public ItemDefinition Definition { get; }
+
         private Product(int category, string name, int buy, int sell, string icon, AnimalType? species = null)
         {
             Category = category;
@@ -23,6 +28,14 @@ namespace SecondSpring.Infrastructure
             Sell = sell;
             Icon = icon;
             Species = species;
+            if (species.HasValue) return;
+            var key = category == 0 ? icon.Substring(5) + "Seed" : category == 4 ? icon.Substring(8) : icon;
+            var kind = category switch
+            {
+                0 => ItemCategory.Seed, 2 => ItemCategory.AnimalFeed, 3 => ItemCategory.Fertilizer,
+                4 => ItemCategory.CropProduct, _ => ItemCategory.AnimalProduct
+            };
+            Definition = new ItemDefinition(Enum.Parse<ItemType>(key), name, kind);
         }
 
         private static readonly Product[] Catalog =
@@ -64,6 +77,12 @@ namespace SecondSpring.Infrastructure
         };
 
         public static IReadOnlyList<Product> All { get; } = Array.AsReadOnly(Catalog);
+        public static ShopCatalog Shop { get; } = new ShopCatalog(
+            Catalog.Where(p => !p.Species.HasValue).Select(p => new ShopOffer(p.Definition, p.Buy, p.Sell)).ToList(),
+            Catalog.Where(p => p.Species.HasValue).ToDictionary(p => p.Species.Value, p => p.Buy));
+
+        public static IItemCatalog Items { get; } = new ItemCatalog(Catalog.Where(p => p.Definition != null).Select(p => p.Definition));
+        public static Product Find(ItemType type) => Array.Find(Catalog, p => p.Definition?.Type == type);
         public static Product Find(string key) => Array.Find(Catalog, p => p.Icon == key);
     }
 }
