@@ -22,5 +22,6 @@ namespace SecondSpring.Infrastructure.Persistence
         public int Fertilizer;
         public float NextStageFactor;
         public int Yield;
+        internal CropSaveData Copy() => (CropSaveData)MemberwiseClone();
     }
 }
