@@ -1,9 +1,9 @@
-using SecondSpring.Infrastructure;
-using SecondSpring.Application.Services;
-using SecondSpring.Domain.Animals;
 using System.Collections.Generic;
-using UnityEngine;
+using SecondSpring.Application.Services;
+using SecondSpring.Domain.Trading;
+using SecondSpring.Infrastructure;
 using UnityEngine.InputSystem;
+using UnityEngine;
 
 namespace SecondSpring.UnityGame
 {
@@ -112,9 +112,10 @@ namespace SecondSpring.UnityGame
 
         private void DrawOrder(Rect area)
         {
-            var order = FarmHud.Instance.Session.Order;
-            var product = order.Item;
-            const int amount = DailyOrderService.Quantity;
+            var shop = FarmHud.Instance.Session.Shop;
+            var order = shop.GetDailyOrder();
+            var product = Product.Find(order.ItemType);
+            const int amount = DailyOrder.RequiredQuantity;
             var card = new Rect(area.center.x - 210, area.center.y - 106, 420, 212);
             FarmGuiTheme.Surface(card);
             FarmGuiTheme.Label(new Rect(card.x, card.y + 12, card.width, 32),
@@ -123,10 +124,10 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Label(new Rect(card.x + 164, card.y + 58, 220, 32),
                 product.Name + " × " + amount, 17, true);
             FarmGuiTheme.Label(new Rect(card.x + 164, card.y + 94, 220, 26),
-                "Tiền thưởng: " + order.Reward + " $", 15);
+                "Tiền thưởng: " + order.RewardAmount + " $", 15);
             if (FarmGuiTheme.ActionButton(new Rect(card.center.x - 90, card.yMax - 56, 180, 38),
-                order.Completed ? "Đã giao hôm nay" : Time.unscaledTime < _feedbackUntil ? "Chưa đủ hàng" : "Giao hàng",
-                true, enabled: !order.Completed, fontSize: 14) && !order.Deliver())
+                order.IsCompleted ? "Đã giao hôm nay" : Time.unscaledTime < _feedbackUntil ? "Chưa đủ hàng" : "Giao hàng",
+                true, enabled: !order.IsCompleted, fontSize: 14) && shop.CompleteDailyOrder() != TradeResult.Success)
                 _feedbackUntil = Time.unscaledTime + 1.5f;
         }
 
@@ -335,29 +336,19 @@ namespace SecondSpring.UnityGame
 
         private string Trade(Product item)
         {
-            var farm = FarmHud.Instance.Animals;
-            if (item.Species.HasValue && !Selling)
+            var shop = FarmHud.Instance.Session.Shop;
+            var result = item.Species.HasValue ? shop.BuyAnimal(item.Species.Value, _quantity)
+                : Selling ? shop.Sell(item.Definition.Type, _quantity) : shop.Buy(item.Definition.Type, _quantity);
+            return result switch
             {
-                return farm.Purchases.BuyAnimal(item.Species.Value, _quantity, item.Buy) switch
-                {
-                    AnimalPurchaseResult.Success => "Đã mua " + _quantity + " con",
-                    AnimalPurchaseResult.PenFull => "Không đủ chỗ",
-                    AnimalPurchaseResult.NotEnoughMoney => "Không đủ tiền",
-                    AnimalPurchaseResult.InvalidQuantity => "Sai số lượng",
-                    _ => "Không thể mua"
-                };
-            }
-
-            if (item.Buy > 0 && !Selling)
-            {
-                if (farm.Store.Balance < _quantity * item.Buy) return "Không đủ tiền";
-                return farm.Store.BuySupply(item, _quantity) ? "Đã mua" : "Kho không đủ chỗ";
-            }
-
-            if (item.Sell > 0 && Selling)
-                return farm.Store.SellProduct(item.Icon, _quantity, item.Sell) ? "Đã bán" : "Không đủ hàng";
-
-            return "Đang phát triển";
+                TradeResult.Success => Selling ? "Đã bán" : item.Species.HasValue ? "Đã mua " + _quantity + " con" : "Đã mua",
+                TradeResult.PenFull => "Không đủ chỗ",
+                TradeResult.InventoryFull => "Kho không đủ chỗ",
+                TradeResult.NotEnoughMoney => "Không đủ tiền",
+                TradeResult.NotEnoughItems => "Không đủ hàng",
+                TradeResult.InvalidQuantity => "Sai số lượng",
+                _ => "Không thể giao dịch"
+            };
         }
 
         private static void DrawStepperButton(Rect rect, string sign, bool enabled, Color outline, Color fill)
