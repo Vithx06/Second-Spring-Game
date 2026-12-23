@@ -6,34 +6,58 @@ namespace SecondSpring.UnityGame
     public sealed class FarmSceneCamera : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer _nightFarm;
-        [SerializeField] private SpriteRenderer _nightSky;
+
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        private static bool _windowInitialized;
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern System.IntPtr GetActiveWindow();
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool ShowWindow(System.IntPtr window, int command);
+
+        private System.Collections.IEnumerator Start()
+        {
+            // Chỉ phóng to khi mở ứng dụng, giữ lựa chọn của người chơi khi tải lại cảnh.
+            if (_windowInitialized || UnityEngine.Application.isBatchMode) yield break;
+            _windowInitialized = true;
+
+            // Bản cũ có thể đã lưu chế độ toàn màn hình trên máy người chơi.
+            if (Screen.fullScreenMode != FullScreenMode.Windowed)
+                Screen.SetResolution(1200, 675, FullScreenMode.Windowed);
+
+            // Chờ Unity áp dụng chế độ cửa sổ trước khi Windows phóng to.
+            yield return null;
+            while (Screen.fullScreenMode != FullScreenMode.Windowed || GetActiveWindow() == System.IntPtr.Zero)
+                yield return null;
+
+            const int SW_MAXIMIZE = 3;
+            ShowWindow(GetActiveWindow(), SW_MAXIMIZE);
+        }
+#endif
 
         private void OnEnable()
         {
             Fit();
-            if (UnityEngine.Application.IsPlaying(gameObject)) BindNightLayers();
+            if (UnityEngine.Application.IsPlaying(gameObject)) BindNightFarm();
         }
 
-        private void BindNightLayers()
+        private void BindNightFarm()
         {
-            if (_nightFarm != null && _nightSky != null) return;
+            if (_nightFarm != null) return;
 
             // Cảnh đã mở từ trước có thể chưa nhận liên kết mới trong Inspector.
             foreach (var root in gameObject.scene.GetRootGameObjects())
             {
                 foreach (var layer in root.GetComponentsInChildren<SpriteRenderer>(true))
                 {
-                    if (layer.sprite == null) continue;
-                    switch (layer.sprite.name)
-                    {
-                        case "Farm_Night": _nightFarm = layer; break;
-                        case "Horizon_Clear_Night": _nightSky = layer; break;
-                    }
+                    if (layer.sprite == null || layer.sprite.name != "Farm_Night") continue;
+                    _nightFarm = layer;
+                    return;
                 }
-                if (_nightFarm != null && _nightSky != null) return;
             }
 
-            Debug.LogError("Thiếu ảnh nông trại hoặc bầu trời ban đêm trong cảnh.", this);
+            Debug.LogError("Thiếu ảnh nông trại ban đêm trong cảnh.", this);
         }
 
         private void LateUpdate()
@@ -41,10 +65,9 @@ namespace SecondSpring.UnityGame
             Fit();
             if (!UnityEngine.Application.IsPlaying(gameObject) || FarmHud.Instance == null) return;
 
-            // Hai ảnh đêm nằm ngay trên ảnh ngày tương ứng trong cảnh.
+            // Bầu trời nằm trong ảnh nông trại.
             float night = 1f - (float)FarmHud.Instance.Session.Clock.Daylight;
             SetOpacity(_nightFarm, night);
-            SetOpacity(_nightSky, night);
         }
 
         private static void SetOpacity(SpriteRenderer layer, float opacity)
