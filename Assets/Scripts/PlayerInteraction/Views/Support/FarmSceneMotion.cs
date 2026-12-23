@@ -21,6 +21,7 @@ namespace SecondSpring.UnityGame
         private int _direction = 1;
         private float _waitTimer;
         private bool _isClone;
+        private float _cloudAlpha;
 
         private bool IsDrifting => Mathf.Abs(driftSpeed) > 0.0001f;
         private bool IsBird => IsDrifting && frames != null && frames.Length > 0;
@@ -28,6 +29,7 @@ namespace SecondSpring.UnityGame
         private void Awake()
         {
             _renderer = target != null ? target : GetComponent<SpriteRenderer>();
+            if (_renderer != null) _cloudAlpha = _renderer.color.a;
             _baseScale = transform.localScale;
             _baseY = transform.position.y;
             _baseSpeed = Mathf.Abs(driftSpeed);
@@ -37,10 +39,16 @@ namespace SecondSpring.UnityGame
         {
             if (!IsDrifting) return;
 
+            if (!IsBird)
+            {
+                InitializeOnScreen();
+                UpdateCloudOpacity();
+                return;
+            }
+
             if (!_isClone)
             {
-                int extraCount = IsBird ? 2 : 1;
-                for (int i = 0; i < extraCount; i++)
+                for (int i = 0; i < 2; i++)
                 {
                     var clone = Instantiate(this, transform.parent);
                     clone.name = name + " (" + (i + 2) + ")";
@@ -48,10 +56,20 @@ namespace SecondSpring.UnityGame
                 }
             }
 
-            if (_isClone || IsBird)
-                Respawn(initialStagger: true);
-            else
-                InitializeOnScreen();
+            Respawn(initialStagger: true);
+        }
+
+        private void UpdateCloudOpacity()
+        {
+            if (_renderer == null) return;
+
+            // Mặt trời và mặt trăng ở x = 635 px trên nền rộng 1672 px, 100 px/đơn vị.
+            const float skyLightX = -2.01f;
+            var bounds = _renderer.bounds;
+            float gap = Mathf.Abs(bounds.center.x - skyLightX) - bounds.extents.x;
+            var color = _renderer.color;
+            color.a = _cloudAlpha * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 1.2f, gap));
+            _renderer.color = color;
         }
 
         private void InitializeOnScreen()
@@ -74,10 +92,8 @@ namespace SecondSpring.UnityGame
             float startX = _direction > 0 ? -_horizontalBound : _horizontalBound;
             transform.position = new Vector3(startX, y, transform.position.z);
 
-            if (IsBird)
-                _waitTimer = initialStagger ? Random.Range(0.5f, 6.5f) : Random.Range(1.5f, 7.5f);
-            else
-                _waitTimer = initialStagger ? Random.Range(0f, 5f) : Random.Range(0.5f, 5.5f);
+            _waitTimer = initialStagger ? Random.Range(0.5f, 6.5f)
+                : IsBird ? Random.Range(1.5f, 7.5f) : Random.Range(0.5f, 5.5f);
 
             phase = Random.Range(0f, 4f);
             ApplyVisualVariation();
@@ -111,6 +127,7 @@ namespace SecondSpring.UnityGame
                     {
                         Respawn(initialStagger: false);
                     }
+                    if (!IsBird) UpdateCloudOpacity();
                 }
             }
 

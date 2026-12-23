@@ -4,52 +4,52 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 21300001
-    second: Seed_Rice
+    second: RiceSeed
   - first:
       213: 21300002
-    second: Seed_Corn
+    second: CornSeed
   - first:
       213: 21300003
-    second: Seed_Sugarcane
+    second: SugarcaneSeed
   - first:
       213: 21300004
-    second: Seed_Strawberry
+    second: StrawberrySeed
   - first:
       213: 21300005
-    second: Seed_Apple
+    second: AppleSeed
   - first:
       213: 21300006
-    second: Seed_Orange
+    second: OrangeSeed
   - first:
       213: 21300007
-    second: Seed_Rose
+    second: RoseSeed
   - first:
       213: 21300008
-    second: Seed_Orchid
+    second: OrchidSeed
   - first:
       213: 21300009
-    second: Product_Rice
+    second: Rice
   - first:
       213: 21300010
-    second: Product_Corn
+    second: Corn
   - first:
       213: 21300011
-    second: Product_Sugarcane
+    second: Sugarcane
   - first:
       213: 21300012
-    second: Product_Strawberry
+    second: Strawberry
   - first:
       213: 21300013
-    second: Product_Apple
+    second: Apple
   - first:
       213: 21300014
-    second: Product_Orange
+    second: Orange
   - first:
       213: 21300015
-    second: Product_Rose
+    second: Rose
   - first:
       213: 21300016
-    second: Product_Orchid
+    second: Orchid
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -160,7 +160,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Seed_Rice
+      name: RiceSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -182,7 +182,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Seed_Corn
+      name: CornSeed
       rect:
         serializedVersion: 2
         x: 314
@@ -204,7 +204,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Seed_Sugarcane
+      name: SugarcaneSeed
       rect:
         serializedVersion: 2
         x: 627
@@ -226,7 +226,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Seed_Strawberry
+      name: StrawberrySeed
       rect:
         serializedVersion: 2
         x: 940
@@ -248,7 +248,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Seed_Apple
+      name: AppleSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -270,7 +270,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Seed_Orange
+      name: OrangeSeed
       rect:
         serializedVersion: 2
         x: 314
@@ -292,7 +292,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Seed_Rose
+      name: RoseSeed
       rect:
         serializedVersion: 2
         x: 627
@@ -314,7 +314,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Seed_Orchid
+      name: OrchidSeed
       rect:
         serializedVersion: 2
         x: 940
@@ -336,7 +336,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Product_Rice
+      name: Rice
       rect:
         serializedVersion: 2
         x: 0
@@ -358,7 +358,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Product_Corn
+      name: Corn
       rect:
         serializedVersion: 2
         x: 314
@@ -380,7 +380,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Product_Sugarcane
+      name: Sugarcane
       rect:
         serializedVersion: 2
         x: 627
@@ -402,7 +402,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Product_Strawberry
+      name: Strawberry
       rect:
         serializedVersion: 2
         x: 940
@@ -424,7 +424,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Product_Apple
+      name: Apple
       rect:
         serializedVersion: 2
         x: 0
@@ -446,7 +446,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Product_Orange
+      name: Orange
       rect:
         serializedVersion: 2
         x: 314
@@ -468,7 +468,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Product_Rose
+      name: Rose
       rect:
         serializedVersion: 2
         x: 627
@@ -490,7 +490,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Product_Orchid
+      name: Orchid
       rect:
         serializedVersion: 2
         x: 940
@@ -525,22 +525,22 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Product_Apple: 21300013
-      Product_Corn: 21300010
-      Product_Orange: 21300014
-      Product_Orchid: 21300016
-      Product_Rice: 21300009
-      Product_Rose: 21300015
-      Product_Strawberry: 21300012
-      Product_Sugarcane: 21300011
-      Seed_Apple: 21300005
-      Seed_Corn: 21300002
-      Seed_Orange: 21300006
-      Seed_Orchid: 21300008
-      Seed_Rice: 21300001
-      Seed_Rose: 21300007
-      Seed_Strawberry: 21300004
-      Seed_Sugarcane: 21300003
+      Apple: 21300013
+      AppleSeed: 21300005
+      Corn: 21300010
+      CornSeed: 21300002
+      Orange: 21300014
+      OrangeSeed: 21300006
+      Orchid: 21300016
+      OrchidSeed: 21300008
+      Rice: 21300009
+      RiceSeed: 21300001
+      Rose: 21300015
+      RoseSeed: 21300007
+      Strawberry: 21300012
+      StrawberrySeed: 21300004
+      Sugarcane: 21300011
+      SugarcaneSeed: 21300003
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,4 +1,5 @@
-using SecondSpring.Application.Interfaces;
+using SecondSpring.Domain.Inventory;
+using SecondSpring.Application.Data;
 using SecondSpring.Domain.MainHouse;
 using SecondSpring.Domain.Minigames;
 using UnityEngine.InputSystem;
@@ -13,14 +14,19 @@ namespace SecondSpring.UnityGame
         private enum Page { Home, Farm, Round, Result, End }
         private Page _page;
         private readonly Camera _camera;
-        private readonly Texture2D _farmDay, _gate;
+        private readonly Texture2D _homeBackground, _homeButtons;
         private readonly MinigameView _minigame;
         private bool _won;
         private Vector2 _pointer;
         private static MinigameController Games => FarmHud.Instance.Minigames;
         private string _loadError;
-        private static readonly Rect Continue = new Rect(517, 490, 246, 48);
-        private static readonly Rect Start = new Rect(517, 400, 246, 66);
+        private bool? _hasSave;
+        private bool CanContinue => _hasSave ??= FarmHud.Instance.Session.House.HasSaveGame();
+        private static readonly Rect Continue = new Rect(408, 356, 464, 78);
+        private static readonly Rect Start = new Rect(408, 454, 464, 78);
+        // Hai hàng của HomeButtons.png, tính theo tọa độ UV từ góc dưới trái.
+        private static readonly Rect ContinueUv = new Rect(64f / 1774, 495f / 887, 1646f / 1774, 275f / 887);
+        private static readonly Rect StartUv = new Rect(64f / 1774, 106f / 887, 1646f / 1774, 275f / 887);
         private static readonly Rect Accept = new Rect(984, 150, 130, 40);
         private static readonly Rect Reject = new Rect(1124, 150, 118, 40);
         private static readonly Rect Back = new Rect(491, 443, 298, 50);
@@ -29,17 +35,18 @@ namespace SecondSpring.UnityGame
                                   - new Vector2(640, 360) * Scale;
         public bool IsModal => _page != Page.Farm;
 
-        public FarmFlowView(Camera camera, Texture2D farmDay, Texture2D gate,
+        public FarmFlowView(Camera camera, Texture2D homeBackground, Texture2D homeButtons,
             Texture2D grass, Texture2D rock, Texture2D mole, Texture2D hole)
         {
             _camera = camera;
-            _farmDay = farmDay;
-            _gate = gate;
+            _homeBackground = homeBackground;
+            _homeButtons = homeButtons;
             _minigame = new MinigameView(grass, rock, mole, hole);
         }
 
         public void FinishFarm(bool won)
         {
+            if (_page == Page.Round) _minigame.EndRound();
             _won = won;
             _page = Page.End;
             Games.Manager.EndFarm();
@@ -62,19 +69,20 @@ namespace SecondSpring.UnityGame
             switch (_page)
             {
                 case Page.Home:
-                    if (click && Continue.Contains(_pointer) && hud.Session.House.HasSaveGame())
+                    bool enter = Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame;
+                    if ((click || enter) && Continue.Contains(_pointer) && CanContinue)
                     {
                         var result = hud.LoadGame();
                         if (result != SaveResult.Success)
                         {
+                            if (result == SaveResult.Missing) _hasSave = false;
                             _loadError = MainHouseView.StorageMessage(result);
                             break;
                         }
                         hud.Paused = false;
                         _page = Page.Farm;
                     }
-                    else if ((click && Start.Contains(_pointer)) ||
-                        (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame))
+                    else if ((click && Start.Contains(_pointer)) || enter)
                     {
                         hud.Paused = false;
                         _page = Page.Farm;
@@ -83,20 +91,31 @@ namespace SecondSpring.UnityGame
                 case Page.Farm:
                     if (!Games.Manager.CurrentInvitation.HasValue || !click
                         || !new Rect(966, 65, 294, 142).Contains(_pointer)) return false;
-                    if (Accept.Contains(_pointer) && Games.AcceptInvitation()) _page = Page.Round;
+                    if (Accept.Contains(_pointer) && Games.AcceptInvitation())
+                    {
+                        _minigame.BeginRound(Games.Manager.ActiveMinigame);
+                        _page = Page.Round;
+                    }
                     else if (Reject.Contains(_pointer)) Games.Manager.DeclineInvitation();
                     break;
                 case Page.Round:
-                    if (esc || click && _minigame.IsQuitButtonAt(_pointer))
+                    if (Games.Manager.ActiveMinigame != null)
                     {
-                        Games.Manager.CancelActiveGame();
-                        ReturnFromRound();
-                        break;
+                        if (esc || click && _minigame.IsQuitButtonAt(_pointer))
+                            Games.Manager.CancelActiveGame();
+                        else
+                        {
+                            var position = _minigame.BoardPosition(_pointer);
+                            Games.Step(Time.unscaledDeltaTime, position.x, position.y, click);
+                        }
                     }
-                    var position = _minigame.BoardPosition(_pointer);
-                    Games.Step(Time.unscaledDeltaTime, position.x, position.y, click);
-                    if (Games.Manager.ActiveMinigame == null)
+                    // Hiển thị hết hiệu ứng ô cuối trước khi mở kết quả. Dừng lượt thì thoát ngay.
+                    if (Games.Manager.ActiveMinigame == null &&
+                        (Games.Manager.LastResult == null || !_minigame.ShowingEffect))
+                    {
+                        _minigame.EndRound();
                         _page = Games.Manager.LastResult == null ? Page.Farm : Page.Result;
+                    }
                     break;
                 case Page.Result:
                     if (esc || click && Back.Contains(_pointer)) ReturnFromRound();
@@ -113,27 +132,35 @@ namespace SecondSpring.UnityGame
 
         private void DrawHome()
         {
-            GUI.DrawTexture(new Rect(-1, -1, 1282, 722), _farmDay, ScaleMode.ScaleAndCrop);
-            Fill(new Rect(-1, -1, 1282, 722), new Color(.05f, .13f, .06f, .22f));
-            GUI.DrawTexture(new Rect(210, 100, 860, 485), _gate, ScaleMode.ScaleToFit);
+            GUI.DrawTexture(new Rect(-1, -1, 1282, 722), _homeBackground, ScaleMode.ScaleAndCrop);
+            DrawHomeButton(Continue, ContinueUv, "Tiếp tục ván đã lưu trước", new Color32(33, 73, 40, 255), CanContinue);
+            DrawHomeButton(Start, StartUv, "Chơi ván mới", new Color32(103, 46, 19, 255), true);
 
-            bool hover = Start.Contains(_pointer);
-            float y = Start.y - (hover ? 3 : 0);
-            Fill(new Rect(Start.x, Start.y + 5, Start.width, Start.height), Ink, 16);
-            Fill(new Rect(Start.x, y, Start.width, Start.height), Ink, 16);
-            Fill(new Rect(Start.x + 3, y + 3, Start.width - 6, Start.height - 6), new Color32(255, 206, 91, 255), 13);
-            Fill(new Rect(Start.x + 6, y + 6, Start.width - 12, Start.height - 12),
-                hover ? new Color32(68, 140, 52, 255) : Leaf, 10);
-            DrawFlowText(Start.x, y + 11, Start.width, "Bắt đầu ván mới", 24, Cream);
-            if (FarmHud.Instance.Session.House.HasSaveGame())
-                DrawButton(_pointer, Continue, "Tiếp tục ván đã lưu");
             if (!string.IsNullOrEmpty(_loadError))
             {
-                Fill(new Rect(420, 546, 440, 42), Ink, 10);
-                DrawFlowText(420, 548, 440, _loadError, 16, Cream);
+                var notice = new Rect(431, 570, 418, 44);
+                Fill(notice, Red, 18);
+                ColoredLabel(notice, _loadError, Cream, 18, true, TextAnchor.MiddleCenter);
             }
-            Fill(new Rect(439, 598, 402, 50), new Color32(53, 36, 20, 235), 13);
-            DrawFlowText(439, 605, 402, "Tích lũy 100.000 $ trong 365 ngày", 19, Cream);
+        }
+
+        private void DrawHomeButton(Rect rect, Rect uv, string label, Color text, bool enabled)
+        {
+            if (enabled && rect.Contains(_pointer))
+            {
+                rect.xMin -= 6;
+                rect.xMax += 6;
+                rect.y -= 4;
+                rect.height += 2;
+            }
+            GUI.DrawTextureWithTexCoords(rect, _homeButtons, uv);
+            if (enabled)
+                ColoredLabel(rect, label, text, 26, true, TextAnchor.MiddleCenter);
+            else
+            {
+                DrawFlowText(rect.x, rect.y + 9, rect.width, label, 22, new Color32(73, 93, 62, 255));
+                DrawFlowText(rect.x, rect.y + 36, rect.width, "Chưa có bản lưu", 15, text, false);
+            }
         }
 
         public bool Draw()
@@ -160,8 +187,7 @@ namespace SecondSpring.UnityGame
                         DrawButton(_pointer, Reject, "Từ chối");
                         break;
                     case Page.Round:
-                        if (Games.Manager.ActiveMinigame != null)
-                            _minigame.Draw(_pointer, Games.Manager.ActiveMinigame);
+                        _minigame.Draw(_pointer);
                         break;
                     case Page.Result:
                         var result = Games.Manager.LastResult;
@@ -187,17 +213,17 @@ namespace SecondSpring.UnityGame
             var item = result.RewardItem.Value;
             string name = item switch
             {
-                MinigameReward.PoultryFeed => "thức ăn gia cầm",
-                MinigameReward.LivestockFeed => "thức ăn gia súc",
-                MinigameReward.FishFeed => "thức ăn cá",
-                MinigameReward.FertilizerYield => "phân tăng năng suất",
-                MinigameReward.FertilizerSpeed => "phân chín nhanh",
+                ItemType.PoultryFeed => "thức ăn gia cầm",
+                ItemType.LivestockFeed => "thức ăn gia súc",
+                ItemType.FishFeed => "thức ăn cá",
+                ItemType.FertilizerYield => "phân tăng năng suất",
+                ItemType.FertilizerSpeed => "phân chín nhanh",
                 _ => throw new System.ArgumentOutOfRangeException(nameof(item))
             };
             string reward = $"Thưởng {result.RewardQuantity} {name}";
             return Games.Manager.PendingRewards.ContainsKey(item)
-                ? reward + " · Nhận phần dư tại kho"
-                : reward + " · Đã vào kho";
+                ? reward + " - Nhận phần dư tại kho"
+                : reward + " - Đã vào kho";
         }
 
         private void Result(bool win, string title, string detail, string reward, string button)

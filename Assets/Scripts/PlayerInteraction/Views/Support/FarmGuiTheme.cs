@@ -251,9 +251,9 @@ namespace SecondSpring.UnityGame
         private static float GetScale()
         {
             float top = FarmHud.Instance != null ? FarmHud.Instance.BottomInset : 0;
-            float originalScale = Mathf.Min(1.25f, Mathf.Min(Mathf.Max(1, Screen.width) / 800f,
-                Mathf.Max(1, Screen.height) / 540f));
-            return Mathf.Min(originalScale, Mathf.Max(1, Screen.height - 2 * top) / PanelHeight);
+            // Giữ khung ở giữa và chừa khoảng trống cho thanh tiền, thời gian và viền màn hình.
+            float availableHeight = Mathf.Max(1, Screen.height - 2 * top);
+            return Mathf.Min(Mathf.Max(1, Screen.width) / 800f, availableHeight / PanelHeight);
         }
 
         private static Rect GetPanelRect(float scale)

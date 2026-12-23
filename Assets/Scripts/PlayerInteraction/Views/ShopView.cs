@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using SecondSpring.Application.Services;
 using SecondSpring.Domain.Trading;
-using SecondSpring.Infrastructure;
+using SecondSpring.Domain.Animals;
+using SecondSpring.Domain.Inventory;
 using UnityEngine.InputSystem;
 using UnityEngine;
 
@@ -24,11 +25,49 @@ namespace SecondSpring.UnityGame
         private static readonly string[] Categories =
             { "Giống cây", "Con giống", "Thức ăn", "Phân bón", "Nông sản", "Chăn nuôi" };
 
-        private static IReadOnlyList<Product> Catalog => Product.All;
+        private readonly struct ShopRow
+        {
+            public readonly ItemDefinition Definition;
+            public readonly AnimalType? Species;
+            public readonly int Category;
+            public readonly string Name;
+            public readonly string Icon;
+            public readonly int Price;
+
+            public ShopRow(ShopOffer offer, bool selling)
+            {
+                Definition = offer.Item;
+                Species = null;
+                Category = Definition.Category == ItemCategory.Seed ? 0 : (int)Definition.Category + 1;
+                Name = Definition.Name;
+                Icon = Definition.Type.ToString();
+                Price = selling ? offer.SellPrice : offer.BuyPrice;
+            }
+
+            public ShopRow(AnimalType species, int price)
+            {
+                Definition = null;
+                Species = species;
+                Category = 1;
+                Name = species switch
+                {
+                    AnimalType.Chicken => "Gà con",
+                    AnimalType.Duck => "Vịt con",
+                    AnimalType.Cow => "Bê",
+                    AnimalType.Pig => "Lợn con",
+                    AnimalType.Fish => "Cá giống",
+                    _ => throw new System.ArgumentOutOfRangeException(nameof(species))
+                };
+                Icon = species + "_Young";
+                Price = price;
+            }
+        }
+
+        private ShopFacade _shop;
 
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
         private Sprite _coin;
-        private readonly List<Product> _visible = new List<Product>();
+        private readonly List<ShopRow> _visible = new List<ShopRow>();
         private enum Tab { Buy, Sell, Orders }
         private static readonly string[] Tabs = { "Mua", "Bán", "Đơn hàng" };
         private Tab _tab;
@@ -59,20 +98,11 @@ namespace SecondSpring.UnityGame
         private float _cachedNameWidth = -1;
         private int _galleryNameSize = 12;
 
-        protected override void Awake()
-        {
-            base.Awake();
-            Rebuild();
-        }
-
         private void LoadIcons()
         {
-            foreach (var icon in Resources.LoadAll<Sprite>("Market"))
+            foreach (var icon in Resources.LoadAll<Sprite>("Items"))
                 _sprites[icon.name] = icon;
             _sprites.TryGetValue("GoldCoin", out _coin);
-            foreach (var item in Catalog)
-                if (!_sprites.ContainsKey(item.Icon))
-                    Debug.LogError($"Missing market sprite: {item.Icon}", this);
         }
 
         protected override void DrawHeader(Rect area)
@@ -98,6 +128,7 @@ namespace SecondSpring.UnityGame
         protected override void DrawContent(Rect area)
         {
             if (_sprites.Count == 0) LoadIcons();
+            if (_shop != FarmHud.Instance.Session.Shop) Rebuild();
             if (_tab == Tab.Orders)
             {
                 DrawOrder(area);
@@ -112,19 +143,25 @@ namespace SecondSpring.UnityGame
 
         private void DrawOrder(Rect area)
         {
-            var shop = FarmHud.Instance.Session.Shop;
+            var session = FarmHud.Instance.Session;
+            var shop = session.Shop;
             var order = shop.GetDailyOrder();
-            var product = Product.Find(order.ItemType);
+            var product = new ShopRow(shop.FindOffer(order.ItemType), true);
             const int amount = DailyOrder.RequiredQuantity;
+            int owned = session.Inventory.GetQuantity(order.ItemType);
             var card = new Rect(area.center.x - 210, area.center.y - 106, 420, 212);
             FarmGuiTheme.Surface(card);
             FarmGuiTheme.Label(new Rect(card.x, card.y + 12, card.width, 32),
                 "Đơn hàng hôm nay", 18, true, TextAnchor.MiddleCenter);
             DrawIcon(new Rect(card.x + 54, card.y + 53, 82, 82), product);
-            FarmGuiTheme.Label(new Rect(card.x + 164, card.y + 58, 220, 32),
+            FarmGuiTheme.Label(new Rect(card.x + 164, card.y + 54, 220, 28),
                 product.Name + " × " + amount, 17, true);
-            FarmGuiTheme.Label(new Rect(card.x + 164, card.y + 94, 220, 26),
+            FarmGuiTheme.Label(new Rect(card.x + 164, card.y + 84, 220, 24),
                 "Tiền thưởng: " + order.RewardAmount + " $", 15);
+            FarmGuiTheme.ColoredLabel(new Rect(card.x + 164, card.y + 110, 220, 20),
+                "Trong kho: " + owned + " / " + amount,
+                owned >= amount ? new Color32(84, 134, 44, 255) : new Color32(150, 129, 107, 255),
+                12, owned >= amount);
             if (FarmGuiTheme.ActionButton(new Rect(card.center.x - 90, card.yMax - 56, 180, 38),
                 order.IsCompleted ? "Đã giao hôm nay" : Time.unscaledTime < _feedbackUntil ? "Chưa đủ hàng" : "Giao hàng",
                 true, enabled: !order.IsCompleted, fontSize: 14) && shop.CompleteDailyOrder() != TradeResult.Success)
@@ -166,8 +203,8 @@ namespace SecondSpring.UnityGame
             if (!Mathf.Approximately(_cachedNameWidth, textWidth))
             {
                 _cachedNameWidth = textWidth;
-                var names = new List<string>(Catalog.Count);
-                foreach (var product in Catalog)
+                var names = new List<string>(_visible.Count);
+                foreach (var product in _visible)
                     names.Add(product.Name);
                 _galleryNameSize = FarmGuiTheme.FitSingleLineSize(names, textWidth, maxSize: 14, minSize: 9, bold: true);
             }
@@ -180,20 +217,45 @@ namespace SecondSpring.UnityGame
                     float y = i / 2 * RowHeight - _scroll;
                     if (y >= area.height || y + RowHeight <= 0) continue;
                     var card = new Rect(i % 2 * (cardWidth + 8), y, cardWidth, RowHeight - 8);
-                    Product item = _visible[i];
+                    ShopRow item = _visible[i];
                     FarmGuiTheme.Surface(card, _selected == i);
                     DrawIcon(new Rect(card.x + 8, y + 13, 42, 42), item);
                     float textX = card.x + 56;
                     FarmGuiTheme.SingleLineFixedLabel(new Rect(textX, y + 13, textWidth, 24),
                         item.Name, _galleryNameSize, bold: true);
-                    FarmGuiTheme.Label(new Rect(textX, y + 37, textWidth, 18),
-                        Price(item) + " $", 13);
+                    FarmGuiTheme.Label(new Rect(textX, y + 37, textWidth - 36, 18),
+                        item.Price + " $", 13);
+                    int owned = OwnedCount(item);
+                    var badge = new Rect(card.xMax - 40, y + 38, 34, 16);
+                    if (owned > 0)
+                    {
+                        FarmGuiTheme.Fill(badge, new Color32(209, 185, 152, 255), 8);
+                        FarmGuiTheme.Fill(new Rect(badge.x + 1, badge.y + 1, badge.width - 2, badge.height - 2),
+                            new Color32(240, 226, 203, 255), 7);
+                        FarmGuiTheme.ColoredLabel(badge, "x" + owned,
+                            new Color32(126, 88, 54, 255), 10, true, TextAnchor.MiddleCenter);
+                    }
+                    else
+                    {
+                        FarmGuiTheme.ColoredLabel(badge, "x0",
+                            new Color32(174, 156, 136, 255), 10, false, TextAnchor.MiddleRight);
+                    }
                 }
             }
             finally
             {
                 GUI.EndGroup();
             }
+        }
+
+        private static int OwnedCount(ShopRow item)
+        {
+            var session = FarmHud.Instance.Session;
+            if (item.Definition != null)
+                return session.Inventory.GetQuantity(item.Definition.Type);
+            return item.Species.HasValue
+                ? session.Pens.GetOwnedCount(item.Species.Value)
+                : 0;
         }
 
         public override void UpdateInput()
@@ -280,43 +342,53 @@ namespace SecondSpring.UnityGame
         {
             FarmGuiTheme.Surface(area);
             if (_visible.Count == 0) return;
-            Product item = _visible[_selected];
+            ShopRow item = _visible[_selected];
             float x = area.x + 12;
             float width = area.width - 24;
-            DrawIcon(new Rect(area.center.x - 43, area.y + 10, 86, 86), item);
-            FarmGuiTheme.Label(new Rect(x, area.y + 98, width, 32), item.Name, 15, true, TextAnchor.MiddleCenter);
-            FarmGuiTheme.Label(new Rect(x, area.y + 130, width, 21), Price(item) + " $", 13,
+            DrawIcon(new Rect(area.center.x - 38, area.y + 8, 76, 76), item);
+            FarmGuiTheme.Label(new Rect(x, area.y + 88, width, 26), item.Name, 15, true, TextAnchor.MiddleCenter);
+            FarmGuiTheme.Label(new Rect(x, area.y + 114, width, 20), item.Price + " $", 13,
                 false, TextAnchor.MiddleCenter);
 
             Color outline = new Color32(201, 155, 103, 255);
             Color pale = new Color32(255, 249, 237, 255);
             Color buttonFill = new Color32(252, 229, 190, 255);
-            FarmGuiTheme.Fill(new Rect(x, area.y + 157, width, 1), new Color32(223, 204, 177, 255));
-            float quantityY = area.y + 168;
+            FarmGuiTheme.Fill(new Rect(x, area.y + 139, width, 1), new Color32(223, 204, 177, 255));
+            float quantityY = area.y + 148;
             const float stepWidth = 26;
             float stepperWidth = 78;
-            var stepper = new Rect(area.xMax - 12 - stepperWidth, quantityY, stepperWidth, 30);
-            FarmGuiTheme.Label(new Rect(x, quantityY, width - stepperWidth - 4, 30),
+            var stepper = new Rect(area.xMax - 12 - stepperWidth, quantityY, stepperWidth, 28);
+            FarmGuiTheme.Label(new Rect(x, quantityY, width - stepperWidth - 4, 28),
                 "Số lượng", 12, true);
             FarmGuiTheme.Fill(stepper, outline, 8);
-            FarmGuiTheme.Fill(new Rect(stepper.x + 1, stepper.y + 1, stepper.width - 2, 28), pale, 7);
-            var minus = new Rect(stepper.x, stepper.y, stepWidth, 30);
-            var plus = new Rect(stepper.xMax - stepWidth, stepper.y, stepWidth, 30);
+            FarmGuiTheme.Fill(new Rect(stepper.x + 1, stepper.y + 1, stepper.width - 2, 26), pale, 7);
+            var minus = new Rect(stepper.x, stepper.y, stepWidth, 28);
+            var plus = new Rect(stepper.xMax - stepWidth, stepper.y, stepWidth, 28);
             DrawStepperButton(minus, "−", _quantity > 1, outline, buttonFill);
             DrawStepperButton(plus, "+", _quantity < 99, outline, buttonFill);
             if (_quantity > 1 && FarmGuiTheme.Pressed(minus))
                 _quantity--;
-            FarmGuiTheme.Label(new Rect(minus.xMax, quantityY, stepperWidth - 2 * stepWidth, 30), _quantity.ToString(),
+            FarmGuiTheme.Label(new Rect(minus.xMax, quantityY, stepperWidth - 2 * stepWidth, 28), _quantity.ToString(),
                 14, true, TextAnchor.MiddleCenter);
             if (_quantity < 99 && FarmGuiTheme.Pressed(plus))
                 _quantity++;
 
-            float totalY = area.y + 208;
+            float quickY = area.y + 182;
+            const float quickGap = 6;
+            float quickWidth = (width - quickGap) / 2;
+            var minus10 = new Rect(x, quickY, quickWidth, 24);
+            var plus10 = new Rect(x + quickWidth + quickGap, quickY, quickWidth, 24);
+            if (DrawQuickStepButton(minus10, "−10", _quantity > 1, outline, buttonFill))
+                _quantity = Mathf.Max(1, _quantity - 10);
+            if (DrawQuickStepButton(plus10, "+10", _quantity < 99, outline, buttonFill))
+                _quantity = Mathf.Min(99, _quantity + 10);
+
+            float totalY = area.y + 218;
             FarmGuiTheme.Label(new Rect(x, totalY, 56, 28), "Tổng tiền", 11, true);
             if (_coin != null)
                 GUI.DrawTexture(new Rect(area.xMax - 98, totalY + 1, 26, 26), _coin.texture, ScaleMode.ScaleToFit, true);
             FarmGuiTheme.ColoredLabel(new Rect(area.xMax - 74, totalY, 62, 28),
-                (Price(item) * _quantity).ToString("N0") + " $", new Color32(179, 90, 21, 255),
+                (item.Price * _quantity).ToString("N0") + " $", new Color32(179, 90, 21, 255),
                 14, true, TextAnchor.MiddleRight);
             var action = new Rect(x, area.yMax - 49, width, 36);
             FarmGuiTheme.Fill(action, new Color32(77, 122, 39, 255), 10);
@@ -334,7 +406,7 @@ namespace SecondSpring.UnityGame
             }
         }
 
-        private string Trade(Product item)
+        private string Trade(ShopRow item)
         {
             var shop = FarmHud.Instance.Session.Shop;
             var result = item.Species.HasValue ? shop.BuyAnimal(item.Species.Value, _quantity)
@@ -358,6 +430,17 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Label(rect, sign, 18, true, TextAnchor.MiddleCenter, !enabled);
         }
 
+        private static bool DrawQuickStepButton(Rect rect, string text, bool enabled, Color outline, Color fill)
+        {
+            var mouse = Mouse.current;
+            bool hover = enabled && mouse != null && rect.Contains(FarmGuiTheme.WindowPoint(mouse.position.ReadValue()));
+            FarmGuiTheme.Fill(rect, outline, 7);
+            FarmGuiTheme.Fill(new Rect(rect.x + 1, rect.y + 1, rect.width - 2, rect.height - 2),
+                !enabled ? new Color32(239, 225, 205, 255) : hover ? new Color32(246, 217, 171, 255) : fill, 6);
+            FarmGuiTheme.Label(rect, text, 11, true, TextAnchor.MiddleCenter, !enabled);
+            return enabled && FarmGuiTheme.Pressed(rect);
+        }
+
         private static void DrawCart(Rect rect)
         {
             Color white = new Color32(255, 255, 244, 255);
@@ -370,7 +453,7 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Fill(new Rect(rect.x + 14, rect.y + 14, 3, 3), white, 1.5f);
         }
 
-        private void DrawIcon(Rect area, Product item)
+        private void DrawIcon(Rect area, ShopRow item)
         {
             if (!_sprites.TryGetValue(item.Icon, out var sprite))
             {
@@ -395,17 +478,28 @@ namespace SecondSpring.UnityGame
             GUI.DrawTextureWithTexCoords(destination, texture, uv, true);
         }
 
-        private int Price(Product item)
-        {
-            return Selling ? item.Sell : item.Buy;
-        }
-
         private void Rebuild()
         {
+            _shop = FarmHud.Instance.Session.Shop;
             _visible.Clear();
-            foreach (var item in Catalog)
-                if ((_category < 0 || item.Category == _category) && Price(item) > 0)
-                    _visible.Add(item);
+            void Add(ShopRow row)
+            {
+                if (_category < 0 || row.Category == _category) _visible.Add(row);
+            }
+
+            foreach (var offer in Selling ? _shop.GetSellOffers() : _shop.GetBuyOffers())
+                Add(new ShopRow(offer, Selling));
+            if (!Selling)
+                foreach (var animal in _shop.GetAnimalPrices())
+                    Add(new ShopRow(animal.Key, animal.Value));
+            _visible.Sort((a, b) =>
+            {
+                int group = a.Category.CompareTo(b.Category);
+                if (group != 0) return group;
+                return a.Species.HasValue ? a.Species.Value.CompareTo(b.Species.Value)
+                    : a.Definition.Type.CompareTo(b.Definition.Type);
+            });
+            _cachedNameWidth = -1;
             _selected = 0;
             _quantity = 1;
             _scroll = _scrollTarget = _velocity = 0;

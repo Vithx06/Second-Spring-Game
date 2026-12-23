@@ -9,7 +9,7 @@ namespace SecondSpring.UnityGame
         [SerializeField] private BuildingView[] _targets = new BuildingView[0];
         [SerializeField] private PlantSystemView _plots;
         internal PlantSystemView Plots => _plots;
-        [SerializeField] private Texture2D _farmDay, _gate;
+        [SerializeField] private Texture2D _homeBackground, _homeButtons;
         [SerializeField] private Texture2D _grass, _rock, _mole, _hole;
         private FarmFlowView _flow;
         private Camera _sceneCamera;
@@ -18,7 +18,7 @@ namespace SecondSpring.UnityGame
         private void Awake()
         {
             _sceneCamera = GetComponent<Camera>();
-            _flow = new FarmFlowView(_sceneCamera, _farmDay, _gate, _grass, _rock, _mole, _hole);
+            _flow = new FarmFlowView(_sceneCamera, _homeBackground, _homeButtons, _grass, _rock, _mole, _hole);
         }
 
         private void Update()

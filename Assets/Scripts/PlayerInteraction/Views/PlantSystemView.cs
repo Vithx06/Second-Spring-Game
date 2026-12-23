@@ -18,9 +18,12 @@ namespace SecondSpring.UnityGame
         private readonly List<PlantPlotView> _tiles = new List<PlantPlotView>();
         private PlantPlotView _selected;
         private Camera _camera;
+        private enum DragMode { None, Till, Plant, Water, Fertilize, Harvest }
         private readonly HashSet<PlantPlotView> _visited = new HashSet<PlantPlotView>();
-        private bool _dragging;
+        private DragMode _dragMode;
         private CropDefinition _dragSeed;
+        private ItemType _dragFertilizer;
+        private bool IsDragging => _dragMode != DragMode.None;
         private Vector2 _lastPointer;
         private readonly PlantSystemController _controller = new PlantSystemController();
         private FarmPlot Plot => _selected.Plot;
@@ -33,7 +36,7 @@ namespace SecondSpring.UnityGame
         private void Awake()
         {
             foreach (var sprite in _plotSprites) _sprites[sprite.name] = sprite;
-            foreach (var icon in Resources.LoadAll<Sprite>("Market")) _sprites[icon.name] = icon;
+            foreach (var icon in Resources.LoadAll<Sprite>("Items")) _sprites[icon.name] = icon;
             foreach (var collider in GetComponentsInChildren<BoxCollider2D>())
                 _tiles.Add(new PlantPlotView(collider, _controller));
         }
@@ -60,7 +63,7 @@ namespace SecondSpring.UnityGame
 
         private void EndDrag()
         {
-            _dragging = false;
+            _dragMode = DragMode.None;
             _dragSeed = null;
             _visited.Clear();
         }
@@ -117,25 +120,34 @@ namespace SecondSpring.UnityGame
         }
 
         // Bấm một lần vẫn áp dụng ngay cho ô đang chọn. Giữ chuột để làm tiếp các ô khác.
-        private void BeginDrag(CropDefinition seed)
+        private void BeginDrag(DragMode mode, CropDefinition seed = null, ItemType fertilizer = default)
         {
+            _dragMode = mode;
             _dragSeed = seed;
-            _dragging = ApplyTool(_selected);
-            if (!_dragging) EndDrag();
+            _dragFertilizer = fertilizer;
+            if (!ApplyDragAction(_selected)) EndDrag();
         }
 
-        private bool ApplyTool(PlantPlotView tile)
+        private bool ApplyDragAction(PlantPlotView tile)
         {
             if (tile == null || _visited.Contains(tile)) return false;
-            if (!_controller.ApplyTool(tile.Plot, _dragSeed)) return false;
-            // Ô chưa xới xong vẫn có thể gieo khi rê lại sau đó.
+            bool applied = _dragMode switch
+            {
+                DragMode.Till => _controller.ApplyTool(tile.Plot, null),
+                DragMode.Plant => _controller.ApplyTool(tile.Plot, _dragSeed),
+                DragMode.Water => _controller.Water(tile.Plot),
+                DragMode.Fertilize => _controller.Fertilize(tile.Plot, _dragFertilizer),
+                DragMode.Harvest => _controller.Harvest(tile.Plot),
+                _ => false
+            };
+            if (!applied) return false;
             _visited.Add(tile);
             return true;
         }
 
         public bool HandleDrag(Mouse mouse)
         {
-            if (!_dragging) return false;
+            if (!IsDragging) return false;
             if (mouse == null || !mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame
                 || Scale <= 0 || FarmHud.Instance.Paused)
             {
@@ -159,7 +171,7 @@ namespace SecondSpring.UnityGame
                     var point = Vector2.Lerp(_lastPointer, pointer, (float)i / steps);
                     if (panel.Contains(PanelPoint(point)) || FarmHud.Instance.ContainsScreenPoint(point)) continue;
                     var tile = TileAt(point);
-                    if (!ApplyTool(tile)) continue;
+                    if (!ApplyDragAction(tile)) continue;
                     tile.Refresh(_sprites);
                     _selected = tile;
                 }
@@ -176,20 +188,20 @@ namespace SecondSpring.UnityGame
                 for (int i = 0; i < CropDefinition.All.Count; i++)
                 {
                     if (!SeedRect(i).Contains(point)) continue;
-                    BeginDrag(CropDefinition.All[i]);
+                    BeginDrag(DragMode.Plant, CropDefinition.All[i]);
                     return;
                 }
             }
             else if (Crop?.Growing == true)
             {
-                if (Water.Contains(point)) _controller.Water(Plot);
-                else if (BoostRect(0).Contains(point)) _controller.Fertilize(Plot, ItemType.FertilizerYield);
-                else if (BoostRect(1).Contains(point)) _controller.Fertilize(Plot, ItemType.FertilizerSpeed);
+                if (Water.Contains(point)) BeginDrag(DragMode.Water);
+                else if (BoostRect(0).Contains(point)) BeginDrag(DragMode.Fertilize, fertilizer: ItemType.FertilizerYield);
+                else if (BoostRect(1).Contains(point)) BeginDrag(DragMode.Fertilize, fertilizer: ItemType.FertilizerSpeed);
             }
             else if (Primary.Contains(point))
             {
-                if (Plot.CanTill()) BeginDrag(null);
-                else if (Plot.Status == Phase.Ripe) _controller.Harvest(Plot);
+                if (Plot.CanTill()) BeginDrag(DragMode.Till);
+                else if (Plot.Status == Phase.Ripe) BeginDrag(DragMode.Harvest);
             }
         }
 
@@ -224,13 +236,11 @@ namespace SecondSpring.UnityGame
                 Label(CloseRect, "×", 20, true, TextAnchor.MiddleCenter);
                 Fill(new Rect(12, 48, 172, 1), Sand);
 
-                if (_dragging)
+                if (IsDragging)
                 {
-                    int count = _dragSeed == null ? 0 : FarmHud.Instance.Session.Inventory.GetQuantity(_dragSeed.SeedItem);
-                    string action = _dragSeed == null ? "Đang xới đất" :
-                        count == 0 ? "Hết hạt " + _dragSeed.Name : "Gieo " + _dragSeed.Name + " ×" + count;
+                    var (action, barColor) = GetDragStatus();
                     var bar = new Rect(0, Height + 6, Width, 34);
-                    Fill(bar, _dragSeed != null && count == 0 ? Warning : Leaf, 9);
+                    Fill(bar, barColor, 9);
                     ColoredLabel(bar, action, Color.white, 14, true, TextAnchor.MiddleCenter);
                 }
 
@@ -239,6 +249,35 @@ namespace SecondSpring.UnityGame
                 else DrawSoil();
             }
             finally { GUI.matrix = previous; }
+        }
+
+        private (string text, Color color) GetDragStatus()
+        {
+            var inventory = FarmHud.Instance.Session.Inventory;
+            switch (_dragMode)
+            {
+                case DragMode.Plant:
+                {
+                    int count = _dragSeed == null ? 0 : inventory.GetQuantity(_dragSeed.SeedItem);
+                    return count == 0
+                        ? ("Hết hạt " + _dragSeed.Name, Warning)
+                        : ("Gieo " + _dragSeed.Name + " ×" + count, Leaf);
+                }
+                case DragMode.Water:
+                    return ("Đang tưới nước", Blue);
+                case DragMode.Fertilize:
+                {
+                    int count = inventory.GetQuantity(_dragFertilizer);
+                    string name = _dragFertilizer == ItemType.FertilizerYield ? "Phân năng suất" : "Phân chín nhanh";
+                    return count == 0
+                        ? ("Hết " + name.ToLowerInvariant(), Warning)
+                        : (name + " ×" + count, Leaf);
+                }
+                case DragMode.Harvest:
+                    return ("Đang thu hoạch", Leaf);
+                default:
+                    return ("Đang xới đất", Leaf);
+            }
         }
 
         private static void Icon(Rect area, Sprite sprite)
@@ -287,7 +326,7 @@ namespace SecondSpring.UnityGame
             };
             Icon(new Rect(14, 62, 55, 55), ripe ? _selected.Crop.sprite : _selected.Soil.sprite);
             Label(new Rect(76, 60, 115, 30), status, 16, true);
-            Label(new Rect(76, 88, 114, 27), ripe ? "Đã chín · " + Crop.Yield + " đơn vị" : tilling ? "Còn " + TimeLeft((Crop?.HoursLeft ?? Plot.TillingTimeRemaining))
+            Label(new Rect(76, 88, 114, 27), ripe ? "Đã chín - " + Crop.Yield + " đơn vị" : tilling ? "Còn " + TimeLeft((Crop?.HoursLeft ?? Plot.TillingTimeRemaining))
                 : "Cần 1 giờ", 13, false, TextAnchor.MiddleLeft, true);
             if (tilling)
             {
@@ -316,7 +355,7 @@ namespace SecondSpring.UnityGame
                 var r = SeedRect(i);
                 int count = FarmHud.Instance.Session.Inventory.GetQuantity(seed.SeedItem);
                 Surface(r, count > 0 && r.Contains(_hover));
-                Icon(new Rect(r.x + 20, r.y + 4, 43, 36), _sprites["Seed_" + seed.SpriteKey]);
+                Icon(new Rect(r.x + 20, r.y + 4, 43, 36), _sprites[seed.SeedItem.ToString()]);
                 Label(new Rect(r.x, r.y + 38, r.width, 24), seed.Name + " ×" + count, 11, true, TextAnchor.MiddleCenter, count == 0);
             }
         }
@@ -329,7 +368,7 @@ namespace SecondSpring.UnityGame
                 Plot.Status == Phase.Seedling ? "Giai đoạn 1/2" : "Giai đoạn 2/2", 13);
             Progress(118, ProgressValue);
             bool dry = Crop.Waterings == 0;
-            string note = dry ? (Crop.DryHours >= 12 ? "Thiếu nước · Giảm 25%" : "Chờ tưới nước")
+            string note = dry ? (Crop.DryHours >= 12 ? "Thiếu nước - Giảm 25%" : "Chờ tưới nước")
                 : "Còn " + TimeLeft((Crop?.HoursLeft ?? Plot.TillingTimeRemaining));
             ColoredLabel(new Rect(8, 128, 180, 29), note, dry ? Warning : Leaf, 14, true, TextAnchor.MiddleCenter);
             Label(new Rect(12, 158, 172, 29), "Số lần tưới", 13, true);
