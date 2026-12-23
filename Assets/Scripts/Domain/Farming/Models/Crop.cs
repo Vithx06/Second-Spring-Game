@@ -12,6 +12,7 @@ namespace SecondSpring.Domain.Farming
         public FertilizerType Fertilizer { get; private set; }
         public int Waterings { get; private set; }
         public int Yield { get; private set; }
+        public int HarvestCount { get; protected set; }
         public float HoursLeft { get; private set; }
         public float DryHours { get; private set; }
         public float Duration { get; private set; }
@@ -31,7 +32,7 @@ namespace SecondSpring.Domain.Farming
         {
             Species = Definition.SpriteKey, Waterings = Waterings, DryHours = DryHours,
             Fertilizer = (int)Fertilizer, NextStageFactor = _nextStageFactor,
-            DroughtLoss = _droughtLoss, Yield = Yield
+            DroughtLoss = _droughtLoss, Yield = Yield, HarvestCount = HarvestCount
         };
 
         internal bool RestoreState(FarmPlotSaveData data)
@@ -39,6 +40,7 @@ namespace SecondSpring.Domain.Farming
             var crop = data.Crop;
             var state = (CropState)data.Phase;
             if (!Enum.IsDefined(typeof(CropState), state) || crop == null
+                || !IsValidHarvestCount(state, crop.HarvestCount)
                 || !Enum.IsDefined(typeof(FertilizerType), crop.Fertilizer)
                 || crop.Waterings < 0 || crop.Waterings > 4 || !(crop.DryHours >= 0 && crop.DryHours < 24)
                 || (crop.NextStageFactor != 1 && crop.NextStageFactor != .75f)
@@ -61,8 +63,11 @@ namespace SecondSpring.Domain.Farming
             Waterings = crop.Waterings;
             DryHours = crop.DryHours;
             Yield = crop.Yield;
+            HarvestCount = crop.HarvestCount;
             return true;
         }
+
+        protected virtual bool IsValidHarvestCount(CropState state, int count) => count == 0;
 
         private float RawYield => Definition.BaseYield *
             (1 + (Fertilizer == FertilizerType.Yield ? .5f : 0) - (_droughtLoss ? .25f : 0));
@@ -143,12 +148,24 @@ namespace SecondSpring.Domain.Farming
 
     public sealed class RegrowingCrop : Crop
     {
+        public const int MaxHarvestCount = 3;
+
         public RegrowingCrop(CropDefinition definition) : base(definition, HarvestType.Regrowing) { }
+
+        protected override bool IsValidHarvestCount(CropState state, int count) => state switch
+        {
+            CropState.Seedling or CropState.Growing => count == 0,
+            CropState.Residue => count == MaxHarvestCount,
+            // Bản lưu cũ chưa đếm lượt, kể cả khi cây đang tái sinh.
+            _ => count >= 0 && count < MaxHarvestCount
+        };
 
         public override bool Harvest()
         {
             if (!CanHarvest()) return false;
-            BeginRegrowth();
+            HarvestCount++;
+            if (HarvestCount >= MaxHarvestCount) MarkHarvested();
+            else BeginRegrowth();
             return true;
         }
     }
