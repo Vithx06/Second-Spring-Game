@@ -36,6 +36,7 @@ namespace SecondSpring.Application.Services
             _clock.Subscribe(this);
         }
 
+        public ShopOffer FindOffer(ItemType type) => _catalog.FindOffer(type);
         public IReadOnlyList<ShopOffer> GetBuyOffers() => _catalog.GetBuyOffers();
         public IReadOnlyList<ShopOffer> GetSellOffers() => _catalog.GetSellOffers();
         public IReadOnlyDictionary<AnimalType, int> GetAnimalPrices() => _catalog.GetAnimalPrices();

@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System;
-using SecondSpring.Application.Interfaces;
-using SecondSpring.Application.Data;
+using SecondSpring.Domain.Inventory;
 using SecondSpring.Domain.Minigames;
 using SecondSpring.Domain.Time;
 
@@ -12,9 +11,9 @@ namespace SecondSpring.Application.Services
     public sealed class MinigameManager : IGameTimeListener, IDisposable
     {
         private readonly GameClock _clock;
-        private readonly IMinigameInventory _inventory;
+        private readonly IInventory _inventory;
         private readonly Random _random;
-        private readonly Dictionary<MinigameReward, int> _pending = new Dictionary<MinigameReward, int>();
+        private readonly Dictionary<ItemType, int> _pending = new Dictionary<ItemType, int>();
         private bool _ended;
         private int _lastDay;
         private int _lastHour;
@@ -22,20 +21,20 @@ namespace SecondSpring.Application.Services
         public MinigameType? CurrentInvitation { get; private set; }
         public Minigame ActiveMinigame { get; private set; }
         public MinigameResult LastResult { get; private set; }
-        public IReadOnlyDictionary<MinigameReward, int> PendingRewards { get; }
-        private bool FarmActive => !_ended && !_clock.IsStopped && _clock.Day <= 365;
+        public IReadOnlyDictionary<ItemType, int> PendingRewards { get; }
+        private bool FarmActive => !_ended && !_clock.IsStopped && _clock.Day <= WinConditionManager.MaxDay;
         public bool CanSave => FarmActive && ActiveMinigame == null;
 
-        public MinigameManager(GameClock clock, IMinigameInventory inventory, Random random = null)
+        public MinigameManager(GameClock clock, IInventory inventory, Random random = null)
         {
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));
             _inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
             _random = random ?? new Random();
-            PendingRewards = new ReadOnlyDictionary<MinigameReward, int>(_pending);
+            PendingRewards = new ReadOnlyDictionary<ItemType, int>(_pending);
             _clock.Subscribe(this);
         }
 
-        internal static MinigameType? InvitationAt(int hour) => hour switch
+        private static MinigameType? InvitationAt(int hour) => hour switch
         {
             6 => MinigameType.GrassCutting,
             18 => MinigameType.WhackAMole,
@@ -55,7 +54,7 @@ namespace SecondSpring.Application.Services
 
         public void OnDayChanged(int day)
         {
-            if (day > 365) EndFarm();
+            if (day > WinConditionManager.MaxDay) EndFarm();
         }
 
         public void OnTimeElapsed(float elapsedGameHours) { }
@@ -113,15 +112,15 @@ namespace SecondSpring.Application.Services
             _pending[item] = checked(quantity + result.RewardQuantity);
         }
 
-        public bool ClaimReward(MinigameReward item) => ClaimQuantity(item) > 0;
+        public bool ClaimReward(ItemType item) => ClaimQuantity(item) > 0;
 
-        internal int ClaimQuantity(MinigameReward item)
+        internal int ClaimQuantity(ItemType item)
         {
             if (!FarmActive || !_pending.TryGetValue(item, out int pending)) return 0;
 
             // Chỉ trừ số kho đã nhận. Không xóa phần còn chờ khi kho thiếu chỗ.
-            int received = _inventory.ReceiveReward(item, pending);
-            if (received <= 0) return 0;
+            int received = Math.Min(pending, _inventory.GetRemainingCapacity(item));
+            if (received <= 0 || !_inventory.TryAdd(item, received)) return 0;
             if (received == pending) _pending.Remove(item);
             else if (received > 0) _pending[item] = pending - received;
             return received;
@@ -141,24 +140,51 @@ namespace SecondSpring.Application.Services
             CancelActiveGame();
         }
 
-        // Chỉ gọi sau khi đã kiểm tra toàn bộ bản lưu và khôi phục đồng hồ.
-        // Đánh dấu giờ hiện tại đã xử lý để không mời hoặc phát thưởng trùng.
-        internal void Restore(MinigameType? invitation, Dictionary<MinigameReward, int> pending)
+        public MinigameSaveData CaptureState()
         {
-            _lastDay = _clock.Day;
-            _lastHour = _clock.Hour;
-            CurrentInvitation = invitation;
-            LastResult = null;
-            _pending.Clear();
-            foreach (var pair in pending) _pending.Add(pair.Key, pair.Value);
-        }
+            if (!CanSave)
+                throw new InvalidOperationException("Không thể lưu giữa lượt chơi hoặc khi ván đã dừng.");
 
-        public MinigameSaveData CaptureState() => MinigameSaveData.Capture(this, _clock);
+            return new MinigameSaveData
+            {
+                Day = _clock.Day,
+                Hour = _clock.Hour,
+                CurrentInvitation = CurrentInvitation,
+                PendingRewards = new Dictionary<ItemType, int>(_pending)
+            };
+        }
 
         public void RestoreState(MinigameSaveData data)
         {
-            if (data == null || !data.TryRestore(this, _clock))
+            if (!TryRestoreState(data))
                 throw new ArgumentException("Trạng thái minigame không hợp lệ.");
+        }
+
+        internal bool TryRestoreState(MinigameSaveData data)
+        {
+            if (!CanSave || data == null || data.Day != _clock.Day || data.Hour != _clock.Hour
+                || data.PendingRewards == null
+                || (data.CurrentInvitation.HasValue && InvitationAt(data.Hour) != data.CurrentInvitation))
+                return false;
+
+            // Tối đa hai lượt thắng mỗi ngày, mỗi lượt nhận ba đơn vị.
+            int remaining = data.Day * 6;
+            foreach (var entry in data.PendingRewards)
+            {
+                if (!GrassCuttingMinigame.CanReward(entry.Key) && !WhackAMoleMinigame.CanReward(entry.Key))
+                    return false;
+                if (entry.Value <= 0 || entry.Value > remaining) return false;
+                remaining -= entry.Value;
+            }
+
+            // Chỉ thay trạng thái sau khi kiểm tra xong. Không phát lại lời mời hay phần thưởng.
+            _lastDay = _clock.Day;
+            _lastHour = _clock.Hour;
+            CurrentInvitation = data.CurrentInvitation;
+            LastResult = null;
+            _pending.Clear();
+            foreach (var pair in data.PendingRewards) _pending.Add(pair.Key, pair.Value);
+            return true;
         }
 
         public void Dispose()
