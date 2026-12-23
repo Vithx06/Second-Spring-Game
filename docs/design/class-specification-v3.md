@@ -1,6 +1,6 @@
 # 1. Sơ đồ lớp tổng thể
 
-Trang **Models Overview — Simplified** thể hiện 57 lớp, interface và kiểu dữ liệu. Trang **Models Overview — Full** mô tả thuộc tính, phương thức và 16 enum. Chín phân hệ gồm trồng trọt, chăn nuôi, kho, tiền tệ, chợ, thời gian, minigame, nhà chính và điều kiện thắng thua, lưu/tải.
+Trang **Models Overview — Simplified** thể hiện 59 lớp, interface và kiểu dữ liệu. Trang **Models Overview — Full** mô tả thuộc tính, phương thức và 16 enum. Chín phân hệ gồm trồng trọt, chăn nuôi, kho, tiền tệ, chợ, thời gian, minigame, nhà chính và điều kiện thắng thua, lưu/tải.
 
 | Thành phần | Trách nhiệm |
 | - | - |
@@ -9,13 +9,14 @@ Trang **Models Overview — Simplified** thể hiện 57 lớp, interface và ki
 | `ShopFacade` và `AnimalPurchaseService` | Chợ tra đơn giá theo loài. Dịch vụ mua con giống kiểm tra số dư và sức chứa, đưa con non vào đúng chuồng hoặc ao rồi thanh toán. |
 | `GameClock` và `MinigameManager` | Phát thời gian game, quản lý lời mời và lượt minigame. |
 | `MainHouseFacade` và `WinConditionManager` | Tổng hợp dữ liệu để hiển thị và xác định kết quả ván. |
-| `SaveManager` và `JsonSaveRepository` | Chụp, kiểm tra, ghi và khôi phục trạng thái toàn ván. |
+| `FarmSession` và `FarmSessionController` | `FarmSession` tập hợp trạng thái và dịch vụ của một ván. `FarmSessionController` quản lý phiên hiện tại và gắn các controller vào phiên mới khi tải thành công. |
+| `SaveManager` và `JsonSaveRepository` | `SaveManager` điều phối lưu, tải và trả về `SaveResult`. `JsonSaveRepository` thực thi `ISaveRepository` để đọc và ghi tệp JSON. |
 
 **Ví dụ mua hai gà con.** Giao diện gọi `ShopFacade.BuyAnimal(Chicken, 2)`. Chợ tra được giá 20 $ mỗi con từ `ShopCatalog` rồi gọi `AnimalPurchaseService.BuyAnimal(Chicken, 2, 20)`. Dịch vụ kiểm tra số dư ví và tìm chuồng gà qua `AnimalPenRegistry` để kiểm tra hai chỗ trống. Creator tạo hai cá thể có ID riêng dùng chung `AnimalDefinition` của gà. Khi giao dịch thành công, ví giảm 40 $ và chuồng tăng hai con. Nếu chỉ còn một chỗ, cả tiền và đàn đều giữ nguyên.
 
 # 2. Sơ đồ lớp chi tiết và mẫu thiết kế
 
-Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#` cho phép lớp con truy cập, `{readOnly}` cho phép phía gọi đọc. Ví dụ, `AnimalPen` giữ danh sách `_animals`, cho đọc `AdultCount`, dùng `GetAdultById` hoặc `GetAllAdults` để chọn cá thể và `RemoveAdults` để loại các cá thể đã chọn sau khi nhập sản phẩm thành công.
+Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#` cho phép lớp con truy cập, `~` biểu thị phạm vi `internal` trong C#. Ví dụ, `AnimalPen` giữ danh sách `_animals`, cho đọc `AdultCount`, dùng `GetAdultById` hoặc `GetAllAdults` để chọn cá thể và `RemoveAdults` để loại các cá thể đã chọn sau khi nhập sản phẩm thành công.
 
 | Quan hệ | Ví dụ trên sơ đồ |
 | - | - |
@@ -49,9 +50,9 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 | Mía | 2 ngày | 2 ngày | 3 | Thu một lần |
 | Hoa hồng | 2 ngày | 2 ngày | 2 | Thu một lần |
 | Hoa lan | 3 ngày | 3 ngày | 2 | Thu một lần |
-| Dâu tây | 2 ngày | 2 ngày | 3 | Tái sinh 1 ngày |
-| Táo | 4 ngày | 4 ngày | 4 | Tái sinh 2 ngày |
-| Cam | 5 ngày | 5 ngày | 4 | Tái sinh 2 ngày |
+| Dâu tây | 2 ngày | 2 ngày | 3 | Tái sinh tối đa 2 lần, mỗi lần 1 ngày |
+| Táo | 4 ngày | 4 ngày | 4 | Tái sinh tối đa 2 lần, mỗi lần 2 ngày |
+| Cam | 5 ngày | 5 ngày | 4 | Tái sinh tối đa 2 lần, mỗi lần 2 ngày |
 
 ## Nước và phân bón
 
@@ -71,7 +72,7 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 3. Kiểm tra kho theo **số nguyên đã chốt**. Đủ chỗ thì nhập đủ sản lượng. Thiếu chỗ thì cây và kho giữ nguyên. Bấm lại hoặc tải lại ván phải dùng đúng kết quả cũ.
 
-4. Sau khi thu, cây một lần để lại bã thân. Cây nhiều lứa ở lại trên ô, đặt lại bộ đếm tưới và thiếu nước, rồi chờ tưới để chạy một giai đoạn tái sinh. Lượt bón đã dùng và phạt hạn vẫn được giữ.
+4. Cây thu một lần để lại bã thân ngay sau khi thu. Cây nhiều lứa chỉ tăng `HarvestCount` khi kho nhận đủ sản phẩm. Sau lần đầu và lần thứ hai, cây đặt lại bộ đếm tưới và thiếu nước rồi chờ tưới để tái sinh. Lượt bón đã dùng và phạt hạn vẫn được giữ. Lần thứ ba đạt giới hạn `RegrowingCrop.MaxHarvestCount = 3`, cây để lại bã thân.
 
 5. Cây chín đủ **2 ngày game** chưa thu thì thối, áp dụng cho cả tám giống. Cây chết để lại tàn dư, không tạo sản phẩm. Xới dọn để gieo lại.
 
@@ -164,9 +165,9 @@ Minigame dùng **30 giây thực, 3 mạng**. Mỗi lời mời tồn tại 1 gi
 
 - Một ô lưu JSON. Người chơi lưu thủ công tại nhà chính và xác nhận ghi đè. Tải từ menu hoặc nhà chính. Chặn lưu giữa minigame và sau khi ván kết thúc. Thời gian ngoài game không được tính vào ván.
 
-- `SaveManager` thu trạng thái qua `CaptureState()`. `JsonSaveRepository` ghi tệp tạm trước khi thay bản chính. Khi tải, kiểm tra dữ liệu trước khi phục hồi. Nếu lỗi giữa chừng thì hoàn nguyên. Khôi phục im lặng, tránh phát lại giao dịch, kết toán ngày hay tặng lại thưởng.
+- Khi lưu, `SaveManager.CaptureState()` lấy dữ liệu từ `FarmSession` hiện tại. `JsonSaveRepository` ghi tệp tạm trước khi thay bản chính.
 
-- Sau tải, khôi phục tốc độ, đồng bộ ID vật nuôi để con mua sau có ID mới và gọi `EvaluateRestoredState()` để đánh giá trạng thái ván.
+- Khi tải, `FarmSessionController` tạo một phiên tạm với đồng hồ và ví riêng. `SaveManager.RestoreState()` khôi phục dữ liệu vào phiên đó, bao gồm tốc độ và ID tiếp theo của vật nuôi. Nếu thành công, controller chuyển sang phiên mới và giải phóng phiên cũ. Nếu thất bại, controller hủy phiên tạm và giữ nguyên ván đang chơi.
 
 ## Phân hệ định nghĩa trạng thái
 
@@ -175,11 +176,11 @@ Mỗi phân hệ tự định nghĩa dữ liệu mà `CaptureState()` trả về
 | Phân hệ | Kiểu dữ liệu | Trường tương ứng trong `SaveGame` |
 | --- | --- | --- |
 | Thực vật | `FarmPlotSaveData` chứa `CropSaveData` khi ô có cây | `Plots` |
-| Động vật | `AnimalPenSaveData` chứa danh sách `AnimalSaveData` | `Pens` |
-| Chợ và giao dịch | `DailyOrderSaveData` | `DailyOrder` |
+| Động vật | `AnimalPenSaveData` chứa danh sách `AnimalSaveData`. Khi ghi JSON, `AnimalHerdSaveData` gộp danh sách chuồng và ID tiếp theo. | `Pens`, `NextAnimalId` |
+| Chợ và giao dịch | `DailyOrderSaveData` lưu tên `ItemType` trong `Item` | `DailyOrder` |
 | Thời gian | `GameClockSaveData` | `Clock` |
 | Minigame | `MinigameSaveData` | `Minigame` |
-| Kho | `Dictionary<ItemType, int>` | `InventoryItems` |
+| Kho | `Dictionary<ItemType, int>`. Khóa JSON và tên icon dùng đúng tên `ItemType`, ví dụ `RiceSeed` và `Rice`. | `InventoryItems` |
 | Tiền tệ | `int` | `Balance` |
 | Nhà chính và điều kiện chiến thắng | `GameStatus` | `Status` |
 
@@ -187,8 +188,8 @@ Phân hệ Lưu trữ định nghĩa `SaveGame` để tập hợp các trạng t
 
 ## Quan hệ giữa Nhà chính và Lưu trữ
 
-- **Nhà chính → Lưu trữ.** `MainHouseFacade` gọi `SaveManager.SaveGame()` hoặc `SaveManager.LoadGame()` theo lựa chọn của người chơi.
-- **Lưu trữ → Nhà chính.** `SaveManager` đọc `WinConditionManager.Status` để kiểm tra điều kiện lưu. Khi tải, dịch vụ khôi phục `GameStatus` qua `RestoreState()` rồi gọi `EvaluateRestoredState()` sau khi số dư và đồng hồ đã được khôi phục.
+- **Nhà chính → Lưu trữ.** `MainHouseFacade` gọi `SaveWithResult()` hoặc `LoadWithResult()` của `SaveManager` để nhận `SaveResult`. Hai hàm `SaveGame()` và `LoadGame()` trả về `bool`.
+- **Điều kiện lưu và tải.** `SaveManager` gọi `FarmSessionController.CanSave()` để kiểm tra trạng thái ván và minigame. Khi khôi phục, `SaveManager` gọi `WinConditionManager.EvaluateRestoredState()` sau khi đã phục hồi số dư, đồng hồ và `GameStatus`.
 
 Hai lớp `MainHouseFacade` và `WinConditionManager` cùng thuộc phân hệ Nhà chính và điều kiện chiến thắng. Vì vậy, phụ thuộc hai chiều xuất hiện ở cấp phân hệ. `SaveManager` không gọi ngược lại `MainHouseFacade`.
 
@@ -202,7 +203,9 @@ Hai lớp `MainHouseFacade` và `WinConditionManager` cùng thuộc phân hệ N
 | Minigame | Lời mời hiện tại và phần thưởng chưa nhận. |
 | Đơn và kết quả ván | Ngày, mặt hàng, tiền thưởng, trạng thái hoàn thành đơn và `GameStatus`. |
 
-**Hai chi tiết triển khai so với bản vẽ v30.** `AnimalService` cần đọc cùng một `GameClock` khi người chơi bấm cho ăn. `CropSaveData` hiện chưa vẽ trường riêng cho kết quả đã làm tròn. Khi viết code cần bảo toàn được số nguyên của lứa qua thu thất bại và lưu/tải, ví dụ dùng một giá trị số nguyên có thể trống trên cây và dữ liệu lưu. Xóa giá trị của lứa cũ khi bắt đầu lứa mới.
+`AnimalService` dùng đồng hồ của phiên để kiểm tra giờ cho ăn. `CropSaveData.Yield` lưu sản lượng nguyên đã chốt của lứa hiện tại để giữ nguyên kết quả qua lần thu hoạch thất bại và khi tải lại ván.
+
+`CropSaveData.HarvestCount` lưu số lần thu thành công của từng cây tái sinh. Cây ở hai giai đoạn đầu và cây thu một lần luôn có giá trị 0. Cây đang tái sinh, đã chín hoặc đã thối có thể có giá trị từ 0 đến 2. Bã thân của cây tái sinh có giá trị 3. Bản lưu cũ thiếu trường này được đọc với giá trị 0. Nếu số lượt không hợp lệ, giữ nguyên phiên đang chơi.
 
 # 10. Bảng giá giao dịch
 
@@ -237,6 +240,7 @@ Giống cây chỉ mua. Nông sản chỉ bán. Phân tăng năng suất và ph�
 | Thao tác | Kết quả cần quan sát |
 | - | - |
 | Chơi mới | 1.000 $, kho và đàn trống, đất chưa xới, ngày 1 lúc 07:00. |
+| Hái cây tái sinh | Lưu và tải lại sau 2 lần hái. Kho đầy thì giữ lượt cuối. Khi kho đủ chỗ, hái lần 3 nhận đủ sản phẩm và để lại bã thân. Xới dọn và gieo lại thì cây mới có 0 lượt đã hái. |
 | Thu cây đã làm tròn thành 5 khi kho còn 4 chỗ, sau đó lưu và tải | Cây còn chín, sản lượng vẫn là 5. Giải phóng 1 chỗ rồi thu được đủ 5. |
 | Cho 5 gà ăn rồi mua thêm 5 gà trước khi sang ngày | Chỉ trừ 1 thức ăn. Cả 10 con được tính ngày lớn. |
 | Bò trưởng thành ăn, nghỉ một ngày rồi ăn lại | Giữ tiến độ qua ngày nghỉ, đủ hai ngày ăn thì thu được 2 sữa. |

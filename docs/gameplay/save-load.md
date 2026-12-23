@@ -20,6 +20,7 @@ Nhà chính chuyển yêu cầu lưu hoặc tải cho Lưu trữ. Lưu trữ ki�
 ## Dữ liệu cần giữ
 
 - **Đất và cây:** trạng thái ô, thời gian xới, tàn dư, loại và giai đoạn cây, số lần tưới, phạt hạn, phân bón, bộ đếm tăng trưởng, thời gian đã chín và sản lượng nguyên đã chốt của lứa hiện tại.
+- `CropSaveData.HarvestCount` lưu số lần đã hái thành công của từng cây tái sinh. Cây còn sống có từ 0 đến 2 lượt đã hái. Sau lần thứ 3, ô còn bã thân. Bản lưu phiên bản 1 trước khi có trường này vẫn tải được và bắt đầu đếm từ 0.
 - **Đàn:** loại chuồng, ngày đã cho ăn (`FedDay`), sản phẩm chưa thu kể cả khi chuồng trống, ID, tuổi và tiến độ trưởng thành của từng con còn sống. Con cho sản phẩm định kỳ lưu thêm tiến độ sản xuất. Tuổi thọ lấy từ cấu hình loài nên không cần lưu cờ chết già.
 - **Kho, ví và đồng hồ:** số lượng từng loại vật phẩm, số dư, ngày, giờ, phần thời gian lẻ và tốc độ.
 - **Minigame:** lời mời hiện tại và phần thưởng chưa nhận.

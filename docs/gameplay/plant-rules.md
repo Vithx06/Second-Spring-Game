@@ -30,13 +30,13 @@ Quy đổi theo đồng hồ chung: **1 ngày game = 5 phút thực ở tốc đ
 | Mía | 2 ngày | 2 ngày | 4 ngày | 3 | Một lần |
 | Hoa hồng | 2 ngày | 2 ngày | 4 ngày | 2 | Một lần |
 | Hoa lan | 3 ngày | 3 ngày | 6 ngày | 2 | Một lần |
-| Dâu tây | 2 ngày | 2 ngày | 4 ngày | 3 | Nhiều đợt |
-| Táo | 4 ngày | 4 ngày | 8 ngày | 4 | Nhiều đợt |
-| Cam | 5 ngày | 5 ngày | 10 ngày | 4 | Nhiều đợt |
+| Dâu tây | 2 ngày | 2 ngày | 4 ngày | 3 | Tối đa 3 đợt |
+| Táo | 4 ngày | 4 ngày | 8 ngày | 4 | Tối đa 3 đợt |
+| Cam | 5 ngày | 5 ngày | 10 ngày | 4 | Tối đa 3 đợt |
 
 - Tổng đã gồm hai giai đoạn, không gồm thời gian chờ tưới; mỗi giai đoạn chỉ bắt đầu phát triển sau khi tưới.
 - Đây là thông số cơ bản để chơi thử, chưa tính phân chín nhanh hoặc tổn thất năng suất.
-- Cây nhiều đợt giữ cây sau khi hái và áp dụng chu kỳ riêng bên dưới.
+- Mỗi cây nhiều đợt cho thu hoạch tối đa **3 lần**, gồm lần đầu và 2 lần sau khi tái sinh.
 - Điều kiện thắng tại nhà chính; thời lượng thực thay đổi theo tốc độ đồng hồ.
 
 ## Chu kỳ cây thu hoạch nhiều đợt
@@ -47,7 +47,8 @@ Quy đổi theo đồng hồ chung: **1 ngày game = 5 phút thực ở tốc đ
 | Táo | 8 ngày | 2 ngày | 4 |
 | Cam | 10 ngày | 2 ngày | 4 |
 
-- Sau khi hái, giữ nguyên cây trên đất; không xới hoặc gieo lại.
+- Sau lần hái thành công thứ nhất và thứ hai, cây ở lại trên ô và bắt đầu tái sinh.
+- Lần hái thứ ba vẫn cho đủ sản lượng của lứa. Cây để lại bã thân và không tái sinh nữa.
 - Mỗi lứa mới bắt đầu ở trạng thái cần nước. Đặt lại số lần tưới và bộ đếm thiếu nước.
 - Tưới một lần mới bắt đầu đếm thời gian phát triển của lứa tiếp theo; thời gian trong bảng không gồm chờ tưới.
 - Lứa tiếp theo chỉ có một lượt phát triển, không lặp lại hai giai đoạn lớn ban đầu.
@@ -81,10 +82,10 @@ Quy đổi theo đồng hồ chung: **1 ngày game = 5 phút thực ở tốc đ
 ## Thu hoạch và dọn
 
 - Click cây chín để thu hoạch, không cần công cụ.
-- Kiểm tra kho theo toàn bộ sản lượng nguyên đã chốt của lứa. Kho không đủ chỗ: giữ nguyên cây và không thêm sản phẩm.
+- Chỉ tính lượt hái khi kho nhận đủ sản lượng đã chốt của lứa. Nếu kho thiếu chỗ, cây và kho giữ nguyên.
 - Cây chín đủ **2 ngày game** chưa thu thì thối, áp dụng cho cả tám giống.
 - Với cây thu hoạch một lần: thu hoạch bỏ cây, đất còn bã thân; cây chết bỏ cây, đất còn cây thối, không có sản phẩm.
-- Xới dọn đưa đất về sẵn sàng gieo, xóa tàn dư.
+- Xới dọn để xóa tàn dư và gieo lại. Cây mới bắt đầu với 0 lần thu hoạch.
 
 ## Phạm vi
 
