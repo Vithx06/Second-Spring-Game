@@ -1,22 +1,18 @@
+using SecondSpring.Domain.Inventory;
 using System;
-using SecondSpring.Application.Interfaces;
-using SecondSpring.Application.Data;
 using SecondSpring.Application.Services;
 using SecondSpring.Domain.Minigames;
-using SecondSpring.Domain.Time;
 
 namespace SecondSpring.UnityGame
 {
-    public sealed class MinigameController : IDisposable
+    public sealed class MinigameController
     {
-        private readonly GameClock _clock;
         private (double X, double Y)? _previous;
         public MinigameManager Manager { get; }
 
-        public MinigameController(GameClock clock, IMinigameInventory inventory, Random random = null)
+        public MinigameController(MinigameManager manager)
         {
-            _clock = clock ?? throw new ArgumentNullException(nameof(clock));
-            Manager = new MinigameManager(clock, inventory, random);
+            Manager = manager ?? throw new ArgumentNullException(nameof(manager));
         }
 
         public bool AcceptInvitation()
@@ -46,23 +42,16 @@ namespace SecondSpring.UnityGame
 
             Manager.Tick((float)seconds);
             if (input.HasValue) Manager.HandleInput(input.Value);
-            if (Manager.ActiveMinigame == null && Manager.LastResult?.RewardItem is MinigameReward item)
+            if (Manager.ActiveMinigame == null && Manager.LastResult?.RewardItem is ItemType item)
                 Manager.ClaimReward(item);
         }
 
         public int ClaimAll()
         {
             int received = 0;
-            foreach (var item in new System.Collections.Generic.List<MinigameReward>(Manager.PendingRewards.Keys))
+            foreach (var item in new System.Collections.Generic.List<ItemType>(Manager.PendingRewards.Keys))
                 received += Manager.ClaimQuantity(item);
             return received;
         }
-
-        public MinigameSaveData CaptureState() => Manager.CaptureState();
-
-        public bool TryRestoreState(MinigameSaveData data) =>
-            data != null && data.TryRestore(Manager, _clock);
-
-        public void Dispose() => Manager.Dispose();
     }
 }

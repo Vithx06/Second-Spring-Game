@@ -1,4 +1,5 @@
-using SecondSpring.Application.Interfaces;
+using SecondSpring.Application;
+using SecondSpring.Application.Data;
 using SecondSpring.Infrastructure.Persistence;
 using UnityEngine;
 
@@ -11,9 +12,9 @@ namespace SecondSpring.UnityGame
         public static FarmHud Instance { get; private set; }
         private FarmSessionController _sessions;
         public FarmSession Session => _sessions.Current;
-        public AnimalController Animals => Session.Animals;
-        public MinigameController Minigames => Session.Minigames;
-        public int Balance => Animals.Store.Balance;
+        public AnimalController Animals => _sessions.Animals;
+        public MinigameController Minigames => _sessions.Minigames;
+        public int Balance => Session.Wallet.Balance;
 
         private GameClockController _clockController;
         public int Speed => _clockController.Clock.SpeedMultiplier;
@@ -36,7 +37,7 @@ namespace SecondSpring.UnityGame
         private const float ClockWidth = 150;
         private const float Gap = 8;
 
-        private float HudScale => Mathf.Min(1.25f, Mathf.Min(_camera.pixelRect.width / 800f, _camera.pixelRect.height / 540f));
+        private float HudScale => Mathf.Min(_camera.pixelRect.width / 800f, _camera.pixelRect.height / 540f);
         public float BottomInset => Screen.height - _camera.pixelRect.yMax + (Margin + HudHeight + 8) * HudScale;
 
         private void Awake()
@@ -49,7 +50,7 @@ namespace SecondSpring.UnityGame
                 new JsonSaveRepository(UnityEngine.Application.persistentDataPath));
             Instance = this;
             _camera = GetComponent<Camera>();
-            _coin = Resources.Load<Sprite>("Market/GoldCoin");
+            _coin = Resources.Load<Sprite>("Items/GoldCoin");
         }
 
         public SaveResult SaveGame(bool overwrite = false) => RunStorage(() => Session.House.SaveWithResult(overwrite));

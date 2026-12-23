@@ -6,7 +6,7 @@ using SecondSpring.Domain.Farming;
 using SecondSpring.Domain.Inventory;
 using SecondSpring.Domain.Time;
 using SecondSpring.Domain.Trading;
-using SecondSpring.UnityGame;
+using SecondSpring.Application;
 
 namespace SecondSpring.Tests.Vu.Integration
 {

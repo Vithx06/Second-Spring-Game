@@ -8,6 +8,11 @@ namespace SecondSpring.UnityGame
     public sealed class AnimalPenView : BuildingView
     {
         [SerializeField] private string _title = "Khu chăn nuôi";
+        [Header("Hiển thị động vật trong chuồng (0 = mặc định)")]
+        [SerializeField] private Vector2 _adultAnchor;
+        [SerializeField] private float _adultHeightRatio;
+        [SerializeField] private Vector2 _youngAnchor;
+        [SerializeField] private float _youngHeightRatio;
 
         private sealed class PenProfile
         {
@@ -110,6 +115,9 @@ namespace SecondSpring.UnityGame
             null, null, null, "Thu thịt cá", "Thu thịt cá cả ao", FishHelp);
 
         private readonly Dictionary<string, Sprite> _icons = new Dictionary<string, Sprite>();
+        private SpriteRenderer _adultWorldSprite;
+        private SpriteRenderer _youngWorldSprite;
+        private bool _worldSpritesReady;
         private AnimalController Farm => FarmHud.Instance.Animals;
         private AnimalPen Pen => Farm.Registry.GetPen(Profile.Type);
         private IReadOnlyList<Animal> Animals => Pen.Animals;
@@ -152,18 +160,102 @@ namespace SecondSpring.UnityGame
             };
         }
 
+        private void LateUpdate()
+        {
+            if (Profile.Type == AnimalType.Fish || FarmHud.Instance == null
+                || FarmHud.Instance.Animals == null || Sprite == null)
+                return;
+
+            EnsureWorldSprites();
+            UpdateWorldSpriteTransform(_adultWorldSprite, true);
+            UpdateWorldSpriteTransform(_youngWorldSprite, false);
+            int adultCount = Pen.AdultCount;
+            bool hasAdult = adultCount > 0;
+            bool hasYoung = Pen.Animals.Count > adultCount;
+            if (_adultWorldSprite != null) _adultWorldSprite.enabled = hasAdult;
+            if (_youngWorldSprite != null) _youngWorldSprite.enabled = hasYoung;
+        }
+
+        private void EnsureWorldSprites()
+        {
+            if (_worldSpritesReady) return;
+            _worldSpritesReady = true;
+
+            if (_icons.Count == 0)
+                foreach (var sprite in Resources.LoadAll<Sprite>("Items"))
+                    _icons[sprite.name] = sprite;
+
+            var profile = Profile;
+            _adultWorldSprite = CreateWorldAnimal("AdultPreview", profile.AdultIcon);
+            _youngWorldSprite = CreateWorldAnimal("YoungPreview", profile.YoungIcon);
+        }
+
+        private (Vector2 anchor, float heightRatio) GetWorldAnimalLayout(bool adult)
+        {
+            var (defAdultAnchor, defYoungAnchor, defAdultH, defYoungH) = Profile.Type switch
+            {
+                AnimalType.Cow => (new Vector2(0.20f, 0.20f), new Vector2(0.37f, 0.17f), 0.25f, 0.25f),
+                AnimalType.Pig => (new Vector2(0.20f, 0.20f), new Vector2(0.37f, 0.17f), 0.23f, 0.23f),
+                AnimalType.Chicken => (new Vector2(0.20f, 0.20f), new Vector2(0.37f, 0.17f), 0.24f, 0.23f),
+                AnimalType.Duck => (new Vector2(0.36f, 0.32f), new Vector2(0.64f, 0.29f), 0.26f, 0.24f),
+                _ => (new Vector2(0.20f, 0.20f), new Vector2(0.37f, 0.17f), 0.25f, 0.25f)
+            };
+
+            if (adult)
+                return (_adultAnchor.sqrMagnitude > 0f ? _adultAnchor : defAdultAnchor,
+                    _adultHeightRatio > 0f ? _adultHeightRatio : defAdultH);
+            return (_youngAnchor.sqrMagnitude > 0f ? _youngAnchor : defYoungAnchor,
+                _youngHeightRatio > 0f ? _youngHeightRatio : defYoungH);
+        }
+
+        private SpriteRenderer CreateWorldAnimal(string objectName, string iconName)
+        {
+            if (!_icons.TryGetValue(iconName, out var sprite) || sprite == null)
+                return null;
+
+            var child = new GameObject(objectName);
+            child.transform.SetParent(transform, false);
+
+            var renderer = child.AddComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.sortingLayerID = Sprite.sortingLayerID;
+            renderer.sortingOrder = Sprite.sortingOrder + 1;
+            renderer.enabled = false;
+            return renderer;
+        }
+
+        private void UpdateWorldSpriteTransform(SpriteRenderer renderer, bool adult)
+        {
+            if (renderer == null || renderer.sprite == null) return;
+            var (anchor, heightRatio) = GetWorldAnimalLayout(adult);
+            var bounds = Sprite.bounds;
+            renderer.transform.position = new Vector3(
+                bounds.min.x + bounds.size.x * anchor.x,
+                bounds.min.y + bounds.size.y * anchor.y,
+                bounds.center.z);
+
+            float targetHeight = bounds.size.y * heightRatio;
+            float spriteHeight = Mathf.Max(0.001f, renderer.sprite.bounds.size.y);
+            float worldScale = targetHeight / spriteHeight;
+            var parentScale = transform.lossyScale;
+            renderer.transform.localScale = new Vector3(
+                worldScale / Mathf.Max(0.001f, Mathf.Abs(parentScale.x)),
+                worldScale / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)),
+                1f);
+        }
+
         internal void DrawFeedReminder(Camera camera)
         {
             if (!Farm.Service.NeedsFeed(Profile.Type)) return;
-            // Neo vào đỉnh mái hoặc bờ ao, bỏ qua phần trong suốt phía trên ảnh.
+            // Đặt ngay bên trong chuồng/ao, tránh che con vật ngoài sân.
             var anchor = Profile.Type switch
             {
-                AnimalType.Cow => new Vector2(.678f, .777f),
-                AnimalType.Pig => new Vector2(.670f, .777f),
-                AnimalType.Chicken => new Vector2(.680f, .838f),
-                AnimalType.Duck => new Vector2(.5f, .990f),
-                AnimalType.Fish => new Vector2(.5f, .985f),
-                _ => new Vector2(.5f, 1f)
+                AnimalType.Cow => new Vector2(0.66f, 0.33f),
+                AnimalType.Pig => new Vector2(0.66f, 0.33f),
+                AnimalType.Chicken => new Vector2(0.66f, 0.32f),
+                AnimalType.Duck => new Vector2(0.50f, 0.54f),
+                AnimalType.Fish => new Vector2(0.50f, 0.52f),
+                _ => new Vector2(0.50f, 0.45f)
             };
             var bounds = Sprite.bounds;
             var point = camera.WorldToScreenPoint(new Vector3(
@@ -171,13 +263,16 @@ namespace SecondSpring.UnityGame
                 bounds.min.y + bounds.size.y * anchor.y, bounds.center.z));
             if (point.z <= 0) return;
 
-            const float height = 26, gap = 2;
-            var badge = new Rect(Mathf.Clamp(point.x - 43, 0, Screen.width - 86),
-                Mathf.Max(0, Screen.height - point.y - height - gap), 86, height);
-            FarmGuiTheme.Surface(badge, true);
-            DrawIcon(new Rect(badge.x + 5, badge.y + 3, 20, 20), Pen.Definition.FeedItem);
-            FarmGuiTheme.Label(new Rect(badge.x + 25, badge.y, 56, badge.height),
-                "Cho ăn", 12, true, TextAnchor.MiddleCenter);
+            const float width = 92;
+            const float height = 32;
+            var badge = new Rect(
+                Mathf.Clamp(point.x - width / 2, 0, Screen.width - width),
+                Mathf.Clamp(Screen.height - point.y - height / 2, 0, Screen.height - height),
+                width, height);
+            FarmGuiTheme.Fill(badge, new Color32(177, 148, 115, 140), 9);
+            FarmGuiTheme.Fill(new Rect(badge.x + 1, badge.y + 1, badge.width - 2, badge.height - 2),
+                new Color32(242, 225, 199, 125), 8);
+            FarmGuiTheme.Label(badge, "Cho ăn", 14, true, TextAnchor.MiddleCenter);
         }
 
         protected override void DrawContent(Rect area)
@@ -471,7 +566,7 @@ namespace SecondSpring.UnityGame
         private void DrawIcon(Rect area, string name)
         {
             if (_icons.Count == 0)
-                foreach (var icon in Resources.LoadAll<Sprite>("Market"))
+                foreach (var icon in Resources.LoadAll<Sprite>("Items"))
                     _icons[icon.name] = icon;
 
             if (string.IsNullOrEmpty(name) || !_icons.TryGetValue(name, out var sprite) || sprite == null) return;
@@ -521,7 +616,7 @@ namespace SecondSpring.UnityGame
             if (Animals.Count == 0) return "Mua con giống tại chợ";
             if (Pen.FedDay == FarmHud.Instance.Day) return "Đã cho ăn hôm nay";
             if (!Farm.Service.NeedsFeed(Profile.Type)) return $"Cho ăn từ {Pen.Definition.FeedStartHour:00}:00";
-            int available = Farm.Store.Count(Pen.Definition.FeedItem);
+            int available = FarmHud.Instance.Session.Inventory.GetQuantity(Pen.Definition.FeedItem);
             return $"Cần {Pen.GetFeedRequired()} thức ăn, kho có {available}";
         }
 
@@ -540,7 +635,7 @@ namespace SecondSpring.UnityGame
             }
             int before = Pen.StoredProducts;
             if (Pen.Definition.ProductItem != null)
-                Farm.Service.CollectProducts(Profile.Type, Pen.Definition.ProductItem);
+                Farm.Service.CollectProducts(Profile.Type);
             int received = before - Pen.StoredProducts;
             Notify(received > 0 ? $"Đã thu {received}, còn {Pen.StoredProducts}" : "Kho đã đầy");
         }

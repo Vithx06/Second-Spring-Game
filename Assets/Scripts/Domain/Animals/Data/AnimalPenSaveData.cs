@@ -1,3 +1,4 @@
+using SecondSpring.Domain.Inventory;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System;
@@ -10,7 +11,7 @@ namespace SecondSpring.Domain.Animals
         [DataMember(IsRequired = true)] public AnimalType Type;
         [DataMember(IsRequired = true)] public int FedDay;
         [DataMember(IsRequired = true)] public List<AnimalSaveData> Animals;
-        public Dictionary<string, int> StoredProducts { get; set; } = new Dictionary<string, int>();
+        public Dictionary<ItemType, int> StoredProducts { get; set; } = new Dictionary<ItemType, int>();
 
         // Mỗi loài hiện có tối đa một loại sản phẩm định kỳ. JSON cũ chỉ ghi số lượng.
         [DataMember(Name = "StoredProducts", IsRequired = true)] private int _quantity;
@@ -24,11 +25,11 @@ namespace SecondSpring.Domain.Animals
         [OnDeserialized]
         private void AfterRead(StreamingContext context)
         {
-            StoredProducts = new Dictionary<string, int>();
+            StoredProducts = new Dictionary<ItemType, int>();
             if (_quantity == 0) return;
             var item = AnimalDefinition.Get(Type).ProductItem;
             if (item == null || _quantity < 0) throw new SerializationException("Sai sản lượng trong chuồng.");
-            StoredProducts.Add(item, _quantity);
+            StoredProducts.Add(item.Value, _quantity);
         }
 
         internal bool TryGetQuantity(out int quantity)
@@ -38,7 +39,7 @@ namespace SecondSpring.Domain.Animals
             if (StoredProducts.Count == 0) return true;
             var item = AnimalDefinition.Get(Type).ProductItem;
             return StoredProducts.Count == 1 && item != null
-                && StoredProducts.TryGetValue(item, out quantity) && quantity >= 0;
+                && StoredProducts.TryGetValue(item.Value, out quantity) && quantity >= 0;
         }
     }
 

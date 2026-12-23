@@ -85,22 +85,33 @@ namespace SecondSpring.Tests.Vu.Unit
             Assert.AreEqual(3, rice.CalculateYield());
         }
 
-        [Test]
-        public void StrawberryRegrowsWithoutAnotherSeed()
+        [TestCase(CropType.Strawberry, 24, 3)]
+        [TestCase(CropType.Apple, 48, 4)]
+        [TestCase(CropType.Orange, 48, 4)]
+        public void RegrowingCropYieldsThreeHarvestsIncludingTheFirst(CropType type, int regrowthHours, int yieldPerHarvest)
         {
-            var berry = new RegrowingCrop(Seed(CropType.Strawberry));
-            for (int i = 0; i < 2; i++)
+            var crop = new RegrowingCrop(Seed(type));
+            crop.Water();
+            crop.UpdateGrowth(crop.Definition.Stage1Duration);
+            crop.Water();
+            crop.UpdateGrowth(crop.Definition.Stage2Duration);
+            for (int harvest = 1; harvest <= 3; harvest++)
             {
-                berry.Water();
-                berry.UpdateGrowth(48);
+                Assert.AreEqual(yieldPerHarvest, crop.Yield);
+                Assert.IsTrue(crop.Harvest());
+                Assert.IsFalse(crop.Harvest());
+                Assert.AreEqual(harvest, crop.HarvestCount);
+                if (harvest == 3) break;
+                Assert.AreEqual(CropState.Regrowing, crop.State);
+                Assert.AreEqual(0, crop.Waterings);
+                Assert.AreEqual(regrowthHours, crop.HoursLeft);
+                Assert.IsTrue(crop.Water());
+                crop.UpdateGrowth(regrowthHours);
             }
-            Assert.IsTrue(berry.Harvest());
-            Assert.AreEqual(CropState.Regrowing, berry.State);
-            Assert.IsFalse(berry.Harvest());
-            berry.Water();
-            berry.UpdateGrowth(24);
-            Assert.AreEqual(3, berry.Yield);
-            Assert.IsTrue(berry.Harvest());
+            Assert.AreEqual(CropState.Residue, crop.State);
+            Assert.IsFalse(crop.Water());
+            crop.UpdateGrowth(regrowthHours);
+            Assert.IsFalse(crop.Harvest());
         }
     }
 }

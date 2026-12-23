@@ -8,4 +8,16 @@ namespace SecondSpring.Domain.Animals
         // Tạo một cá thể mới với ID được cấp.
         Animal CreateAnimal(int id, AnimalDefinition definition);
     }
+
+    public sealed class HarvestOnlyAnimalCreator : IAnimalCreator
+    {
+        public bool CanCreate(AnimalDefinition definition) => definition?.IsPeriodicProducer == false;
+        public Animal CreateAnimal(int id, AnimalDefinition definition) => new HarvestOnlyAnimal(id, definition);
+    }
+
+    public sealed class PeriodicProductAnimalCreator : IAnimalCreator
+    {
+        public bool CanCreate(AnimalDefinition definition) => definition?.IsPeriodicProducer == true;
+        public Animal CreateAnimal(int id, AnimalDefinition definition) => new PeriodicProductAnimal(id, definition);
+    }
 }

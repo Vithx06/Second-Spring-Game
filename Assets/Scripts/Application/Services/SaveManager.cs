@@ -4,10 +4,12 @@ using System.Xml;
 using System;
 using SecondSpring.Application.Data;
 using SecondSpring.Application.Interfaces;
+using SecondSpring.Domain.MainHouse;
+using SecondSpring.Exceptions;
 
 namespace SecondSpring.Application.Services
 {
-    public sealed partial class SaveManager : ISaveActions
+    public sealed class SaveManager
     {
         private readonly ISaveRepository _repository;
         private readonly Func<bool> _canSave;
@@ -85,7 +87,8 @@ namespace SecondSpring.Application.Services
         {
             _busy = true;
             try { return action(); }
-            catch (Exception ex) when (ex is InvalidDataException || ex is SerializationException
+            catch (Exception ex) when (ex is InvalidSaveDataException
+                || ex is InvalidDataException || ex is SerializationException
                 || ex is XmlException || ex is FormatException || ex is ArgumentException || ex is OverflowException)
             {
                 return SaveResult.InvalidData;
@@ -96,6 +99,36 @@ namespace SecondSpring.Application.Services
                 return SaveResult.StorageError;
             }
             finally { _busy = false; }
+        }
+
+        internal static SaveGame CaptureState(FarmSession session) => new SaveGame
+        {
+            Status = session.Conditions.CaptureState(),
+            Balance = session.Wallet.CaptureState(),
+            InventoryItems = session.Inventory.CaptureState(),
+            Clock = session.Clock.CaptureState(),
+            Pens = session.Pens.CaptureState(),
+            NextAnimalId = session.Pens.NextId,
+            Minigame = session.Minigames.CaptureState(),
+            DailyOrder = session.Shop.CaptureState(),
+            Plots = session.Farming.CaptureState()
+        };
+
+        // Chỉ phục hồi trên phiên mới, chưa gắn với màn hình đang chơi.
+        internal static bool RestoreState(FarmSession next, SaveGame data)
+        {
+            if (data.InventoryItems == null || data.Pens == null || data.Plots == null
+                || !Enum.IsDefined(typeof(GameStatus), data.Status)) return false;
+            if (data.Balance < 0) return false;
+            next.Inventory.RestoreState(data.InventoryItems);
+            next.Wallet.RestoreState(data.Balance);
+            next.Farming.RestoreState(data.Plots);
+            next.Pens.RestoreState(data.Pens, data.NextAnimalId, next.Clock.Day, next.Clock.Hour);
+            if (!next.Shop.TryRestoreState(data.DailyOrder)) return false;
+            next.Minigames.RestoreState(data.Minigame);
+            next.Conditions.RestoreState(data.Status);
+            next.Conditions.EvaluateRestoredState();
+            return true;
         }
     }
 }

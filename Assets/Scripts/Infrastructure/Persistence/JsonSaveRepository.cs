@@ -1,10 +1,12 @@
+using System;
 using System.IO;
 using System.Reflection;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
-using System;
+using System.Text;
 using SecondSpring.Application.Data;
 using SecondSpring.Application.Interfaces;
+using SecondSpring.Exceptions;
 
 namespace SecondSpring.Infrastructure.Persistence
 {
@@ -30,22 +32,30 @@ namespace SecondSpring.Infrastructure.Persistence
         {
             using var stream = File.OpenRead(_path);
             if (stream.Length == 0 || stream.Length > MaxBytes)
-                throw new InvalidDataException("Kích thước bản lưu không hợp lệ.");
+                throw new InvalidSaveDataException("Kích thước bản lưu không hợp lệ.");
 
             SaveGame data;
             try
             {
                 data = Serializer().ReadObject(stream) as SaveGame;
             }
-            // Unity Mono bọc lỗi kiểm tra dữ liệu trong lời gọi OnDeserialized.
-            catch (TargetInvocationException ex) when (ex.InnerException is SerializationException)
+            // Unity Mono có thể bọc lỗi của thuộc tính hoặc hàm OnDeserialized.
+            catch (TargetInvocationException ex) when (IsDataError(ex.InnerException))
             {
-                throw new InvalidDataException("Dữ liệu bản lưu không hợp lệ.", ex.InnerException);
+                throw new InvalidSaveDataException("Dữ liệu bản lưu không hợp lệ.", ex.InnerException);
+            }
+            catch (Exception ex) when (IsDataError(ex))
+            {
+                throw new InvalidSaveDataException("Không đọc được dữ liệu bản lưu.", ex);
             }
             if (data == null || data.Version != SaveGame.CurrentVersion)
-                throw new InvalidDataException("Phiên bản bản lưu không được hỗ trợ.");
+                throw new InvalidSaveDataException("Phiên bản bản lưu không được hỗ trợ.");
             return data;
         }
+
+        private static bool IsDataError(Exception error) =>
+            error is SerializationException || error is System.Xml.XmlException
+            || error is FormatException || error is ArgumentException || error is OverflowException;
 
         public bool Write(SaveGame game, bool overwrite = false)
         {
@@ -59,7 +69,11 @@ namespace SecondSpring.Infrastructure.Persistence
             {
                 using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
-                    Serializer().WriteObject(stream, game);
+                    // Thụt hai dấu cách mỗi cấp và giữ luồng mở để kiểm tra kích thước.
+                    using (var writer = JsonReaderWriterFactory.CreateJsonWriter(stream, Encoding.UTF8, false, true, "  "))
+                    {
+                        Serializer().WriteObject(writer, game);
+                    }
                     if (stream.Length > MaxBytes) throw new InvalidDataException("Bản lưu quá lớn.");
                     stream.Flush(true);
                 }

@@ -1,20 +1,20 @@
+using SecondSpring.Domain.Wallet;
 using System;
 using SecondSpring.Domain.Animals;
 using SecondSpring.Domain.Time;
-using SecondSpring.Application.Interfaces;
 
 namespace SecondSpring.Application.Services
 {
     public sealed class AnimalPurchaseService
     {
         private readonly AnimalPenRegistry _registry;
-        private readonly IAnimalStore _wallet;
+        private readonly IWallet _wallet;
         private readonly GameClock _clock;
 
-        public AnimalPurchaseService(AnimalPenRegistry registry, IAnimalStore store, GameClock clock)
+        public AnimalPurchaseService(AnimalPenRegistry registry, IWallet wallet, GameClock clock)
         {
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
-            _wallet = store ?? throw new ArgumentNullException(nameof(store));
+            _wallet = wallet ?? throw new ArgumentNullException(nameof(wallet));
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));
         }
 
@@ -28,7 +28,8 @@ namespace SecondSpring.Application.Services
         public AnimalPurchaseResult BuyAnimal(AnimalType type, int quantity, int unitPrice)
         {
             if (quantity <= 0) return AnimalPurchaseResult.InvalidQuantity;
-            if (_clock.IsStopped || _clock.Day > 365 || !_registry.TryGetPen(type, out var pen) || unitPrice <= 0
+            if (_clock.IsStopped || _clock.Day > WinConditionManager.MaxDay
+                || !_registry.TryGetPen(type, out var pen) || unitPrice <= 0
                 || quantity > int.MaxValue - _registry.NextId || unitPrice > int.MaxValue / quantity)
                 return AnimalPurchaseResult.TransactionFailed;
 

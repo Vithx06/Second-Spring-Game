@@ -1,4 +1,5 @@
 using System;
+using SecondSpring.Application;
 using SecondSpring.Application.Data;
 using SecondSpring.Application.Interfaces;
 using SecondSpring.Application.Services;
@@ -9,28 +10,31 @@ namespace SecondSpring.UnityGame
 {
     public sealed class FarmSessionController : IDisposable
     {
-        private readonly IFarmPlotStorage _plots;
         public FarmSession Current { get; private set; }
-        public ISaveActions Saves { get; }
+        public AnimalController Animals { get; private set; }
+        public MinigameController Minigames { get; private set; }
+        public SaveManager Saves { get; }
 
         private readonly string[] _ids;
 
-        public FarmSessionController(GameClock clock, IFarmPlotStorage plots, ISaveRepository repository)
-            : this(clock, Array.Empty<string>(), plots ?? throw new ArgumentNullException(nameof(plots)), repository) { }
-
         public FarmSessionController(GameClock clock, string[] ids, ISaveRepository repository)
-            : this(clock, ids, null, repository) { }
-
-        private FarmSessionController(GameClock clock, string[] ids, IFarmPlotStorage plots, ISaveRepository repository)
         {
-            _plots = plots;
             _ids = (string[])ids.Clone();
-            Saves = new SaveManager(repository, CanSave, () => SaveManager.CaptureState(Current, _plots ?? Current.Farming), TryRestoreState);
-            Current = new FarmSession(clock, _ids, plots, WinConditionManager.DefaultGoal, Saves);
+            Saves = new SaveManager(repository, CanSave, () => SaveManager.CaptureState(Current), TryRestoreState);
+            BindSession(new FarmSession(clock, _ids, saves: Saves));
+        }
+
+        private void BindSession(FarmSession session)
+        {
+            var animals = new AnimalController(session.Pens, session.Animals);
+            var minigames = new MinigameController(session.Minigames);
+            Current = session;
+            Animals = animals;
+            Minigames = minigames;
         }
 
         private bool CanSave() => Current.Conditions.Status == GameStatus.Playing
-            && Current.Minigames.Manager.CanSave;
+            && Current.Minigames.CanSave;
 
         private bool TryRestoreState(SaveGame data)
         {
@@ -39,13 +43,13 @@ namespace SecondSpring.UnityGame
                 || !Enum.IsDefined(typeof(GameStatus), data.Status)) return false;
 
             // Dịch vụ tạm dùng đồng hồ và ví riêng để không làm thay đổi ván đang chơi.
-            var next = new FarmSession(clock, _ids, _plots, Current.Conditions.MoneyGoal, Saves);
+            var next = new FarmSession(clock, _ids, Current.Conditions.MoneyGoal, Saves);
             try
             {
-                if (!SaveManager.RestoreState(next, data, _plots ?? next.Farming)) return false;
+                if (!SaveManager.RestoreState(next, data)) return false;
 
                 var previous = Current;
-                Current = next;
+                BindSession(next);
                 previous.Dispose();
                 return true;
             }

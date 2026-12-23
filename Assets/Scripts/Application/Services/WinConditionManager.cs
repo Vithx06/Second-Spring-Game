@@ -1,5 +1,5 @@
+using SecondSpring.Domain.Wallet;
 using System;
-using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.MainHouse;
 using SecondSpring.Domain.Time;
 
@@ -8,14 +8,14 @@ namespace SecondSpring.Application.Services
     public sealed class WinConditionManager : IGameTimeListener, IDisposable
     {
         private readonly GameClock _clock;
-        private readonly IBalanceSource _wallet;
+        private readonly IWallet _wallet;
         public const int MaxDay = 365;
         public const int DefaultGoal = 100000;
         public int MoneyGoal { get; }
         public GameStatus Status { get; private set; }
         public event Action Finished;
 
-        public WinConditionManager(GameClock clock, IBalanceSource wallet, int moneyGoal = DefaultGoal)
+        public WinConditionManager(GameClock clock, IWallet wallet, int moneyGoal = DefaultGoal)
         {
             if (moneyGoal <= 0) throw new ArgumentOutOfRangeException(nameof(moneyGoal));
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));

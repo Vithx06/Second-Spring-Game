@@ -1,15 +1,13 @@
-using SecondSpring.Infrastructure.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using System;
-using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.Farming;
 using SecondSpring.Domain.Inventory;
 using SecondSpring.Domain.Time;
 
 namespace SecondSpring.Application.Services
 {
-    public sealed class FarmingService : IFarmPlotStorage, IGameTimeListener, IDisposable
+    public sealed class FarmingService : IFarmingQuery, IGameTimeListener, IDisposable
     {
         private readonly GameClock _clock;
         private readonly IInventory _inventory;
@@ -27,17 +25,6 @@ namespace SecondSpring.Application.Services
             _inventory = inventory;
             foreach (var id in ids) _plots.Add(id, new FarmPlot(id));
             _clock.Subscribe(this);
-        }
-
-        public int TotalPlotCount => GetTotalPlotCount();
-        public int PlantedCropCount => GetPlantedCropCount();
-        public int MatureCropCount => GetMatureCropCount();
-        public FarmPlotSaveData[] CapturePlots() => CaptureState().ToArray();
-        public bool TryRestorePlots(FarmPlotSaveData[] plots)
-        {
-            if (plots == null) return false;
-            try { RestoreState(plots.ToList()); return true; }
-            catch (ArgumentException) { return false; }
         }
 
         public FarmPlot GetPlot(string id) => _plots[id];
