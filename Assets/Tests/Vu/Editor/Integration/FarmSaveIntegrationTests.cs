@@ -74,7 +74,7 @@ namespace SecondSpring.Tests.Vu.Integration
             }
             Assert.AreEqual(2, plot.CurrentCrop.HarvestCount);
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult());
-            Assert.AreEqual(SaveResult.Success, farm.House.LoadWithResult());
+            Assert.AreEqual(SaveResult.Success, sessions.Saves.LoadWithResult());
             farm = sessions.Current;
             plot = farm.Farming.GetPlot("A");
             Assert.AreEqual(2, plot.CurrentCrop.HarvestCount);
@@ -90,7 +90,7 @@ namespace SecondSpring.Tests.Vu.Integration
             Assert.AreEqual(FarmPlotStatus.Residue, plot.Status);
             Assert.IsNull(plot.CurrentCrop);
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult(true));
-            Assert.AreEqual(SaveResult.Success, farm.House.LoadWithResult());
+            Assert.AreEqual(SaveResult.Success, sessions.Saves.LoadWithResult());
             farm = sessions.Current;
             plot = farm.Farming.GetPlot("A");
             Assert.AreEqual(FarmPlotStatus.Residue, plot.Status);
@@ -128,7 +128,7 @@ namespace SecondSpring.Tests.Vu.Integration
                 File.ReadAllText(SavePath), @"""HarvestCount""\s*:\s*[01]\s*,", "");
             StringAssert.DoesNotContain("HarvestCount", oldJson);
             File.WriteAllText(SavePath, oldJson);
-            Assert.AreEqual(SaveResult.Success, farm.House.LoadWithResult());
+            Assert.AreEqual(SaveResult.Success, sessions.Saves.LoadWithResult());
             farm = sessions.Current;
             Assert.AreEqual(0, farm.Farming.GetPlot("A").CurrentCrop.HarvestCount);
             var save = repository.Read();
@@ -136,7 +136,7 @@ namespace SecondSpring.Tests.Vu.Integration
             {
                 save.Plots.Single().Crop.HarvestCount = count;
                 repository.Write(save, true);
-                Assert.AreEqual(SaveResult.InvalidData, farm.House.LoadWithResult());
+                Assert.AreEqual(SaveResult.InvalidData, sessions.Saves.LoadWithResult());
                 Assert.AreSame(farm, sessions.Current);
             }
         }
@@ -156,7 +156,7 @@ namespace SecondSpring.Tests.Vu.Integration
             var order = farm.Shop.GetDailyOrder().ItemType;
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult());
             Assert.AreEqual(TradeResult.Success, farm.Shop.Buy(seed.SeedItem, 1));
-            Assert.AreEqual(SaveResult.Success, farm.House.LoadWithResult());
+            Assert.AreEqual(SaveResult.Success, sessions.Saves.LoadWithResult());
             var loaded = sessions.Current;
             Assert.AreNotSame(farm, loaded);
             Assert.AreEqual(CropType.Rice, loaded.Farming.GetPlot("A").CurrentCrop.Definition.Type);

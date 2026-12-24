@@ -7,6 +7,8 @@ namespace SecondSpring.UnityGame
 {
     public sealed class AnimalPenView : BuildingView
     {
+        [SerializeField] private AnimalType _animalType;
+        public AnimalType Species => _animalType;
         [SerializeField] private string _title = "Khu chăn nuôi";
         [Header("Hiển thị động vật trong chuồng (0 = mặc định)")]
         [SerializeField] private Vector2 _adultAnchor;
@@ -33,7 +35,7 @@ namespace SecondSpring.UnityGame
 
             public PenProfile(AnimalType type, string listTitle, string namePrefix, string youngLabel,
                 string youngIcon, string adultIcon, string produceRowLabel, string produceActionLabel,
-                string produceIcon, string harvestOneLabel, string harvestAllLabel, string[] help)
+                string produceIcon, string harvestOneLabel, string harvestAllLabel)
             {
                 Type = type;
                 ListTitle = listTitle;
@@ -46,82 +48,72 @@ namespace SecondSpring.UnityGame
                 ProduceIcon = produceIcon;
                 HarvestOneLabel = harvestOneLabel;
                 HarvestAllLabel = harvestAllLabel;
-                Help = help;
+                Help = BuildHelp(AnimalDefinition.Get(type), youngLabel);
             }
         }
 
-        private static readonly string[] CowHelp =
+        private static string[] BuildHelp(AnimalDefinition species, string youngLabel)
         {
-            "Sức chứa tối đa 20 con (tính cả bê và bò trưởng thành).",
-            "Cho ăn từ 14:00 đến trước 00:00 bằng Thức ăn gia súc (1 lần/ngày), tiêu tốn làm tròn lên (số con / 5) đơn vị.",
-            "Bê cần tích lũy 7 ngày đủ ăn để trưởng thành; bỏ ăn chỉ tạm dừng tiến độ, không chết đói.",
-            "Bò trưởng thành tạo 2 sữa mỗi 2 ngày đủ ăn; sữa tích tại chuồng không giới hạn cho đến khi thu vào kho.",
-            "Tuổi tăng mỗi ngày (tối đa 35 ngày); đạt 35 ngày bò sẽ chết già và không thu được thịt.",
-            "Chỉ thu thịt bò trưởng thành (8 thịt bò/con), có thể chọn từng con hoặc thu cả chuồng khi kho đủ chỗ."
-        };
-
-        private static readonly string[] ChickenHelp =
-        {
-            "Sức chứa tối đa 20 con (tính cả gà con và gà trưởng thành).",
-            "Cho ăn từ 07:00 đến trước 00:00 bằng Thức ăn gia cầm (1 lần/ngày), cần làm tròn lên (số con / 5) đơn vị.",
-            "Gà cần tích lũy 3 ngày đủ ăn để trưởng thành và đẻ 1 trứng/con mỗi ngày đủ ăn.",
-            "Tuổi tối đa 18 ngày; hết tuổi thọ gà sẽ chết già (trứng đã tích vẫn giữ nguyên).",
-            "Thu thịt gà trưởng thành cho 2 thịt gà/con theo ID tăng dần khi kho đủ chỗ."
-        };
-
-        private static readonly string[] DuckHelp =
-        {
-            "Sức chứa tối đa 20 con (tính cả vịt con và vịt trưởng thành).",
-            "Cho ăn từ 09:00 đến trước 00:00 bằng Thức ăn gia cầm (1 lần/ngày), cần làm tròn lên (số con / 5) đơn vị.",
-            "Vịt cần tích lũy 4 ngày đủ ăn để trưởng thành và đẻ 1 trứng/con mỗi 2 ngày đủ ăn.",
-            "Tuổi tối đa 22 ngày; hết tuổi thọ vịt sẽ chết già (trứng đã tích vẫn giữ nguyên).",
-            "Thu thịt vịt trưởng thành cho 3 thịt vịt/con theo ID tăng dần khi kho đủ chỗ."
-        };
-
-        private static readonly string[] PigHelp =
-        {
-            "Sức chứa tối đa 20 con (tính cả lợn con và lợn trưởng thành).",
-            "Cho ăn từ 11:00 đến trước 00:00 bằng Thức ăn gia súc (1 lần/ngày), cần làm tròn lên (số con / 5) đơn vị.",
-            "Lợn cần tích lũy 5 ngày đủ ăn để trưởng thành; tuổi tối đa 20 ngày, hết tuổi sẽ chết già.",
-            "Thu thịt lợn trưởng thành cho 6 thịt lợn/con theo ID tăng dần khi kho đủ chỗ."
-        };
-
-        private static readonly string[] FishHelp =
-        {
-            "Ao cá chứa tối đa 20 con (tính cả cá giống và cá trưởng thành).",
-            "Cho ăn từ 17:00 đến trước 00:00 bằng Thức ăn cho cá (1 lần/ngày), cần làm tròn lên (số con / 5) đơn vị.",
-            "Cá cần tích lũy 4 ngày đủ ăn để trưởng thành; tuổi tối đa 15 ngày, hết tuổi sẽ chết già.",
-            "Mỗi con cá trưởng thành cho 2 đơn vị thịt cá. Thu theo ID tăng dần khi kho đủ chỗ."
-        };
+            bool pond = species.Type == AnimalType.Fish;
+            string building = pond ? "ao" : "chuồng";
+            string feed = species.Category switch
+            {
+                AnimalCategory.Poultry => "thức ăn gia cầm",
+                AnimalCategory.Livestock => "thức ăn gia súc",
+                _ => "thức ăn cho cá"
+            };
+            var lines = new List<string>
+            {
+                $"Sức chứa tối đa {AnimalPen.Capacity} con, tính cả con non và con trưởng thành.",
+                $"Cho ăn một lần mỗi ngày từ {species.FeedStartHour:00}:00 đến trước 00:00. Mỗi đơn vị {feed} đủ cho tối đa 5 con.",
+                $"{youngLabel} trưởng thành sau {species.MaturityDays} ngày đủ ăn. Bỏ ăn chỉ tạm dừng tiến độ."
+            };
+            if (species.IsPeriodicProducer)
+            {
+                string product = species.Type == AnimalType.Cow ? "sữa" : "trứng";
+                string cycle = species.ProductionCycleDays == 1 ? "ngày" : $"{species.ProductionCycleDays} ngày";
+                lines.Add($"Sau khi trưởng thành, mỗi con cho {species.ProductUnits} {product} mỗi {cycle} đủ ăn. Sản phẩm tích tại chuồng cho đến khi thu.");
+            }
+            lines.Add($"{species.Name} chết già khi đủ {species.MaxAgeDays} ngày tuổi, kể cả khi bỏ ăn.");
+            lines.Add($"Mỗi con trưởng thành còn sống cho {species.HarvestYield} đơn vị thịt. Có thể thu từng con hoặc cả {building} khi kho đủ chỗ.");
+            return lines.ToArray();
+        }
 
         private static readonly PenProfile CowProfile = new PenProfile(AnimalType.Cow,
             "Danh sách bò", "Bò", "Bê", "Cow_Young", "Cow_Adult",
-            "Tạo sữa", "Thu sữa", "Milk", "Thu thịt", "Thu thịt cả chuồng", CowHelp);
+            "Tạo sữa", "Thu sữa", "Milk", "Thu thịt", "Thu thịt cả chuồng");
 
         private static readonly PenProfile ChickenProfile = new PenProfile(AnimalType.Chicken,
             "Danh sách gà", "Gà", "Gà con", "Chicken_Young", "Chicken_Adult",
-            "Đẻ trứng", "Thu trứng", "ChickenEgg", "Thu thịt", "Thu thịt cả chuồng", ChickenHelp);
+            "Đẻ trứng", "Thu trứng", "ChickenEgg", "Thu thịt", "Thu thịt cả chuồng");
 
         private static readonly PenProfile DuckProfile = new PenProfile(AnimalType.Duck,
             "Danh sách vịt", "Vịt", "Vịt con", "Duck_Young", "Duck_Adult",
-            "Đẻ trứng", "Thu trứng", "DuckEgg", "Thu thịt", "Thu thịt cả chuồng", DuckHelp);
+            "Đẻ trứng", "Thu trứng", "DuckEgg", "Thu thịt", "Thu thịt cả chuồng");
 
         private static readonly PenProfile PigProfile = new PenProfile(AnimalType.Pig,
             "Danh sách lợn", "Lợn", "Lợn con", "Pig_Young", "Pig_Adult",
-            null, null, null, "Thu thịt", "Thu thịt cả chuồng", PigHelp);
+            null, null, null, "Thu thịt", "Thu thịt cả chuồng");
 
         private static readonly PenProfile FishProfile = new PenProfile(AnimalType.Fish,
             "Danh sách cá", "Cá", "Cá giống", "Fish_Young", "Fish_Adult",
-            null, null, null, "Thu thịt cá", "Thu thịt cá cả ao", FishHelp);
+            null, null, null, "Thu thịt cá", "Thu thịt cá cả ao");
 
         private readonly Dictionary<string, Sprite> _icons = new Dictionary<string, Sprite>();
         private SpriteRenderer _adultWorldSprite;
         private SpriteRenderer _youngWorldSprite;
         private bool _worldSpritesReady;
-        private AnimalController Farm => FarmHud.Instance.Animals;
-        private AnimalPen Pen => Farm.Registry.GetPen(Profile.Type);
-        private IReadOnlyList<Animal> Animals => Pen.Animals;
-        private PenProfile _profile;
+        private AnimalController _controller;
+        internal void Bind(AnimalController controller)
+        {
+            _controller = controller;
+            _selectedId = 0;
+            _noticeUntil = 0;
+            SyncSelection();
+        }
+
+        private IReadOnlyList<Animal> Animals => _controller.GetAnimals(Profile.Type);
+        private int StoredProducts => _controller.GetStoredProducts(Profile.Type);
         private string _notice;
         private int _selectedId;
         private const int PenCapacity = AnimalPen.Capacity;
@@ -143,35 +135,30 @@ namespace SecondSpring.UnityGame
         protected override string Title => _title;
         protected override string[] HelpItems => Profile.Help;
 
-        private PenProfile Profile => _profile ??= ResolveProfile();
+        private PenProfile Profile => _animalType switch
+        {
+            AnimalType.Chicken => ChickenProfile,
+            AnimalType.Duck => DuckProfile,
+            AnimalType.Pig => PigProfile,
+            AnimalType.Fish => FishProfile,
+            AnimalType.Cow => CowProfile,
+            _ => throw new System.ArgumentOutOfRangeException(nameof(_animalType))
+        };
 
         private static Rect ListViewport => new Rect(FarmGuiTheme.ContentArea.x + 12,
             FarmGuiTheme.ContentArea.y + ListTop, ListWidth - 24, ListHeight);
 
-        private PenProfile ResolveProfile()
-        {
-            return _title switch
-            {
-                "Chuồng gà" => ChickenProfile,
-                "Chuồng vịt" => DuckProfile,
-                "Chuồng lợn" => PigProfile,
-                "Ao cá" => FishProfile,
-                _ => CowProfile
-            };
-        }
-
         private void LateUpdate()
         {
-            if (Profile.Type == AnimalType.Fish || FarmHud.Instance == null
-                || FarmHud.Instance.Animals == null || Sprite == null)
+            if (Profile.Type == AnimalType.Fish || _controller == null || Sprite == null)
                 return;
 
             EnsureWorldSprites();
             UpdateWorldSpriteTransform(_adultWorldSprite, true);
             UpdateWorldSpriteTransform(_youngWorldSprite, false);
-            int adultCount = Pen.AdultCount;
+            int adultCount = _controller.GetAdultCount(Profile.Type);
             bool hasAdult = adultCount > 0;
-            bool hasYoung = Pen.Animals.Count > adultCount;
+            bool hasYoung = Animals.Count > adultCount;
             if (_adultWorldSprite != null) _adultWorldSprite.enabled = hasAdult;
             if (_youngWorldSprite != null) _youngWorldSprite.enabled = hasYoung;
         }
@@ -246,7 +233,7 @@ namespace SecondSpring.UnityGame
 
         internal void DrawFeedReminder(Camera camera)
         {
-            if (!Farm.Service.NeedsFeed(Profile.Type)) return;
+            if (!_controller.NeedsFeed(Profile.Type)) return;
             // Đặt ngay bên trong chuồng/ao, tránh che con vật ngoài sân.
             var anchor = Profile.Type switch
             {
@@ -433,7 +420,7 @@ namespace SecondSpring.UnityGame
         {
             var mouse = Mouse.current;
             bool hover = mouse != null && rect.Contains(FarmGuiTheme.WindowPoint(mouse.position.ReadValue()));
-            bool hasProduce = Pen.StoredProducts > 0;
+            bool hasProduce = StoredProducts > 0;
 
             Color border = hasProduce ? new Color32(177, 148, 115, 255) : new Color32(215, 191, 161, 255);
             Color fill = hasProduce || hover
@@ -444,8 +431,8 @@ namespace SecondSpring.UnityGame
 
             DrawIcon(new Rect(rect.x + 8, rect.center.y - 10, 20, 20), profile.ProduceIcon);
             FarmGuiTheme.ColoredLabel(new Rect(rect.x + 28, rect.y, 30, rect.height),
-                Pen.StoredProducts.ToString(), new Color32(143, 88, 34, 255),
-                Pen.StoredProducts >= 1000 ? 10 : 13, true, TextAnchor.MiddleCenter);
+                StoredProducts.ToString(), new Color32(143, 88, 34, 255),
+                StoredProducts >= 1000 ? 10 : 13, true, TextAnchor.MiddleCenter);
 
             FarmGuiTheme.Fill(new Rect(rect.x + 59, rect.y + 7, 1, rect.height - 14),
                 new Color32(215, 191, 161, 255));
@@ -478,7 +465,7 @@ namespace SecondSpring.UnityGame
             DetailRow(card, 122, "Giai đoạn", animal.IsAdult() ? "Trưởng thành" : profile.YoungLabel);
             DetailRow(card, 146, "Tuổi", animal.Age + " / " + animal.Definition.MaxAgeDays + " ngày",
                 animal.Definition.MaxAgeDays - animal.Age <= 2 ? new Color32(196, 98, 72, 255) : (Color?)null);
-            DetailRow(card, 170, "Phát triển", animal.GrowthProgress + " / " + animal.Definition.MaturityDays + " ngày ăn");
+            DetailRow(card, 170, "Phát triển", animal.GrowthProgress + " / " + animal.MaturityDays + " ngày ăn");
             if (profile.HasProduce)
             {
                 int progress = ((PeriodicProductAnimal)animal).ProductionProgress;
@@ -605,51 +592,44 @@ namespace SecondSpring.UnityGame
             _scrollTarget = Mathf.Clamp(_scrollTarget, 0, limit);
         }
 
-        private bool HasAdult()
-        {
-            foreach (var animal in Animals)
-                if (animal.IsAdult()) return true;
-            return false;
-        }
+        private bool HasAdult() => _controller.GetAdultCount(Profile.Type) > 0;
+
         private string FeedStatus()
         {
             if (Animals.Count == 0) return "Mua con giống tại chợ";
-            if (Pen.FedDay == FarmHud.Instance.Day) return "Đã cho ăn hôm nay";
-            if (!Farm.Service.NeedsFeed(Profile.Type)) return $"Cho ăn từ {Pen.Definition.FeedStartHour:00}:00";
-            int available = FarmHud.Instance.Session.Inventory.GetQuantity(Pen.Definition.FeedItem);
-            return $"Cần {Pen.GetFeedRequired()} thức ăn, kho có {available}";
+            var feed = _controller.GetFeedInfo(Profile.Type);
+            if (feed.fedToday) return "Đã cho ăn hôm nay";
+            if (!_controller.NeedsFeed(Profile.Type)) return $"Cho ăn từ {feed.startHour:00}:00";
+            return $"Cần {feed.required} thức ăn, kho có {feed.available}";
         }
 
         private void Feed()
         {
-            if (!Farm.Service.NeedsFeed(Profile.Type)) Notify(FeedStatus());
-            else Notify(Farm.Service.FeedPen(Profile.Type) ? "Đã cho ăn" : "Không đủ thức ăn");
+            if (!_controller.NeedsFeed(Profile.Type)) Notify(FeedStatus());
+            else Notify(_controller.FeedPen(Profile.Type) ? "Đã cho ăn" : "Không đủ thức ăn");
         }
 
         private void CollectProducts()
         {
-            if (Pen.StoredProducts == 0)
+            if (StoredProducts == 0)
             {
                 Notify("Chưa có sản phẩm");
                 return;
             }
-            int before = Pen.StoredProducts;
-            if (Pen.Definition.ProductItem != null)
-                Farm.Service.CollectProducts(Profile.Type);
-            int received = before - Pen.StoredProducts;
-            Notify(received > 0 ? $"Đã thu {received}, còn {Pen.StoredProducts}" : "Kho đã đầy");
+            int received = _controller.CollectProducts(Profile.Type);
+            Notify(received > 0 ? $"Đã thu {received}, còn {StoredProducts}" : "Kho đã đầy");
         }
 
         private void HarvestSelected(int id)
         {
-            bool success = Farm.Service.HarvestAnimal(Profile.Type, id);
+            bool success = _controller.HarvestAnimal(Profile.Type, id);
             Notify(success ? "Đã nhập thịt vào kho" : "Không đủ chỗ trong kho");
             SyncSelection();
         }
 
         private void HarvestAll()
         {
-            bool success = Farm.Service.HarvestAllAdults(Profile.Type);
+            bool success = _controller.HarvestAllAdults(Profile.Type);
             Notify(success ? "Đã thu tất cả con trưởng thành" : "Không đủ chỗ trong kho");
             SyncSelection();
         }

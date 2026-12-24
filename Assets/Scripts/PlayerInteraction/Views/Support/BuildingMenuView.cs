@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using SecondSpring.Application.Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,14 +17,21 @@ namespace SecondSpring.UnityGame
         private Camera _sceneCamera;
         private BuildingView _selected;
 
-        private void Awake()
+        private FarmHud _hud;
+        internal IReadOnlyList<BuildingView> Targets => _targets;
+
+        internal void Initialize(FarmHud hud, GameClockController clock, FarmSessionController sessions,
+            System.Func<SaveResult> load)
         {
+            _hud = hud;
             _sceneCamera = GetComponent<Camera>();
-            _flow = new FarmFlowView(_sceneCamera, _homeBackground, _homeButtons, _grass, _rock, _mole, _hole);
+            _flow = new FarmFlowView(_sceneCamera, clock, sessions, load,
+                _homeBackground, _homeButtons, _grass, _rock, _mole, _hole);
         }
 
         private void Update()
         {
+            FarmGuiTheme.HudInset = _hud.BottomInset;
             var mouse = Mouse.current;
             if (_flow.Tick())
             {
@@ -64,7 +73,7 @@ namespace SecondSpring.UnityGame
                 return;
 
             Vector2 pointer = mouse.position.ReadValue();
-            if (FarmHud.Instance != null && FarmHud.Instance.ContainsScreenPoint(pointer))
+            if (_hud.ContainsScreenPoint(pointer))
                 return;
             if (!_sceneCamera.pixelRect.Contains(pointer))
                 return;

@@ -55,9 +55,7 @@ namespace SecondSpring.Application.Services
         public bool HasSaveGame() => _saveManager?.HasSaveGame() == true;
         public (DateTime savedAt, int day, int balance)? GetSaveInfo() => _saveManager?.GetSaveInfo();
         public bool SaveGame() => SaveWithResult() == SaveResult.Success;
-        public bool LoadGame() => LoadWithResult() == SaveResult.Success;
 
         public SaveResult SaveWithResult(bool overwrite = false) => _saveManager?.SaveWithResult(overwrite) ?? SaveResult.Blocked;
-        public SaveResult LoadWithResult() => _saveManager?.LoadWithResult() ?? SaveResult.Blocked;
     }
 }

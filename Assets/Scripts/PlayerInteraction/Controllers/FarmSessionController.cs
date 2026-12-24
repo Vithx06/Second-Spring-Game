@@ -26,7 +26,7 @@ namespace SecondSpring.UnityGame
 
         private void BindSession(FarmSession session)
         {
-            var animals = new AnimalController(session.Pens, session.Animals);
+            var animals = new AnimalController(session);
             var minigames = new MinigameController(session.Minigames);
             Current = session;
             Animals = animals;
