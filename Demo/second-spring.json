@@ -1,0 +1,751 @@
+{
+  "Balance": 5000,
+  "Clock": {
+    "CurrentDay": 15,
+    "CurrentHour": 9,
+    "ElapsedSeconds": 0,
+    "SpeedMultiplier": 1
+  },
+  "DailyOrder": {
+    "Completed": false,
+    "Day": 15,
+    "Item": "Rice",
+    "Reward": 160
+  },
+  "Herd": {
+    "NextId": 24,
+    "Pens": [
+      {
+        "Animals": [
+          {
+            "Age": 10,
+            "GrowthProgress": 5,
+            "Id": 6,
+            "ProductionProgress": 0
+          },
+          {
+            "Age": 10,
+            "GrowthProgress": 5,
+            "Id": 7,
+            "ProductionProgress": 0
+          },
+          {
+            "Age": 10,
+            "GrowthProgress": 5,
+            "Id": 8,
+            "ProductionProgress": 0
+          },
+          {
+            "Age": 10,
+            "GrowthProgress": 5,
+            "Id": 9,
+            "ProductionProgress": 0
+          },
+          {
+            "Age": 2,
+            "GrowthProgress": 2,
+            "Id": 17,
+            "ProductionProgress": 0
+          },
+          {
+            "Age": 2,
+            "GrowthProgress": 2,
+            "Id": 18,
+            "ProductionProgress": 0
+          }
+        ],
+        "FedDay": 14,
+        "StoredProducts": 8,
+        "Type": 0
+      },
+      {
+        "Animals": [
+          {
+            "Age": 11,
+            "GrowthProgress": 6,
+            "Id": 3,
+            "ProductionProgress": 1
+          },
+          {
+            "Age": 11,
+            "GrowthProgress": 6,
+            "Id": 4,
+            "ProductionProgress": 1
+          },
+          {
+            "Age": 11,
+            "GrowthProgress": 6,
+            "Id": 5,
+            "ProductionProgress": 1
+          },
+          {
+            "Age": 2,
+            "GrowthProgress": 2,
+            "Id": 19,
+            "ProductionProgress": 0
+          }
+        ],
+        "FedDay": 14,
+        "StoredProducts": 3,
+        "Type": 1
+      },
+      {
+        "Animals": [
+          {
+            "Age": 13,
+            "GrowthProgress": 9,
+            "Id": 1,
+            "ProductionProgress": 0
+          },
+          {
+            "Age": 13,
+            "GrowthProgress": 9,
+            "Id": 2,
+            "ProductionProgress": 0
+          },
+          {
+            "Age": 2,
+            "GrowthProgress": 2,
+            "Id": 20,
+            "ProductionProgress": 0
+          }
+        ],
+        "FedDay": 14,
+        "StoredProducts": 4,
+        "Type": 2
+      },
+      {
+        "Animals": [
+          {
+            "Age": 10,
+            "GrowthProgress": 7,
+            "Id": 10,
+            "ProductionProgress": null
+          },
+          {
+            "Age": 10,
+            "GrowthProgress": 7,
+            "Id": 11,
+            "ProductionProgress": null
+          },
+          {
+            "Age": 2,
+            "GrowthProgress": 2,
+            "Id": 21,
+            "ProductionProgress": null
+          }
+        ],
+        "FedDay": 14,
+        "StoredProducts": 0,
+        "Type": 3
+      },
+      {
+        "Animals": [
+          {
+            "Age": 8,
+            "GrowthProgress": 6,
+            "Id": 12,
+            "ProductionProgress": null
+          },
+          {
+            "Age": 8,
+            "GrowthProgress": 6,
+            "Id": 13,
+            "ProductionProgress": null
+          },
+          {
+            "Age": 8,
+            "GrowthProgress": 6,
+            "Id": 14,
+            "ProductionProgress": null
+          },
+          {
+            "Age": 8,
+            "GrowthProgress": 6,
+            "Id": 15,
+            "ProductionProgress": null
+          },
+          {
+            "Age": 8,
+            "GrowthProgress": 6,
+            "Id": 16,
+            "ProductionProgress": null
+          },
+          {
+            "Age": 2,
+            "GrowthProgress": 2,
+            "Id": 22,
+            "ProductionProgress": null
+          },
+          {
+            "Age": 2,
+            "GrowthProgress": 2,
+            "Id": 23,
+            "ProductionProgress": null
+          }
+        ],
+        "FedDay": 14,
+        "StoredProducts": 0,
+        "Type": 4
+      }
+    ]
+  },
+  "InventoryItems": {
+    "RiceSeed": 12,
+    "CornSeed": 4,
+    "SugarcaneSeed": 4,
+    "StrawberrySeed": 4,
+    "AppleSeed": 4,
+    "OrangeSeed": 4,
+    "RoseSeed": 4,
+    "OrchidSeed": 4,
+    "FertilizerSpeed": 9,
+    "FertilizerYield": 9,
+    "ChickenEgg": 12,
+    "Milk": 4,
+    "DuckEgg": 3,
+    "Strawberry": 3,
+    "Apple": 4,
+    "Orange": 4,
+    "Rice": 7,
+    "PoultryFeed": 20,
+    "LivestockFeed": 16,
+    "FishFeed": 12
+  },
+  "Minigame": {
+    "Day": 15,
+    "HasInvitation": false,
+    "Hour": 9,
+    "Invitation": 0,
+    "PendingRewards": [ ]
+  },
+  "Plots": [
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Rice",
+        "Waterings": 0,
+        "Yield": 3
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 01",
+      "Phase": 6
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 1,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Rice",
+        "Waterings": 0,
+        "Yield": 5
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 02",
+      "Phase": 6
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Corn",
+        "Waterings": 0,
+        "Yield": 3
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 03",
+      "Phase": 6
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Sugarcane",
+        "Waterings": 0,
+        "Yield": 3
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 04",
+      "Phase": 6
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Strawberry",
+        "Waterings": 0,
+        "Yield": 3
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 05",
+      "Phase": 6
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Apple",
+        "Waterings": 0,
+        "Yield": 4
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 06",
+      "Phase": 6
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Orange",
+        "Waterings": 0,
+        "Yield": 4
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 07",
+      "Phase": 6
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Rose",
+        "Waterings": 0,
+        "Yield": 2
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 08",
+      "Phase": 6
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Orchid",
+        "Waterings": 0,
+        "Yield": 2
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 09",
+      "Phase": 6
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 1,
+        "NextStageFactor": 1,
+        "Species": "Strawberry",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 24,
+      "HoursLeft": 23,
+      "Id": "Ô đất 10",
+      "Phase": 5
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 1,
+        "NextStageFactor": 1,
+        "Species": "Apple",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 11",
+      "Phase": 5
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 1,
+        "NextStageFactor": 1,
+        "Species": "Orange",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 48,
+      "HoursLeft": 47,
+      "Id": "Ô đất 12",
+      "Phase": 5
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Rice",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 24,
+      "HoursLeft": 1,
+      "Id": "Ô đất 13",
+      "Phase": 4
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Corn",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 48,
+      "HoursLeft": 24,
+      "Id": "Ô đất 14",
+      "Phase": 4
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Sugarcane",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 48,
+      "HoursLeft": 24,
+      "Id": "Ô đất 15",
+      "Phase": 4
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Strawberry",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 48,
+      "HoursLeft": 24,
+      "Id": "Ô đất 16",
+      "Phase": 4
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Apple",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 96,
+      "HoursLeft": 72,
+      "Id": "Ô đất 17",
+      "Phase": 4
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Orange",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 120,
+      "HoursLeft": 96,
+      "Id": "Ô đất 18",
+      "Phase": 4
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Rose",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 48,
+      "HoursLeft": 24,
+      "Id": "Ô đất 19",
+      "Phase": 4
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Orchid",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 72,
+      "HoursLeft": 48,
+      "Id": "Ô đất 20",
+      "Phase": 4
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 2,
+        "HarvestCount": 0,
+        "NextStageFactor": 0.75,
+        "Species": "Rice",
+        "Waterings": 1,
+        "Yield": 0
+      },
+      "Duration": 18,
+      "HoursLeft": 15,
+      "Id": "Ô đất 21",
+      "Phase": 4
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 1,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Rice",
+        "Waterings": 0,
+        "Yield": 0
+      },
+      "Duration": 24,
+      "HoursLeft": 24,
+      "Id": "Ô đất 22",
+      "Phase": 3
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 1,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Corn",
+        "Waterings": 0,
+        "Yield": 0
+      },
+      "Duration": 48,
+      "HoursLeft": 48,
+      "Id": "Ô đất 23",
+      "Phase": 3
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 1,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Sugarcane",
+        "Waterings": 0,
+        "Yield": 0
+      },
+      "Duration": 48,
+      "HoursLeft": 48,
+      "Id": "Ô đất 24",
+      "Phase": 3
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 1,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Strawberry",
+        "Waterings": 0,
+        "Yield": 0
+      },
+      "Duration": 48,
+      "HoursLeft": 48,
+      "Id": "Ô đất 25",
+      "Phase": 3
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Rice",
+        "Waterings": 0,
+        "Yield": 0
+      },
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 26",
+      "Phase": 7
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Rice",
+        "Waterings": 0,
+        "Yield": 0
+      },
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 27",
+      "Phase": 7
+    },
+    {
+      "Crop": {
+        "DroughtLoss": false,
+        "DryHours": 0,
+        "Fertilizer": 0,
+        "HarvestCount": 0,
+        "NextStageFactor": 1,
+        "Species": "Rice",
+        "Waterings": 0,
+        "Yield": 0
+      },
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 28",
+      "Phase": 7
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 29",
+      "Phase": 2
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 30",
+      "Phase": 2
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 31",
+      "Phase": 2
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 32",
+      "Phase": 2
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 33",
+      "Phase": 0
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 34",
+      "Phase": 0
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 35",
+      "Phase": 0
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 36",
+      "Phase": 0
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 37",
+      "Phase": 0
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 38",
+      "Phase": 0
+    },
+    {
+      "Crop": null,
+      "Duration": 0,
+      "HoursLeft": 0,
+      "Id": "Ô đất 39",
+      "Phase": 0
+    }
+  ],
+  "SavedAt": "2026-12-24T11:32:02.8605942Z",
+  "Status": 0
+}
