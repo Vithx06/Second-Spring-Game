@@ -150,11 +150,33 @@ Khi tải ván, game giữ số dư đã lưu và xét thắng thua theo cấu h
 
 ## Xử lý ngoại lệ
 
+Các tình huống nghiệp vụ thông thường như thiếu tiền, kho đầy hoặc chưa đủ điều kiện gieo hạt được xử lý bằng giá trị trả về.
+
+| Ngoại lệ | Trường hợp phát sinh | Cách xử lý |
+|---|---|---|
+| `ArgumentNullException` | Thiếu đối tượng phụ thuộc bắt buộc. | Từ chối khởi tạo đối tượng. |
+| `ArgumentException`<br>`ArgumentOutOfRangeException` | Tham số cấu hình hoặc dữ liệu khôi phục không hợp lệ. | Dừng khởi tạo nếu cấu hình sai. Khi tải, trả về `InvalidData` và giữ nguyên ván hiện tại. |
+| `InvalidOperationException` | Cảnh thiếu cấu hình, trùng mã ô đất hoặc thiếu thành phần hiển thị. | `GameBootstrap` dừng khởi tạo và ghi nguyên nhân vào Console. |
+| `InvalidSaveDataException` | Bản lưu hỏng, trùng mã ô đất hoặc chứa trạng thái cây không hợp lệ. | Từ chối tải, trả về `InvalidData` và giữ nguyên ván hiện tại. |
+| `InvalidDataException` | Dữ liệu ghi vượt giới hạn 4 MiB. | Hủy ghi, giữ bản lưu cũ và trả về `InvalidData`. |
+| `SerializationException`<br>`XmlException`<br>`FormatException`<br>`OverflowException` | Lỗi chuyển đổi dữ liệu hoặc giá trị vượt phạm vi biểu diễn. | Trả về `InvalidData`. Khi đọc JSON, `JsonSaveRepository` cũng nhận diện các lỗi này nếu Unity bọc chúng trong `TargetInvocationException`. |
+| `IOException`<br>`UnauthorizedAccessException`<br>`SecurityException`<br>`NotSupportedException` | Lỗi đọc ghi tệp, thiếu quyền truy cập hoặc thao tác lưu trữ không được hỗ trợ. | Trả về `StorageError` khi lưu hoặc tải. Khi xem trước, ẩn thông tin bản lưu nếu không đọc được. |
+
+`InvalidSaveDataException` là ngoại lệ do nhóm định nghĩa, kế thừa `BusinessException` để biểu diễn lỗi dữ liệu bản lưu.
+
 ## Kiểm thử
 
 Các bài kiểm thử nằm trong `Assets/Tests`, gồm kiểm thử đơn vị (`Unit`) và kiểm thử tích hợp (`Integration`) cho từng phân hệ.
 
-Trong Unity, chọn **Window → General → Test Runner → EditMode → Run All** để chạy toàn bộ bộ kiểm thử.
+Trong Unity, chọn **Window → General → Test Runner → EditMode → Run All** để chạy cả 64 ca kiểm thử. Có thể lọc theo thành viên trong Test Runner.
+
+| Thành viên | Thư mục | Số ca |
+|---|---|---:|
+| Vũ (`Vu`) | `Assets/Tests/Vu/Editor` | 34 |
+| Vinh (`Vinh`) | `Assets/Tests/Vinh/Editor` | 30 |
+| **Tổng** | | **64** |
+
+Chạy `ExceptionIntegrationTests` trong Unity EditMode để kiểm tra bốn tình huống ngoại lệ do Vũ phụ trách. Hai ca dùng bản xem trước của cảnh để mô phỏng thiếu thành phần hiển thị hoặc ảnh cây trồng. Hai ca còn lại kiểm tra khả năng thử lại sau lỗi quyền truy cập hoặc bản lưu trùng mã ô đất.
 
 ## Hướng dẫn cài đặt và chơi game
 

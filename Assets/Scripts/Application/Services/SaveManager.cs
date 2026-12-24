@@ -20,15 +20,25 @@ namespace SecondSpring.Application.Services
         private readonly Func<SaveGame> _capture;
         private readonly Func<SaveGame, GameClock, bool> _restore;
         private bool _busy;
-        public bool HasSaveGame() => _repository.Exists();
+        // Giao diện chỉ cần biết có thể hiển thị lựa chọn tải hay không.
+        public bool HasSaveGame()
+        {
+            try { return _repository.Exists(); }
+            catch (Exception ex) when (IsStorageError(ex)) { return false; }
+        }
+
+        private static bool IsStorageError(Exception ex) =>
+            ex is IOException || ex is UnauthorizedAccessException
+            || ex is System.Security.SecurityException || ex is NotSupportedException;
 
         // Đọc thông tin để người chơi nhận diện bản lưu. Không thay đổi phiên đang chạy.
         public (DateTime savedAt, int day, int balance)? GetSaveInfo()
         {
-            if (_busy || !HasSaveGame()) return null;
+            if (_busy) return null;
             (DateTime savedAt, int day, int balance)? info = null;
             Run(() =>
             {
+                if (!_repository.Exists()) return SaveResult.Missing;
                 var data = _repository.Read();
                 if (!Validate(data, out _)) return SaveResult.InvalidData;
                 info = (data.SavedAt, data.Clock.CurrentDay, data.Balance);
@@ -60,10 +70,10 @@ namespace SecondSpring.Application.Services
         public SaveResult SaveWithResult(bool overwrite = false)
         {
             if (_busy || !_canSave()) return SaveResult.Blocked;
-            if (HasSaveGame() && !overwrite) return SaveResult.ConfirmationRequired;
 
             return Run(() =>
             {
+                if (!overwrite && _repository.Exists()) return SaveResult.ConfirmationRequired;
                 var snapshot = _capture();
                 // Thời điểm lưu chỉ dùng để nhận diện bản lưu, không cộng giờ khi tải.
                 snapshot.SavedAt = DateTime.UtcNow;
@@ -74,10 +84,10 @@ namespace SecondSpring.Application.Services
         public SaveResult LoadWithResult()
         {
             if (_busy || !_canSave()) return SaveResult.Blocked;
-            if (!HasSaveGame()) return SaveResult.Missing;
 
             return Run(() =>
             {
+                if (!_repository.Exists()) return SaveResult.Missing;
                 var data = _repository.Read();
                 if (!Validate(data, out var clock)) return SaveResult.InvalidData;
 
@@ -97,8 +107,7 @@ namespace SecondSpring.Application.Services
             {
                 return SaveResult.InvalidData;
             }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException
-                || ex is System.Security.SecurityException || ex is NotSupportedException)
+            catch (Exception ex) when (IsStorageError(ex))
             {
                 return SaveResult.StorageError;
             }

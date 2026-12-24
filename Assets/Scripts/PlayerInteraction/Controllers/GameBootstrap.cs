@@ -26,9 +26,10 @@ namespace SecondSpring.UnityGame
             {
                 if (_config == null) throw new InvalidOperationException("Chưa gắn GameConfig.");
                 if (_menu.Plots == null) throw new InvalidOperationException("Chưa gắn hệ thống ô đất.");
+                var ids = _menu.Plots.PreparePlots();
                 _clock.Initialize(_config.CreateSettings());
                 var repository = new JsonSaveRepository(UnityEngine.Application.persistentDataPath);
-                _sessions = new FarmSessionController(_clock.Clock, _menu.Plots.PlotIds(), repository);
+                _sessions = new FarmSessionController(_clock.Clock, ids, repository);
             }
             catch (Exception error) when (error is ArgumentException || error is InvalidOperationException)
             {

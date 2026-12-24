@@ -51,7 +51,7 @@ namespace SecondSpring.Tests.Vu.Integration
                     .SelectMany(root => root.GetComponentsInChildren<PlantSystemView>(true)).Single();
                 var tiles = view.GetComponentsInChildren<BoxCollider2D>();
                 Assert.AreEqual(39, tiles.Length);
-                var ids = view.PlotIds();
+                var ids = view.PreparePlots();
                 CollectionAssert.AreEquivalent(Enumerable.Range(1, 39).Select(i => $"Ô đất {i:00}"), ids);
                 tiles[0].name = "Đổi tên GameObject";
                 CollectionAssert.AreEqual(ids, view.PlotIds());
