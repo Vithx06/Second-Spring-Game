@@ -6,6 +6,7 @@ namespace SecondSpring.Domain.Animals
     {
         public int Id { get; }
         public AnimalDefinition Definition { get; }
+        public int MaturityDays => Definition.MaturityDays;
         public int Age { get; private set; }
         public int GrowthProgress { get; private set; }
         public bool IsDead() => Age >= Definition.MaxAgeDays;
@@ -19,7 +20,7 @@ namespace SecondSpring.Domain.Animals
         }
 
         // Mức trưởng thành phụ thuộc vào số ngày được ăn đủ.
-        public bool IsAdult() => GrowthProgress >= Definition.MaturityDays;
+        public bool IsAdult() => GrowthProgress >= MaturityDays;
 
         public int GetHarvestYield() => !IsDead() && IsAdult() ? Definition.HarvestYield : 0;
 
@@ -46,7 +47,7 @@ namespace SecondSpring.Domain.Animals
         internal virtual bool TryRestoreProgress(int age, int growth, int production)
         {
             if (age < 0 || age >= Definition.MaxAgeDays || growth < 0 || growth > age
-                || growth > Definition.MaturityDays || production != 0) return false;
+                || growth > MaturityDays || production != 0) return false;
 
             Age = age;
             GrowthProgress = growth;
@@ -60,8 +61,10 @@ namespace SecondSpring.Domain.Animals
 
         public virtual void RestoreState(AnimalSaveData data)
         {
-            if (data == null || data.Id != Id || (Definition.IsPeriodicProducer && !data.ProductionProgress.HasValue)
-                || !TryRestoreProgress(data.Age, data.GrowthProgress, data.ProductionProgress ?? 0))
+            if (data == null || data.Id != Id || (Definition.IsPeriodicProducer && !data.ProductionProgress.HasValue))
+                throw new ArgumentException("Dữ liệu vật nuôi không hợp lệ.");
+
+            if (!TryRestoreProgress(data.Age, data.GrowthProgress, data.ProductionProgress ?? 0))
                 throw new ArgumentException("Tuổi hoặc tiến độ của vật nuôi không hợp lệ.");
         }
 
@@ -94,7 +97,7 @@ namespace SecondSpring.Domain.Animals
         internal override bool TryRestoreProgress(int age, int growth, int production)
         {
             if (production < 0 || production >= Definition.ProductionCycleDays
-                || (production > 0 && (growth != Definition.MaturityDays || production > age - growth)))
+                || (production > 0 && (growth != MaturityDays || production > age - growth)))
                 return false;
 
             if (!base.TryRestoreProgress(age, growth, 0)) return false;

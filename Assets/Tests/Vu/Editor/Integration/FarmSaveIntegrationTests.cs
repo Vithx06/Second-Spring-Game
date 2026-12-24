@@ -162,7 +162,7 @@ namespace SecondSpring.Tests.Vu.Integration
             Assert.AreEqual(CropType.Rice, loaded.Farming.GetPlot("A").CurrentCrop.Definition.Type);
             Assert.IsNull(loaded.Farming.GetPlot("B").CurrentCrop);
             Assert.AreEqual(1, loaded.Inventory.GetQuantity(ItemType.RiceSeed));
-            Assert.AreEqual(980, loaded.Wallet.Balance);
+            Assert.AreEqual(80, loaded.Wallet.Balance);
             Assert.AreEqual(order, loaded.Shop.GetDailyOrder().ItemType);
         }
     }

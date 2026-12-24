@@ -1,3 +1,4 @@
+using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.Wallet;
 using System;
 using SecondSpring.Domain.Animals;
@@ -5,7 +6,7 @@ using SecondSpring.Domain.Time;
 
 namespace SecondSpring.Application.Services
 {
-    public sealed class AnimalPurchaseService
+    public sealed class AnimalPurchaseService : IAnimalPurchaseService
     {
         private readonly AnimalPenRegistry _registry;
         private readonly IWallet _wallet;

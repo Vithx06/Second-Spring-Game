@@ -138,7 +138,7 @@ namespace SecondSpring.Tests.Vinh.Integration
             farm.Clock.SetSpeed(2);
             farm.Clock.Advance(150.123);
             Assert.IsTrue(farm.Shop.TryRestoreState(new DailyOrderSaveData
-                { Day = 2, Item = "ChickenEgg", RewardAmount = 100 }));
+                { Day = 2, Item = "ChickenEgg", RewardAmount = 200 }));
             Assert.IsTrue(farm.Inventory.TryAdd(ItemType.ChickenEgg, 13));
             Assert.AreEqual(TradeResult.Success, farm.Shop.CompleteDailyOrder());
             Assert.IsTrue(farm.Farming.Till(farm.Farming.GetPlot("A")));
@@ -175,7 +175,7 @@ namespace SecondSpring.Tests.Vinh.Integration
             // Khôi phục số dư sát mục tiêu rồi bán đúng một quả trứng ở ngày cuối.
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult());
             var data = _repository.Read();
-            data.Balance = 99995;
+            data.Balance = 99990;
             Assert.IsTrue(_repository.Write(data, true));
             Assert.AreEqual(SaveResult.Success, farm.House.LoadWithResult());
             farm = _sessions.Current;
@@ -200,15 +200,16 @@ namespace SecondSpring.Tests.Vinh.Integration
             var farm = _sessions.Current;
             var animals = farm.Animals;
             const AnimalType type = AnimalType.Chicken;
+            farm.Wallet.RestoreState(130);
             Assert.AreEqual(TradeResult.Success, farm.Shop.BuyAnimal(type, 5));
-            Assert.AreEqual(TradeResult.Success, farm.Shop.Buy(ItemType.PoultryFeed, 4));
+            Assert.AreEqual(TradeResult.Success, farm.Shop.Buy(ItemType.PoultryFeed, 6));
             var pen = farm.Pens.GetPen(type);
-            for (int day = 1; day <= 4; day++)
+            for (int day = 1; day <= 6; day++)
             {
                 Assert.IsTrue(animals.FeedPen(type));
                 Assert.IsFalse(animals.FeedPen(type));
                 farm.Clock.Advance(GameClock.RealSecondsPerDay);
-                Assert.AreEqual(day == 4 ? 5 : 0, pen.StoredProducts);
+                Assert.AreEqual(day == 6 ? 5 : 0, pen.StoredProducts);
             }
 
             Assert.AreEqual(0, farm.Inventory.GetQuantity(ItemType.PoultryFeed));
@@ -223,7 +224,7 @@ namespace SecondSpring.Tests.Vinh.Integration
             Assert.AreEqual(3, animals.CollectProducts(type));
             Assert.AreEqual(0, pen.StoredProducts);
             Assert.AreEqual(100, farm.Inventory.GetQuantity(ItemType.ChickenEgg));
-            Assert.AreEqual(895, farm.Wallet.Balance);
+            Assert.AreEqual(30, farm.Wallet.Balance);
         }
 
         [Test]
