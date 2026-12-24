@@ -4,6 +4,9 @@ using System.Xml;
 using System;
 using SecondSpring.Application.Data;
 using SecondSpring.Application.Interfaces;
+using SecondSpring.Domain;
+using SecondSpring.Domain.Time;
+using SecondSpring.Domain.Animals;
 using SecondSpring.Domain.MainHouse;
 using SecondSpring.Exceptions;
 
@@ -12,9 +15,10 @@ namespace SecondSpring.Application.Services
     public sealed class SaveManager
     {
         private readonly ISaveRepository _repository;
+        private readonly GameSettings _settings;
         private readonly Func<bool> _canSave;
         private readonly Func<SaveGame> _capture;
-        private readonly Func<SaveGame, bool> _restore;
+        private readonly Func<SaveGame, GameClock, bool> _restore;
         private bool _busy;
         public bool HasSaveGame() => _repository.Exists();
 
@@ -26,24 +30,24 @@ namespace SecondSpring.Application.Services
             Run(() =>
             {
                 var data = _repository.Read();
-                if (!Validate(data, out var savedAt)) return SaveResult.InvalidData;
-                info = (savedAt, data.Clock.CurrentDay, data.Balance);
+                if (!Validate(data, out _)) return SaveResult.InvalidData;
+                info = (data.SavedAt, data.Clock.CurrentDay, data.Balance);
                 return SaveResult.Success;
             });
             return info;
         }
 
-        private static bool Validate(SaveGame data, out DateTime savedAt)
+        private bool Validate(SaveGame data, out GameClock clock)
         {
-            savedAt = data?.SavedAt ?? default;
-            return data != null && data.Balance >= 0 && data.Clock?.Restore() != null
-                && data.Clock.CurrentDay <= WinConditionManager.MaxDay
-                && savedAt != default;
+            clock = data?.Clock?.Restore(_settings);
+            return clock != null && data.Status == GameStatus.Playing && data.Balance >= 0
+                && data.SavedAt != default;
         }
 
-        public SaveManager(ISaveRepository repository, Func<bool> canSave,
-            Func<SaveGame> capture, Func<SaveGame, bool> restore)
+        public SaveManager(ISaveRepository repository, GameSettings settings, Func<bool> canSave,
+            Func<SaveGame> capture, Func<SaveGame, GameClock, bool> restore)
         {
+            _settings = settings ?? throw new ArgumentNullException(nameof(settings));
             _repository = repository ?? throw new ArgumentNullException(nameof(repository));
             _canSave = canSave ?? throw new ArgumentNullException(nameof(canSave));
             _capture = capture ?? throw new ArgumentNullException(nameof(capture));
@@ -75,10 +79,10 @@ namespace SecondSpring.Application.Services
             return Run(() =>
             {
                 var data = _repository.Read();
-                if (!Validate(data, out _)) return SaveResult.InvalidData;
+                if (!Validate(data, out var clock)) return SaveResult.InvalidData;
 
                 // Chỉ công bố ván mới khi mọi phần đã được khôi phục thành công.
-                return _restore(data) ? SaveResult.Success : SaveResult.InvalidData;
+                return _restore(data, clock) ? SaveResult.Success : SaveResult.InvalidData;
             });
         }
 
@@ -127,7 +131,6 @@ namespace SecondSpring.Application.Services
             if (!next.Shop.TryRestoreState(data.DailyOrder)) return false;
             next.Minigames.RestoreState(data.Minigame);
             next.Conditions.RestoreState(data.Status);
-            next.Conditions.EvaluateRestoredState();
             return true;
         }
     }

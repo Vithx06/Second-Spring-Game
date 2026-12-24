@@ -58,7 +58,7 @@ namespace SecondSpring.Tests.Vu.Integration
         public void ThirdHarvestSurvivesReloadAndFullInventoryThenLeavesResidue()
         {
             var repository = new JsonSaveRepository(_directory);
-            using var sessions = new FarmSessionController(new GameClock(), new[] { "A" }, repository);
+            using var sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A" }, repository);
             var farm = sessions.Current;
             var seed = CropDefinition.All.Single(c => c.Type == CropType.Strawberry);
             var plot = farm.Farming.GetPlot("A");
@@ -106,7 +106,7 @@ namespace SecondSpring.Tests.Vu.Integration
         public void OldSaveStartsCountingAtZeroAndInvalidCountsCannotReplaceCurrentFarm(bool regrowing)
         {
             var repository = new JsonSaveRepository(_directory);
-            using var sessions = new FarmSessionController(new GameClock(), new[] { "A" }, repository);
+            using var sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A" }, repository);
             var farm = sessions.Current;
             var seed = CropDefinition.All.Single(c => c.Type == CropType.Apple);
             var plot = farm.Farming.GetPlot("A");
@@ -145,7 +145,7 @@ namespace SecondSpring.Tests.Vu.Integration
         public void LoadRestoresPlantedCropStockWalletAndDailyOrderTogether()
         {
             var repository = new JsonSaveRepository(_directory);
-            using var sessions = new FarmSessionController(new GameClock(), new[] { "A", "B" }, repository);
+            using var sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A", "B" }, repository);
             var farm = sessions.Current;
             var seed = CropDefinition.All.Single(c => c.Type == CropType.Rice);
             Assert.AreEqual(TradeResult.Success, farm.Shop.Buy(seed.SeedItem, 2));

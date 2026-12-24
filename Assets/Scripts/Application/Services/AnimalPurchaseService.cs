@@ -29,7 +29,7 @@ namespace SecondSpring.Application.Services
         public AnimalPurchaseResult BuyAnimal(AnimalType type, int quantity, int unitPrice)
         {
             if (quantity <= 0) return AnimalPurchaseResult.InvalidQuantity;
-            if (_clock.IsStopped || _clock.Day > WinConditionManager.MaxDay
+            if (_clock.IsStopped || !_clock.IsPlayableDay(_clock.Day)
                 || !_registry.TryGetPen(type, out var pen) || unitPrice <= 0
                 || quantity > int.MaxValue - _registry.NextId || unitPrice > int.MaxValue / quantity)
                 return AnimalPurchaseResult.TransactionFailed;

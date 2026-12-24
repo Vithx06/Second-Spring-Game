@@ -28,7 +28,7 @@ namespace SecondSpring.Tests.Vinh.Integration
         {
             _directory = Path.Combine(Path.GetTempPath(), "SecondSpring-" + Guid.NewGuid().ToString("N"));
             _repository = new JsonSaveRepository(_directory);
-            _sessions = new FarmSessionController(new GameClock(), new[] { "A" }, _repository);
+            _sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A" }, _repository);
         }
 
         [TearDown]
@@ -142,7 +142,7 @@ namespace SecondSpring.Tests.Vinh.Integration
             Assert.IsTrue(farm.Inventory.TryAdd(ItemType.ChickenEgg, 13));
             Assert.AreEqual(TradeResult.Success, farm.Shop.CompleteDailyOrder());
             Assert.IsTrue(farm.Farming.Till(farm.Farming.GetPlot("A")));
-            farm.Clock.Advance(GameClock.RealSecondsPerDay / 48 / farm.Clock.SpeedMultiplier);
+            farm.Clock.Advance(TestSettings.Standard.RealSecondsPerDay / 48 / farm.Clock.SpeedMultiplier);
             var savedTime = farm.Clock.MinuteOfDay;
             var savedBalance = farm.Wallet.Balance;
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult());
@@ -150,7 +150,7 @@ namespace SecondSpring.Tests.Vinh.Integration
             StringAssert.Contains("\n  \"Clock\"", json);
             StringAssert.Contains("\n    \"CurrentDay\"", json);
             _sessions.Dispose();
-            _sessions = new FarmSessionController(new GameClock(), new[] { "A" }, _repository);
+            _sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A" }, _repository);
             Assert.AreEqual(SaveResult.Success, _sessions.Saves.LoadWithResult());
             var loaded = _sessions.Current;
             var plot = loaded.Farming.GetPlot("A");
@@ -208,7 +208,7 @@ namespace SecondSpring.Tests.Vinh.Integration
             {
                 Assert.IsTrue(animals.FeedPen(type));
                 Assert.IsFalse(animals.FeedPen(type));
-                farm.Clock.Advance(GameClock.RealSecondsPerDay);
+                farm.Clock.Advance(TestSettings.Standard.RealSecondsPerDay);
                 Assert.AreEqual(day == 6 ? 5 : 0, pen.StoredProducts);
             }
 
@@ -233,7 +233,7 @@ namespace SecondSpring.Tests.Vinh.Integration
             var farm = _sessions.Current;
             Assert.IsTrue(farm.Inventory.TryAdd(ItemType.FertilizerYield, 49));
             Assert.IsTrue(farm.Inventory.TryAdd(ItemType.FertilizerSpeed, 49));
-            farm.Clock.Advance(11 * GameClock.RealSecondsPerDay / 24);
+            farm.Clock.Advance(11 * TestSettings.Standard.RealSecondsPerDay / 24);
             var games = _sessions.Minigames;
             Assert.IsTrue(games.AcceptInvitation());
             Assert.AreEqual(SaveResult.Blocked, farm.House.SaveWithResult());

@@ -22,7 +22,7 @@ namespace SecondSpring.Application.Services
         public Minigame ActiveMinigame { get; private set; }
         public MinigameResult LastResult { get; private set; }
         public IReadOnlyDictionary<ItemType, int> PendingRewards { get; }
-        private bool FarmActive => !_ended && !_clock.IsStopped && _clock.Day <= WinConditionManager.MaxDay;
+        private bool FarmActive => !_ended && !_clock.IsStopped && _clock.IsPlayableDay(_clock.Day);
         public bool CanSave => FarmActive && ActiveMinigame == null;
 
         public MinigameManager(GameClock clock, IInventory inventory, Random random = null)
@@ -32,12 +32,16 @@ namespace SecondSpring.Application.Services
             _random = random ?? new Random();
             PendingRewards = new ReadOnlyDictionary<ItemType, int>(_pending);
             _clock.Subscribe(this);
+            OnHourChanged(clock.Day, clock.Hour);
         }
+
+        private const int GrassHour = 6;
+        private const int MoleHour = 18;
 
         private static MinigameType? InvitationAt(int hour) => hour switch
         {
-            6 => MinigameType.GrassCutting,
-            18 => MinigameType.WhackAMole,
+            GrassHour => MinigameType.GrassCutting,
+            MoleHour => MinigameType.WhackAMole,
             _ => null
         };
 
@@ -54,7 +58,7 @@ namespace SecondSpring.Application.Services
 
         public void OnDayChanged(int day)
         {
-            if (day > WinConditionManager.MaxDay) EndFarm();
+            if (!_clock.IsPlayableDay(day)) EndFarm();
         }
 
         public void OnTimeElapsed(float elapsedGameHours) { }
@@ -167,14 +171,26 @@ namespace SecondSpring.Application.Services
                 || (data.CurrentInvitation.HasValue && InvitationAt(data.Hour) != data.CurrentInvitation))
                 return false;
 
-            // Tối đa hai lượt thắng mỗi ngày, mỗi lượt nhận ba đơn vị.
-            int remaining = data.Day * 6;
+            // Ngày đầu bắt đầu sau giờ cắt cỏ. Lời mời còn hiện chưa thể tạo thưởng.
+            int AvailableRounds(int hour)
+            {
+                int rounds = data.Day - (hour < _clock.Settings.StartHour ? 1 : 0);
+                if (data.Hour < hour || (data.Hour == hour && data.CurrentInvitation.HasValue))
+                    rounds--;
+                return Math.Max(0, rounds);
+            }
+
+            int grassRounds = AvailableRounds(GrassHour);
+            int moleRounds = AvailableRounds(MoleHour);
             foreach (var entry in data.PendingRewards)
             {
-                if (!GrassCuttingMinigame.CanReward(entry.Key) && !WhackAMoleMinigame.CanReward(entry.Key))
-                    return false;
-                if (entry.Value <= 0 || entry.Value > remaining) return false;
-                remaining -= entry.Value;
+                if (entry.Value <= 0) return false;
+                // Mỗi lượt chỉ cho một loại vật phẩm, kể cả khi kho đã nhận một phần.
+                int rounds = 1 + (entry.Value - 1) / Minigame.RewardQuantity;
+                if (GrassCuttingMinigame.CanReward(entry.Key)) grassRounds -= rounds;
+                else if (WhackAMoleMinigame.CanReward(entry.Key)) moleRounds -= rounds;
+                else return false;
+                if (grassRounds < 0 || moleRounds < 0) return false;
             }
 
             // Chỉ thay trạng thái sau khi kiểm tra xong. Không phát lại lời mời hay phần thưởng.

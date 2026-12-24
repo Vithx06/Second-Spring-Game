@@ -21,6 +21,7 @@ namespace SecondSpring.Domain.Time
             SpeedMultiplier = clock.SpeedMultiplier
         };
 
-        public GameClock Restore() => GameClock.FromState(CurrentDay, CurrentHour, ElapsedSeconds, SpeedMultiplier);
+        public GameClock Restore(GameSettings settings) =>
+            GameClock.FromState(settings, CurrentDay, CurrentHour, ElapsedSeconds, SpeedMultiplier);
     }
 }

@@ -9,18 +9,15 @@ namespace SecondSpring.Application.Services
     {
         private readonly GameClock _clock;
         private readonly IWallet _wallet;
-        public const int MaxDay = 365;
-        public const int DefaultGoal = 100000;
         public int MoneyGoal { get; }
         public GameStatus Status { get; private set; }
         public event Action Finished;
 
-        public WinConditionManager(GameClock clock, IWallet wallet, int moneyGoal = DefaultGoal)
+        public WinConditionManager(GameClock clock, IWallet wallet)
         {
-            if (moneyGoal <= 0) throw new ArgumentOutOfRangeException(nameof(moneyGoal));
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));
             _wallet = wallet ?? throw new ArgumentNullException(nameof(wallet));
-            MoneyGoal = moneyGoal;
+            MoneyGoal = clock.Settings.MoneyGoal;
             _clock.Subscribe(this);
             _wallet.BalanceChanged += OnBalanceChanged;
         }
@@ -33,7 +30,7 @@ namespace SecondSpring.Application.Services
             CheckVictory();
         }
 
-        // Đăng ký trước các hệ thống kết toán để dừng ngay lúc 00:00 ngày 366.
+        // Đăng ký trước các hệ thống kết toán để dừng ngay lúc 00:00 sau ngày cuối.
         public void OnDayChanged(int day) => CheckFailure(day);
 
         private void CheckVictory()
@@ -43,15 +40,15 @@ namespace SecondSpring.Application.Services
 
         private void CheckFailure(int day)
         {
-            if (day > MaxDay) Finish(GameStatus.Lost);
+            if (day > _clock.Settings.LastPlayableDay) Finish(GameStatus.Lost);
         }
 
         public void OnHourChanged(int day, int hour) { }
         public void OnTimeElapsed(float elapsedGameHours) { }
 
         public int GetMoneyGoal() => MoneyGoal;
-        public int GetMaxDay() => MaxDay;
-        public int GetRemainingDays() => Math.Max(0, MaxDay - _clock.Day + 1);
+        public int GetMaxDay() => _clock.Settings.LastPlayableDay;
+        public int GetRemainingDays() => Math.Max(0, GetMaxDay() - _clock.Day + 1);
         public float GetMoneyProgress() => Math.Min(1f, (float)_wallet.Balance / MoneyGoal);
         public GameStatus CaptureState() => Status;
 
@@ -59,11 +56,11 @@ namespace SecondSpring.Application.Services
 
         public void RestoreState(GameStatus savedStatus)
         {
-            if (!Enum.IsDefined(typeof(GameStatus), savedStatus))
-                throw new ArgumentOutOfRangeException(nameof(savedStatus));
+            // Chỉ ván đang chơi mới được lưu. Kết quả được xét theo ví và đồng hồ vừa khôi phục.
+            if (savedStatus != GameStatus.Playing)
+                throw new ArgumentException("Bản lưu phải là ván đang chơi.", nameof(savedStatus));
 
-            // Giữ kết quả đã chốt. Ván đang chơi cần xét lại theo mục tiêu hiện hành.
-            if (savedStatus != GameStatus.Playing) Finish(savedStatus);
+            EvaluateRestoredState();
         }
 
         private void Finish(GameStatus status)

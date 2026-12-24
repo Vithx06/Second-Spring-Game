@@ -12087,6 +12087,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b36309947b473180487925d70c8ce7, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.GameBootstrap
+  _config: {fileID: 11400000, guid: e7fa9123037f40dbb6809953163d2c50, type: 2}
 --- !u!114 &12000000001
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using System;
 using SecondSpring.Application.Data;
+using SecondSpring.Infrastructure.Configuration;
 using SecondSpring.Infrastructure.Persistence;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ namespace SecondSpring.UnityGame
     [RequireComponent(typeof(GameClockController), typeof(FarmHud), typeof(BuildingMenuView))]
     public sealed class GameBootstrap : MonoBehaviour
     {
+        [SerializeField] private GameConfig _config;
         private GameClockController _clock;
         private FarmHud _hud;
         private BuildingMenuView _menu;
@@ -22,7 +24,9 @@ namespace SecondSpring.UnityGame
             _menu = GetComponent<BuildingMenuView>();
             try
             {
+                if (_config == null) throw new InvalidOperationException("Chưa gắn GameConfig.");
                 if (_menu.Plots == null) throw new InvalidOperationException("Chưa gắn hệ thống ô đất.");
+                _clock.Initialize(_config.CreateSettings());
                 var repository = new JsonSaveRepository(UnityEngine.Application.persistentDataPath);
                 _sessions = new FarmSessionController(_clock.Clock, _menu.Plots.PlotIds(), repository);
             }

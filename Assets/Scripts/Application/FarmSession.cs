@@ -19,16 +19,16 @@ namespace SecondSpring.Application
         public MainHouseFacade House { get; }
 
         public Inventory Inventory { get; } = new Inventory(ItemCatalog.Default);
-        public Wallet Wallet { get; } = new Wallet(100);
+        public Wallet Wallet { get; }
         public FarmingService Farming { get; }
         public ShopFacade Shop { get; }
 
-        public FarmSession(GameClock clock, string[] ids, int goal = WinConditionManager.DefaultGoal,
-            SaveManager saves = null)
+        public FarmSession(GameClock clock, string[] ids, SaveManager saves = null)
         {
             Clock = clock ?? throw new ArgumentNullException(nameof(clock));
 
-            Conditions = new WinConditionManager(clock, Wallet, goal);
+            Wallet = new Wallet(clock.Settings.StartingMoney);
+            Conditions = new WinConditionManager(clock, Wallet);
             Pens = new AnimalPenRegistry(clock.Day);
             Animals = new AnimalService(clock, Pens, Inventory);
             var purchases = new AnimalPurchaseService(Pens, Wallet, clock);

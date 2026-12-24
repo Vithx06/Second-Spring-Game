@@ -20,7 +20,7 @@ namespace SecondSpring.UnityGame
         public FarmSessionController(GameClock clock, string[] ids, ISaveRepository repository)
         {
             _ids = (string[])ids.Clone();
-            Saves = new SaveManager(repository, CanSave, () => SaveManager.CaptureState(Current), TryRestoreState);
+            Saves = new SaveManager(repository, clock.Settings, CanSave, () => SaveManager.CaptureState(Current), TryRestoreState);
             BindSession(new FarmSession(clock, _ids, saves: Saves));
         }
 
@@ -36,14 +36,10 @@ namespace SecondSpring.UnityGame
         private bool CanSave() => Current.Conditions.Status == GameStatus.Playing
             && Current.Minigames.CanSave;
 
-        private bool TryRestoreState(SaveGame data)
+        private bool TryRestoreState(SaveGame data, GameClock clock)
         {
-            var clock = data.Clock?.Restore();
-            if (clock == null || clock.Day > WinConditionManager.MaxDay || data.Plots == null
-                || !Enum.IsDefined(typeof(GameStatus), data.Status)) return false;
-
             // Dịch vụ tạm dùng đồng hồ và ví riêng để không làm thay đổi ván đang chơi.
-            var next = new FarmSession(clock, _ids, Current.Conditions.MoneyGoal, Saves);
+            var next = new FarmSession(clock, _ids, Saves);
             try
             {
                 if (!SaveManager.RestoreState(next, data)) return false;

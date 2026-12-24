@@ -1,3 +1,4 @@
+using SecondSpring.Domain;
 using SecondSpring.Domain.Time;
 using UnityEngine;
 
@@ -8,7 +9,8 @@ namespace SecondSpring.UnityGame
     [DisallowMultipleComponent]
     public sealed class GameClockController : MonoBehaviour
     {
-        public GameClock Clock { get; private set; } = new GameClock();
+        public GameClock Clock { get; private set; }
+        internal void Initialize(GameSettings settings) => Clock = new GameClock(settings);
         public float DeltaHours { get; private set; }
 
         // Chờ người chơi bắt đầu ván từ màn hình chính.

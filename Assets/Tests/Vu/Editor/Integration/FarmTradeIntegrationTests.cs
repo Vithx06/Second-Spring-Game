@@ -19,7 +19,7 @@ namespace SecondSpring.Tests.Vu.Integration
         private Inventory Stock => _farm.Inventory;
 
         [SetUp]
-        public void SetUp() => _farm = new FarmSession(new GameClock(), new[] { "A", "B" });
+        public void SetUp() => _farm = new FarmSession(new GameClock(TestSettings.Standard), new[] { "A", "B" });
 
         [TearDown]
         public void TearDown() => _farm.Dispose();
