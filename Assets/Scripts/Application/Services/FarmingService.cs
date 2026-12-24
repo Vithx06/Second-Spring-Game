@@ -4,6 +4,7 @@ using System;
 using SecondSpring.Domain.Farming;
 using SecondSpring.Domain.Inventory;
 using SecondSpring.Domain.Time;
+using SecondSpring.Exceptions;
 
 namespace SecondSpring.Application.Services
 {
@@ -104,15 +105,18 @@ namespace SecondSpring.Application.Services
 
         public void RestoreState(List<FarmPlotSaveData> data)
         {
-            if (data == null || data.Count != _plots.Count) throw new ArgumentException("Sai số ô đất.");
+            if (data == null || data.Count != _plots.Count) throw new InvalidSaveDataException("Sai số ô đất.");
             var next = new Dictionary<string, FarmPlot>();
             foreach (var entry in data)
             {
                 if (entry == null || string.IsNullOrEmpty(entry.Id) || !_plots.ContainsKey(entry.Id))
-                    throw new ArgumentException("Mã ô đất không hợp lệ.");
+                    throw new InvalidSaveDataException("Mã ô đất không hợp lệ.");
+                if (next.ContainsKey(entry.Id))
+                    throw new InvalidSaveDataException($"Trùng mã ô đất {entry.Id}.");
                 var plot = new FarmPlot(entry.Id);
                 var definition = entry.Crop == null ? null : CropDefinition.All.FirstOrDefault(d => d.SpriteKey == entry.Crop.Species);
-                if (!plot.RestoreState(entry, CreateCrop(definition))) throw new ArgumentException("Sai dữ liệu cây.");
+                if (!plot.RestoreState(entry, CreateCrop(definition)))
+                    throw new InvalidSaveDataException($"Sai dữ liệu cây hoặc đất tại ô {entry.Id}.");
                 next.Add(entry.Id, plot);
             }
             // Chỉ đổi cả ruộng sau khi kiểm tra đủ mã ô và trạng thái từng cây.
