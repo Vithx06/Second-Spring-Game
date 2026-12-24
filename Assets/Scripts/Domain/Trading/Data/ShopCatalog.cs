@@ -47,14 +47,14 @@ namespace SecondSpring.Domain.Trading
                 new ShopOffer(items.FindItem(ItemType.Orange), 0, 20),
                 new ShopOffer(items.FindItem(ItemType.Rose), 0, 18),
                 new ShopOffer(items.FindItem(ItemType.Orchid), 0, 30),
-                new ShopOffer(items.FindItem(ItemType.ChickenEgg), 0, 5),
-                new ShopOffer(items.FindItem(ItemType.DuckEgg), 0, 7),
-                new ShopOffer(items.FindItem(ItemType.Milk), 0, 18),
+                new ShopOffer(items.FindItem(ItemType.ChickenEgg), 0, 10),
+                new ShopOffer(items.FindItem(ItemType.DuckEgg), 0, 22),
+                new ShopOffer(items.FindItem(ItemType.Milk), 0, 30),
                 new ShopOffer(items.FindItem(ItemType.ChickenMeat), 0, 70),
                 new ShopOffer(items.FindItem(ItemType.DuckMeat), 0, 85),
                 new ShopOffer(items.FindItem(ItemType.Beef), 0, 250),
                 new ShopOffer(items.FindItem(ItemType.Pork), 0, 150),
-                new ShopOffer(items.FindItem(ItemType.FishMeat), 0, 20),
+                new ShopOffer(items.FindItem(ItemType.FishMeat), 0, 60),
             },
             new Dictionary<AnimalType, int>
             {

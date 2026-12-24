@@ -48,9 +48,7 @@ namespace SecondSpring.Infrastructure.Persistence
             {
                 throw new InvalidSaveDataException("Không đọc được dữ liệu bản lưu.", ex);
             }
-            if (data == null || data.Version != SaveGame.CurrentVersion)
-                throw new InvalidSaveDataException("Phiên bản bản lưu không được hỗ trợ.");
-            return data;
+            return data ?? throw new InvalidSaveDataException("Thiếu dữ liệu bản lưu.");
         }
 
         private static bool IsDataError(Exception error) =>

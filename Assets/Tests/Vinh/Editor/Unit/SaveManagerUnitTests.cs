@@ -29,8 +29,8 @@ namespace SecondSpring.Tests.Vinh.Unit
             var previous = new SaveGame();
             var repository = new MemoryRepository { Data = previous };
             int captures = 0;
-            var saves = new SaveManager(repository, () => true,
-                () => { captures++; return new SaveGame(); }, data => false);
+            var saves = new SaveManager(repository, TestSettings.Standard, () => true,
+                () => { captures++; return new SaveGame(); }, (data, clock) => false);
 
             Assert.AreEqual(SaveResult.ConfirmationRequired, saves.SaveWithResult());
             Assert.AreSame(previous, repository.Data);
@@ -44,7 +44,7 @@ namespace SecondSpring.Tests.Vinh.Unit
         public void WriteErrorReleasesLockAndAllowsRetry()
         {
             var repository = new MemoryRepository { FailWrite = true };
-            var saves = new SaveManager(repository, () => true, () => new SaveGame(), data => false);
+            var saves = new SaveManager(repository, TestSettings.Standard, () => true, () => new SaveGame(), (data, clock) => false);
             Assert.AreEqual(SaveResult.StorageError, saves.SaveWithResult());
             Assert.IsFalse(saves.HasSaveGame());
             repository.FailWrite = false;

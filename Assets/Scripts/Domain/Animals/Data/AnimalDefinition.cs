@@ -61,18 +61,18 @@ namespace SecondSpring.Domain.Animals
             new Dictionary<AnimalType, AnimalDefinition>
             {
                 [AnimalType.Chicken] = new AnimalDefinition(AnimalType.Chicken, AnimalCategory.Poultry, "Gà",
-                    feedStartHour: 7, maturityDays: 3, maxAgeDays: 18, harvestYield: 2,
+                    feedStartHour: 7, maturityDays: 5, maxAgeDays: 18, harvestYield: 2,
                     productionCycleDays: 1, productUnits: 1),
                 [AnimalType.Duck] = new AnimalDefinition(AnimalType.Duck, AnimalCategory.Poultry, "Vịt",
-                    feedStartHour: 9, maturityDays: 4, maxAgeDays: 22, harvestYield: 3,
+                    feedStartHour: 9, maturityDays: 6, maxAgeDays: 22, harvestYield: 2,
                     productionCycleDays: 2, productUnits: 1),
                 [AnimalType.Cow] = new AnimalDefinition(AnimalType.Cow, AnimalCategory.Livestock, "Bò",
-                    feedStartHour: 14, maturityDays: 7, maxAgeDays: 35, harvestYield: 8,
+                    feedStartHour: 14, maturityDays: 9, maxAgeDays: 35, harvestYield: 3,
                     productionCycleDays: 2, productUnits: 2),
                 [AnimalType.Pig] = new AnimalDefinition(AnimalType.Pig, AnimalCategory.Livestock, "Lợn",
-                    feedStartHour: 11, maturityDays: 5, maxAgeDays: 20, harvestYield: 6),
+                    feedStartHour: 11, maturityDays: 7, maxAgeDays: 20, harvestYield: 3),
                 [AnimalType.Fish] = new AnimalDefinition(AnimalType.Fish, AnimalCategory.Fish, "Cá",
-                    feedStartHour: 17, maturityDays: 4, maxAgeDays: 15, harvestYield: 2)
+                    feedStartHour: 17, maturityDays: 6, maxAgeDays: 15, harvestYield: 2)
             };
 
         public static AnimalDefinition Get(AnimalType type)

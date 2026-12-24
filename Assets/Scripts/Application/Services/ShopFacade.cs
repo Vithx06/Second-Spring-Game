@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System;
+using SecondSpring.Application.Interfaces;
 using SecondSpring.Domain.Animals;
 using SecondSpring.Domain.Inventory;
 using SecondSpring.Domain.Time;
@@ -20,12 +21,12 @@ namespace SecondSpring.Application.Services
         private readonly IInventory _inventory;
         private readonly IWallet _wallet;
         private readonly ShopCatalog _catalog;
-        private readonly AnimalPurchaseService _animalPurchase;
+        private readonly IAnimalPurchaseService _animalPurchase;
         private readonly Random _random = new Random();
         private DailyOrder _currentOrder;
 
         public ShopFacade(GameClock clock, IInventory inventory, IWallet wallet,
-            ShopCatalog catalog, AnimalPurchaseService animalPurchase)
+            ShopCatalog catalog, IAnimalPurchaseService animalPurchase)
         {
             _clock = clock;
             _inventory = inventory;

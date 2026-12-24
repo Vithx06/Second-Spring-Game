@@ -6,7 +6,7 @@ namespace SecondSpring.Domain.Farming
 
     public sealed class FarmPlot
     {
-        // Mã cũ là tên ô trong cảnh. Không phụ thuộc vào thứ tự Unity duyệt các đối tượng.
+        // Mã cố định của ô, độc lập với tên và vị trí hiển thị.
         public string Id { get; }
         public Crop CurrentCrop { get; private set; }
         private FarmPlotStatus _soil;
@@ -51,7 +51,7 @@ namespace SecondSpring.Domain.Farming
             return true;
         }
 
-        // Chỉ giữ dữ liệu gốc cây để đọc và ghi được bản lưu cũ.
+        // Giữ trạng thái tàn dư cho đến khi người chơi xới dọn.
         internal void RemoveCrop()
         {
             if (Status != FarmPlotStatus.Residue && Status != FarmPlotStatus.Rotten) return;

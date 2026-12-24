@@ -22,7 +22,16 @@ namespace SecondSpring.UnityGame
         private static readonly string[] Categories =
             { "Tất cả", "Giống cây", "Thức ăn", "Phân bón", "Nông sản", "Chăn nuôi" };
 
-        private Inventory _lastInventory;
+        private Inventory _inventory;
+        private MinigameController _games;
+
+        internal void Bind(Inventory inventory, MinigameController games)
+        {
+            _inventory = inventory;
+            _games = games;
+            _stockVersion = -1;
+        }
+
         private int _stockVersion = -1;
 
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
@@ -67,7 +76,7 @@ namespace SecondSpring.UnityGame
 
         protected override void DrawHeader(Rect area)
         {
-            var games = FarmHud.Instance.Minigames;
+            var games = _games;
             int pending = 0;
             foreach (var pair in games.Manager.PendingRewards) pending += pair.Value;
 
@@ -88,8 +97,7 @@ namespace SecondSpring.UnityGame
 
         protected override void DrawContent(Rect area)
         {
-            var store = FarmHud.Instance.Session.Inventory;
-            if (_lastInventory != store || _stockVersion != store.Version) Rebuild();
+            if (_stockVersion != _inventory.Version) Rebuild();
             if (_sprites.Count == 0) LoadIcons();
             DrawCategories(CategoryBar(area));
             DrawGallery(Gallery(area));
@@ -157,7 +165,7 @@ namespace SecondSpring.UnityGame
                     var card = new Rect(col * (cardWidth + CardGap), y, cardWidth, RowHeight - CardGap);
                     var stack = _visible[i];
                     var item = stack.Item;
-                    int capacity = _lastInventory.GetMaxQuantity(item.Type);
+                    int capacity = _inventory.GetMaxQuantity(item.Type);
                     FarmGuiTheme.Surface(card);
                     DrawIcon(new Rect(card.x + 8, y + 12, 40, 40), item.Type.ToString());
 
@@ -276,10 +284,9 @@ namespace SecondSpring.UnityGame
 
         private void Rebuild()
         {
-            _lastInventory = FarmHud.Instance.Session.Inventory;
-            _stockVersion = _lastInventory.Version;
+            _stockVersion = _inventory.Version;
             _visible.Clear();
-            foreach (var stack in _lastInventory.GetItems())
+            foreach (var stack in _inventory.GetItems())
                 if (_category < 0 || (int)stack.Item.Category == _category)
                     _visible.Add(stack);
             _visible.Sort((a, b) =>

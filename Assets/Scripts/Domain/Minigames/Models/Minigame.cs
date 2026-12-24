@@ -18,7 +18,7 @@ namespace SecondSpring.Domain.Minigames
 
         public float RemainingSeconds => (float)Remaining;
         public MinigameResult Result { get; private set; }
-        protected const int RewardQuantity = 3;
+        public const int RewardQuantity = 3;
 
         // Mỗi đối tượng chỉ có một lượt. Gọi lại không được đặt lại mạng hoặc thưởng.
         public void StartGame()

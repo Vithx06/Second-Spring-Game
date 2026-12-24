@@ -15,15 +15,15 @@ namespace SecondSpring.Domain.Minigames
             public int Quantity;
         }
 
-        [DataMember] public int Day;
-        [DataMember] public int Hour;
+        [DataMember(IsRequired = true)] public int Day;
+        [DataMember(IsRequired = true)] public int Hour;
         public MinigameType? CurrentInvitation { get; set; }
         public Dictionary<ItemType, int> PendingRewards { get; set; }
 
-        // Giữ các trường JSON cũ. Chỉ ghép lời mời sau khi đọc đủ cả cờ và loại trò.
-        [DataMember] private bool HasInvitation;
-        [DataMember] private MinigameType Invitation;
-        [DataMember(Name = "PendingRewards")] private RewardEntry[] _entries;
+        // Chỉ ghép lời mời sau khi đọc đủ cả cờ và loại trò.
+        [DataMember(IsRequired = true)] private bool HasInvitation;
+        [DataMember(IsRequired = true)] private MinigameType Invitation;
+        [DataMember(Name = "PendingRewards", IsRequired = true)] private RewardEntry[] _entries;
 
         [OnSerializing]
         private void WriteFields(StreamingContext context)
@@ -40,6 +40,8 @@ namespace SecondSpring.Domain.Minigames
         [OnDeserialized]
         private void ReadFields(StreamingContext context)
         {
+            if (!Enum.IsDefined(typeof(MinigameType), Invitation))
+                throw new SerializationException("Loại minigame không hợp lệ.");
             CurrentInvitation = HasInvitation ? Invitation : null;
             if (_entries == null) return;
             PendingRewards = new Dictionary<ItemType, int>();

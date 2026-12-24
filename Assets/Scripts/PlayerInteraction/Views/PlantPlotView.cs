@@ -16,13 +16,13 @@ namespace SecondSpring.UnityGame
         public bool NeedsRefresh => _lastPlot != Plot || _lastStatus != Plot.Status;
         private readonly Sprite _untilled;
 
-        public PlantPlotView(BoxCollider2D collider, PlantSystemController system)
+        public PlantPlotView(PlotIdentity identity, PlantSystemController system)
         {
-            Collider = collider;
-            Soil = collider.GetComponent<SpriteRenderer>();
+            Collider = identity.GetComponent<BoxCollider2D>();
+            Soil = identity.GetComponent<SpriteRenderer>();
             _untilled = Soil.sprite;
-            _controller = new FarmPlotController(Soil.name, system);
-            Crop = collider.transform.GetChild(0).GetComponent<SpriteRenderer>();
+            _controller = new FarmPlotController(identity.PlotId, system);
+            Crop = identity.transform.GetChild(0).GetComponent<SpriteRenderer>();
         }
 
         public void Refresh(IReadOnlyDictionary<string, Sprite> sprites)

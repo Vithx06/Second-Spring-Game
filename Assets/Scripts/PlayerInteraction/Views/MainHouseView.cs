@@ -1,10 +1,25 @@
 using SecondSpring.Application.Data;
+using SecondSpring.Application.Services;
 using UnityEngine;
 
 namespace SecondSpring.UnityGame
 {
     public sealed class MainHouseView : BuildingView
     {
+        private MainHouseFacade _house;
+        private FarmHud _hud;
+        private System.Func<bool, SaveResult> _save;
+
+        internal void Bind(MainHouseFacade house, FarmHud hud, System.Func<bool, SaveResult> save)
+        {
+            _house = house;
+            _hud = hud;
+            _save = save;
+            var overview = house.GetOverview();
+            _help = BuildHelp(overview.MoneyGoal, overview.MaxDay);
+            _goalText = $"Đạt {overview.MoneyGoal:N0} $ trong {overview.MaxDay} ngày để hoàn thành mục tiêu.";
+        }
+
         private enum Page { Overview, Save, Settings }
         private enum SettingsPage { Guide, About }
         private static readonly string[] Pages = { "Tổng quan", "Lưu tiến trình", "Cài đặt" };
@@ -22,15 +37,17 @@ namespace SecondSpring.UnityGame
 
         protected override string Title => "Nhà chính";
 
-        private static readonly string[] MainHouseHelp =
+        private string _goalText;
+        private string[] _help;
+        private static string[] BuildHelp(int goal, int days) => new[]
         {
             "Xem tổng quan cây trồng, đàn vật nuôi, số dư ví, mục tiêu tiền và số ngày còn lại.",
             "Điều chỉnh tốc độ thời gian ×1, ×2, ×5; đồng hồ vẫn chạy khi mở nhà chính.",
             "Lưu tiến trình thủ công tại nhà chính (tiếp tục ván đã lưu từ màn hình bắt đầu).",
-            "Thắng ngay khi số dư hiện tại trong ví đạt tối thiểu 100.000 $ trong 365 ngày game.",
-            "Chưa đạt mục tiêu trước 00:00 ngày 366 sẽ kết thúc thua và chặn mọi thao tác tiếp theo."
+            $"Thắng ngay khi số dư hiện tại trong ví đạt tối thiểu {goal:N0} $ trong {days} ngày game.",
+            $"Chưa đạt mục tiêu trước 00:00 ngày {days + 1} sẽ kết thúc thua và chặn mọi thao tác tiếp theo."
         };
-        protected override string[] HelpItems => MainHouseHelp;
+        protected override string[] HelpItems => _help;
 
         protected override void DrawHeader(Rect area)
         {
@@ -42,7 +59,7 @@ namespace SecondSpring.UnityGame
                 if (FarmGuiTheme.ActionButton(rect, Pages[i], _page == (Page)i, fontSize: 15))
                 {
                     _page = (Page)i;
-                    if (_page == Page.Save) _saveInfo = FarmHud.Instance.Session.House.GetSaveInfo();
+                    if (_page == Page.Save) _saveInfo = _house.GetSaveInfo();
                     _confirmOverwrite = false;
                     _noticeUntil = 0;
                 }
@@ -61,8 +78,7 @@ namespace SecondSpring.UnityGame
 
         private void DrawOverview(Rect area)
         {
-            var hud = FarmHud.Instance;
-            var overview = hud.Session.House.GetOverview();
+            var overview = _house.GetOverview();
             const float gap = 12;
             float leftWidth = 262;
             var goal = new Rect(area.x, area.y, leftWidth, 177);
@@ -96,23 +112,23 @@ namespace SecondSpring.UnityGame
             StatRow(new Rect(farm.x + 16, farm.y + 134, farm.width - 32, 28), "Đã trưởng thành",
                 overview.AdultAnimalCount.ToString());
 
-            DrawTimeControls(time, hud);
+            DrawTimeControls(time);
         }
 
-        private void DrawTimeControls(Rect time, FarmHud hud)
+        private void DrawTimeControls(Rect time)
         {
             FarmGuiTheme.Label(new Rect(time.x + 16, time.y + 12, 170, 25), "Thời gian", 16, true);
             FarmGuiTheme.Label(new Rect(time.x + 16, time.y + 42, 240, 25),
-                hud != null ? hud.TimeLabel : "Ngày — | —:—", 15, true);
+                _hud.TimeLabel, 15, true);
             FarmGuiTheme.Label(new Rect(time.x + 285, time.y + 12, 135, 23), "Tốc độ", 12, true);
             for (int i = 0; i < TimeSpeeds.Length; i++)
             {
                 var option = TimeSpeeds[i];
                 var button = new Rect(time.x + 285 + i * 68, time.y + 41, 58, 32);
-                bool selected = hud != null && hud.Session.House.GetSpeedMultiplier() == option.Speed;
+                bool selected = _house.GetSpeedMultiplier() == option.Speed;
                 if (!FarmGuiTheme.ActionButton(button, option.Label, selected)) continue;
 
-                hud.Session.House.SetSpeed(option.Speed);
+                _house.SetSpeed(option.Speed);
             }
         }
 
@@ -129,8 +145,7 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Surface(card);
             FarmGuiTheme.Label(new Rect(card.x + 22, card.y + 20, card.width - 44, 28),
                 "Lưu tiến trình nông trại", 18, true);
-            var hud = FarmHud.Instance;
-            bool exists = hud.Session.House.HasSaveGame();
+            bool exists = _house.HasSaveGame();
             string summary = !exists ? "Chưa có bản lưu" : "Không đọc được thông tin bản lưu";
             if (exists && _saveInfo.HasValue)
             {
@@ -150,7 +165,7 @@ namespace SecondSpring.UnityGame
                 if (FarmGuiTheme.ActionButton(saveButton, "Lưu tiến trình", fontSize: 14))
                 {
                     if (exists) ConfirmOverwrite();
-                    else Notify(hud.SaveGame());
+                    else Notify(_save(false));
                 }
             }
             else
@@ -159,7 +174,7 @@ namespace SecondSpring.UnityGame
                 var left = new Rect(card.x + 22, card.y + 160, width, 42);
                 var right = new Rect(left.xMax + 10, left.y, width, 42);
                 if (FarmGuiTheme.ActionButton(left, "Xác nhận ghi đè", fontSize: 14))
-                    Notify(hud.SaveGame(true));
+                    Notify(_save(true));
                 else if (FarmGuiTheme.ActionButton(right, "Hủy", fontSize: 14))
                     _confirmOverwrite = false;
             }
@@ -190,7 +205,7 @@ namespace SecondSpring.UnityGame
             }
         }
 
-        private static void DrawGuide(Rect panel)
+        private void DrawGuide(Rect panel)
         {
             FarmGuiTheme.Label(new Rect(panel.x + 22, panel.y + 18, panel.width - 44, 28), "Hướng dẫn", 18, true);
             FarmGuiTheme.Label(new Rect(panel.x + 22, panel.y + 62, panel.width - 44, 34),
@@ -200,7 +215,7 @@ namespace SecondSpring.UnityGame
             FarmGuiTheme.Label(new Rect(panel.x + 22, panel.y + 148, panel.width - 44, 34),
                 "3. Ghé chợ để mua vật tư và bán sản phẩm.", 14);
             FarmGuiTheme.Label(new Rect(panel.x + 22, panel.y + 201, panel.width - 44, 48),
-                "Đạt 100.000 $ trong 365 ngày để hoàn thành mục tiêu.", 14, true);
+                _goalText, 14, true);
         }
 
         private static void DrawAbout(Rect panel)
@@ -241,7 +256,7 @@ namespace SecondSpring.UnityGame
                 return;
             }
             _confirmOverwrite = false;
-            _saveInfo = FarmHud.Instance.Session.House.GetSaveInfo();
+            _saveInfo = _house.GetSaveInfo();
             _notice = result == SaveResult.Success
                 ? "Đã lưu tiến trình."
                 : StorageMessage(result);

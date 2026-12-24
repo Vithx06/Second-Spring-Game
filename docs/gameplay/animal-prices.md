@@ -20,16 +20,16 @@ Chỉ bán sản phẩm thu hoạch. Chợ không bán lại các sản phẩm n
 
 | Vật phẩm | Giá mua ($) | Giá bán ($) |
 |---|---:|---:|
-| Trứng gà | — | 5 |
-| Trứng vịt | — | 7 |
-| Sữa bò | — | 18 |
+| Trứng gà | — | 10 |
+| Trứng vịt | — | 22 |
+| Sữa bò | — | 30 |
 | Thịt gà | — | 70 |
 | Thịt vịt | — | 85 |
 | Thịt bò | — | 250 |
 | Thịt lợn | — | 150 |
-| Thịt cá | — | 20 |
+| Thịt cá | — | 60 |
 
-Mỗi cá trưởng thành cho **2 đơn vị thịt cá**, tổng giá bán **40 $/con**.
+Mỗi cá trưởng thành cho **2 đơn vị thịt cá**, tổng giá bán **120 $/con**.
 
 ## Thức ăn
 

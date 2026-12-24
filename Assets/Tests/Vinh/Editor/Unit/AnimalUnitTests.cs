@@ -7,15 +7,15 @@ namespace SecondSpring.Tests.Vinh.Unit
     public sealed class AnimalUnitTests
     {
         [Test]
-        public void ChickenOnlyLaysEggsAfterThreeFedDays()
+        public void ChickenOnlyLaysEggsAfterFiveFedDays()
         {
             var chicken = new PeriodicProductAnimal(1, AnimalDefinition.Get(AnimalType.Chicken));
             chicken.AdvanceOneDay(false);
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 5; i++)
                 Assert.AreEqual(0, chicken.AdvanceOneDay(true));
 
-            Assert.AreEqual(4, chicken.Age);
-            Assert.AreEqual(3, chicken.GrowthProgress);
+            Assert.AreEqual(6, chicken.Age);
+            Assert.AreEqual(5, chicken.GrowthProgress);
             Assert.IsTrue(chicken.IsAdult());
             Assert.AreEqual(1, chicken.AdvanceOneDay(true));
         }
@@ -24,7 +24,7 @@ namespace SecondSpring.Tests.Vinh.Unit
         public void CowKeepsMilkProgressThroughMissedMealAndRestore()
         {
             var cow = new PeriodicProductAnimal(1, AnimalDefinition.Get(AnimalType.Cow));
-            for (int i = 0; i < 8; i++) Assert.AreEqual(0, cow.AdvanceOneDay(true));
+            for (int i = 0; i < 10; i++) Assert.AreEqual(0, cow.AdvanceOneDay(true));
             Assert.AreEqual(1, cow.ProductionProgress);
             Assert.AreEqual(0, cow.AdvanceOneDay(false));
 
@@ -38,12 +38,12 @@ namespace SecondSpring.Tests.Vinh.Unit
         public void PigOnlyYieldsMeatBetweenMaturityAndDeath()
         {
             var pig = new HarvestOnlyAnimal(1, AnimalDefinition.Get(AnimalType.Pig));
-            for (int i = 0; i < 4; i++) pig.AdvanceOneDay(true);
+            for (int i = 0; i < 6; i++) pig.AdvanceOneDay(true);
             Assert.AreEqual(0, pig.GetHarvestYield());
             Assert.AreEqual(0, pig.AdvanceOneDay(true));
-            Assert.AreEqual(6, pig.GetHarvestYield());
+            Assert.AreEqual(3, pig.GetHarvestYield());
 
-            for (int i = 5; i < 20; i++) pig.AdvanceOneDay(false);
+            for (int i = 7; i < 20; i++) pig.AdvanceOneDay(false);
             Assert.IsTrue(pig.IsDead());
             Assert.AreEqual(0, pig.GetHarvestYield());
         }

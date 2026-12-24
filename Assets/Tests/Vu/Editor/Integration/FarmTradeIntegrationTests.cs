@@ -19,7 +19,7 @@ namespace SecondSpring.Tests.Vu.Integration
         private Inventory Stock => _farm.Inventory;
 
         [SetUp]
-        public void SetUp() => _farm = new FarmSession(new GameClock(), new[] { "A", "B" });
+        public void SetUp() => _farm = new FarmSession(new GameClock(TestSettings.Standard), new[] { "A", "B" });
 
         [TearDown]
         public void TearDown() => _farm.Dispose();
@@ -102,7 +102,7 @@ namespace SecondSpring.Tests.Vu.Integration
             Assert.AreEqual(96, Stock.GetQuantity(ItemType.Rice));
             Assert.AreEqual(5, Plot.CurrentCrop.Yield);
             Assert.AreEqual(TradeResult.Success, _farm.Shop.Sell(ItemType.Rice, 1));
-            Assert.AreEqual(998, _farm.Wallet.Balance);
+            Assert.AreEqual(98, _farm.Wallet.Balance);
             Assert.IsTrue(Fields.Harvest(Plot));
             Assert.AreEqual(100, Stock.GetQuantity(ItemType.Rice));
             Assert.AreEqual(FarmPlotStatus.Residue, Plot.Status);
@@ -134,6 +134,7 @@ namespace SecondSpring.Tests.Vu.Integration
         [Test]
         public void ShopUsesCatalogPricesAndProtectsWalletWhenFull()
         {
+            _farm.Wallet.RestoreState(1000);
             var shop = _farm.Shop;
             Assert.AreEqual(TradeResult.Success, shop.BuyAnimal(AnimalType.Duck, 2));
             Assert.AreEqual(950, _farm.Wallet.Balance);
@@ -160,7 +161,7 @@ namespace SecondSpring.Tests.Vu.Integration
         public void DailyOrderCannotBeDeliveredTwiceOrAfterMidnight()
         {
             var order = _farm.Shop;
-            var data = new DailyOrderSaveData { Day = 1, Item = "ChickenEgg", RewardAmount = 100 };
+            var data = new DailyOrderSaveData { Day = 1, Item = "ChickenEgg", RewardAmount = 200 };
             Assert.IsTrue(order.TryRestoreState(data));
             _farm.Inventory.TryAdd(ItemType.ChickenEgg, 9);
             Assert.AreEqual(TradeResult.NotEnoughItems, order.CompleteDailyOrder());
@@ -171,7 +172,7 @@ namespace SecondSpring.Tests.Vu.Integration
             Assert.IsTrue(order.TryRestoreState(completed));
             Assert.AreEqual(TradeResult.OrderUnavailable, order.CompleteDailyOrder());
             Assert.AreEqual(10, _farm.Inventory.GetQuantity(ItemType.ChickenEgg));
-            Assert.AreEqual(1100, _farm.Wallet.Balance);
+            Assert.AreEqual(300, _farm.Wallet.Balance);
             _farm.Clock.Advance(300);
             Assert.AreEqual(2, order.GetDailyOrder().Day);
             Assert.IsFalse(order.GetDailyOrder().IsCompleted);

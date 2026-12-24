@@ -22,7 +22,7 @@ Theo đặc tả thiết kế v3, mục 3 và 5.
 
 ## Ví tiền
 
-- Ván mới có **100 $** trong ví dùng chung.
+- Vốn ban đầu trong ví dùng chung lấy từ [GameConfig.asset](../../Assets/Settings/GameConfig.asset), mặc định **100 $**.
 - Mua hàng hoặc con giống trừ tiền; bán hàng và giao đơn cộng tiền sau khi giao dịch thành công.
 - Không đủ tiền thì từ chối toàn bộ yêu cầu mua.
 - Mục tiêu chiến thắng dùng số dư hiện có, không dùng tổng tiền từng kiếm được. Xem nhà chính và kết quả ván.

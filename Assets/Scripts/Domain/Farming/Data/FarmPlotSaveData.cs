@@ -22,7 +22,6 @@ namespace SecondSpring.Domain.Farming
         public int Fertilizer;
         public float NextStageFactor;
         public int Yield;
-        [System.Runtime.Serialization.OptionalField]
         public int HarvestCount;
         internal CropSaveData Copy() => (CropSaveData)MemberwiseClone();
     }

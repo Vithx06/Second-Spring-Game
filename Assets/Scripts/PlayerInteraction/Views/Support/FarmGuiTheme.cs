@@ -248,11 +248,12 @@ namespace SecondSpring.UnityGame
             return enabled && Pressed(rect);
         }
 
+        internal static float HudInset { get; set; }
+
         private static float GetScale()
         {
-            float top = FarmHud.Instance != null ? FarmHud.Instance.BottomInset : 0;
             // Giữ khung ở giữa và chừa khoảng trống cho thanh tiền, thời gian và viền màn hình.
-            float availableHeight = Mathf.Max(1, Screen.height - 2 * top);
+            float availableHeight = Mathf.Max(1, Screen.height - 2 * HudInset);
             return Mathf.Min(Mathf.Max(1, Screen.width) / 800f, availableHeight / PanelHeight);
         }
 

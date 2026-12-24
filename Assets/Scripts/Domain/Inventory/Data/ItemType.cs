@@ -1,6 +1,5 @@
 namespace SecondSpring.Domain.Inventory
 {
-    // Giữ mã 0 đến 4 của phần thưởng để đọc được bản lưu trước đây.
     public enum ItemType
     {
         PoultryFeed = 0,

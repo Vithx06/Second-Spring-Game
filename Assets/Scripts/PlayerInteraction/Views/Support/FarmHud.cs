@@ -1,6 +1,4 @@
-using SecondSpring.Application;
-using SecondSpring.Application.Data;
-using SecondSpring.Infrastructure.Persistence;
+using SecondSpring.Domain.Wallet;
 using UnityEngine;
 
 namespace SecondSpring.UnityGame
@@ -9,22 +7,10 @@ namespace SecondSpring.UnityGame
     [RequireComponent(typeof(Camera), typeof(GameClockController))]
     public sealed class FarmHud : MonoBehaviour
     {
-        public static FarmHud Instance { get; private set; }
-        private FarmSessionController _sessions;
-        public FarmSession Session => _sessions.Current;
-        public AnimalController Animals => _sessions.Animals;
-        public MinigameController Minigames => _sessions.Minigames;
-        public int Balance => Session.Wallet.Balance;
-
+        private IWallet _wallet;
         private GameClockController _clockController;
+        public int Balance => _wallet.Balance;
         public int Speed => _clockController.Clock.SpeedMultiplier;
-        public float DeltaHours => _clockController.DeltaHours;
-        public bool Paused
-        {
-            get => _clockController.Paused;
-            set => _clockController.Paused = value;
-        }
-
         public int Day => _clockController.Clock.Day;
         public int Hour => _clockController.Clock.Hour;
         public int Minute => _clockController.Clock.Minute;
@@ -42,37 +28,12 @@ namespace SecondSpring.UnityGame
 
         private void Awake()
         {
-            // Bổ sung bộ điều khiển cho các cảnh đã có FarmHud từ trước.
-            if (!TryGetComponent(out _clockController))
-                _clockController = gameObject.AddComponent<GameClockController>();
-
-            _sessions = new FarmSessionController(_clockController.Clock, GetComponent<BuildingMenuView>().Plots.PlotIds(),
-                new JsonSaveRepository(UnityEngine.Application.persistentDataPath));
-            Instance = this;
+            _clockController = GetComponent<GameClockController>();
             _camera = GetComponent<Camera>();
             _coin = Resources.Load<Sprite>("Items/GoldCoin");
         }
 
-        public SaveResult SaveGame(bool overwrite = false) => RunStorage(() => Session.House.SaveWithResult(overwrite));
-        public SaveResult LoadGame() => RunStorage(Session.House.LoadWithResult);
-
-        private SaveResult RunStorage(System.Func<SaveResult> action)
-        {
-            bool paused = Paused;
-            Paused = true;
-            try { return action(); }
-            finally
-            {
-                _clockController.ResumeAfterStorage(Session.Clock);
-                Paused = paused;
-            }
-        }
-
-        public void SetSpeed(float speed)
-        {
-            if (speed == Mathf.Floor(speed))
-                _clockController.SetSpeed((int)speed);
-        }
+        internal void Bind(IWallet wallet) => _wallet = wallet;
 
         public bool ContainsScreenPoint(Vector2 point)
         {
@@ -88,7 +49,7 @@ namespace SecondSpring.UnityGame
 
         private void OnGUI()
         {
-            if (Paused) return;
+            if (_wallet == null || _clockController.Paused) return;
             Rect viewport = _camera.pixelRect;
             float scale = HudScale;
             if (scale <= 0) return;
@@ -114,12 +75,6 @@ namespace SecondSpring.UnityGame
             {
                 GUI.matrix = previous;
             }
-        }
-
-        private void OnDestroy()
-        {
-            _sessions?.Dispose();
-            if (Instance == this) Instance = null;
         }
     }
 }

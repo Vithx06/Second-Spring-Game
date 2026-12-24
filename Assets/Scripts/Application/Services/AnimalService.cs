@@ -26,7 +26,7 @@ namespace SecondSpring.Application.Services
 
         public void Dispose() => _clock.Unsubscribe(this);
 
-        private bool IsActive => !_clock.IsStopped && _clock.Day <= WinConditionManager.MaxDay;
+        private bool IsActive => !_clock.IsStopped && _clock.IsPlayableDay(_clock.Day);
 
         public bool NeedsFeed(AnimalType type) =>
             IsActive && _registry.TryGetPen(type, out var pen) && pen.CanFeed(_currentDay, _currentHour);
@@ -80,8 +80,8 @@ namespace SecondSpring.Application.Services
 
         public void OnDayChanged(int day)
         {
-            // Ngày 366 kết thúc ván trước khi kết toán đàn.
-            if (day > WinConditionManager.MaxDay || _clock.IsStopped) return;
+            // Dừng kết toán đàn nếu đã qua ngày cuối.
+            if (!_clock.IsPlayableDay(day) || _clock.IsStopped) return;
             foreach (var pen in _registry.Pens) pen.ApplyDailyUpdate(day);
         }
 

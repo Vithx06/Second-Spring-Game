@@ -4,10 +4,11 @@ using SecondSpring.Domain.Inventory;
 
 namespace SecondSpring.UnityGame
 {
-    // Mỗi lần thao tác đều lấy dịch vụ của ván hiện tại, kể cả khi vừa tải lại.
+    // Bộ điều khiển ô đất giữ cùng tham chiếu này qua các lần đổi phiên.
     internal sealed class PlantSystemController
     {
-        private FarmingService Farming => FarmHud.Instance.Session.Farming;
+        private FarmingService Farming { get; set; }
+        public void Bind(FarmingService farming) => Farming = farming;
         public FarmPlot GetPlot(string id) => Farming.GetPlot(id);
         public bool ApplyTool(FarmPlot plot, CropDefinition seed) =>
             seed == null ? Farming.Till(plot) : Farming.Plant(plot, seed);

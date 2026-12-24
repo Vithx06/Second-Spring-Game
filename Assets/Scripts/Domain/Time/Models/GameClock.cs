@@ -5,8 +5,14 @@ namespace SecondSpring.Domain.Time
 {
     public sealed class GameClock
     {
-        // Ở tốc độ ×1, một ngày trong game kéo dài 5 phút thực.
-        public const double RealSecondsPerDay = 300;
+        public GameSettings Settings { get; }
+
+        public GameClock(GameSettings settings)
+        {
+            Settings = settings ?? throw new ArgumentNullException(nameof(settings));
+            Hour = settings.StartHour;
+        }
+
         private const int SecondsPerHour = 3600;
         private const int HoursPerDay = 24;
 
@@ -14,7 +20,7 @@ namespace SecondSpring.Domain.Time
         private IGameTimeListener[] _snapshot = Array.Empty<IGameTimeListener>();
 
         public int Day { get; private set; } = 1;
-        public int Hour { get; private set; } = 7;
+        public int Hour { get; private set; }
         public int Minute => (int)(ElapsedSeconds / 60);
         public double MinuteOfDay => Hour * 60 + ElapsedSeconds / 60;
         // Độ sáng từ 0 đến 1. Dùng cả phần phút lẻ để màu không nhảy theo từng giờ.
@@ -35,6 +41,9 @@ namespace SecondSpring.Domain.Time
         // Số giây trong game đã trôi qua kể từ đầu giờ hiện tại.
         public double ElapsedSeconds { get; private set; }
 
+        // Đồng hồ đi qua nửa đêm để báo hết hạn, nhưng không thể tiếp tục chơi từ ngày đó.
+        public bool IsPlayableDay(int day) => day >= 1 && day <= Settings.LastPlayableDay;
+
         public int GetCurrentDay() => Day;
         public int GetCurrentHour() => Hour;
         public GameClockSaveData CaptureState() => GameClockSaveData.Capture(this);
@@ -42,7 +51,7 @@ namespace SecondSpring.Domain.Time
         // Khôi phục im lặng để không kết toán lại ngày đã qua.
         public void RestoreState(GameClockSaveData data)
         {
-            var restored = data?.Restore() ?? throw new ArgumentException("Đồng hồ không hợp lệ.");
+            var restored = data?.Restore(Settings) ?? throw new ArgumentException("Đồng hồ không hợp lệ.");
             Day = restored.Day;
             Hour = restored.Hour;
             ElapsedSeconds = restored.ElapsedSeconds;
@@ -65,12 +74,15 @@ namespace SecondSpring.Domain.Time
         }
 
         // Dựng đồng hồ riêng khi tải. Không phát thông báo giờ hay kết toán ngày.
-        internal static GameClock FromState(int day, int hour, double seconds, int speed)
+        internal static GameClock FromState(GameSettings settings, int day, int hour, double seconds, int speed)
         {
-            if (day < 1 || hour < 0 || hour >= HoursPerDay || double.IsNaN(seconds)
-                || seconds < 0 || seconds >= SecondsPerHour) return null;
+            var clock = new GameClock(settings);
+            if (!clock.IsPlayableDay(day) || hour < 0 || hour >= HoursPerDay || (day == 1 && hour < settings.StartHour)
+                || double.IsNaN(seconds) || seconds < 0 || seconds >= SecondsPerHour) return null;
 
-            var clock = new GameClock { Day = day, Hour = hour, ElapsedSeconds = seconds };
+            clock.Day = day;
+            clock.Hour = hour;
+            clock.ElapsedSeconds = seconds;
             return clock.SetSpeed(speed) ? clock : null;
         }
 
@@ -99,7 +111,7 @@ namespace SecondSpring.Domain.Time
 
             if (IsStopped || realSeconds == 0) return;
 
-            double remaining = realSeconds * (HoursPerDay * SecondsPerHour / RealSecondsPerDay) * SpeedMultiplier;
+            double remaining = realSeconds * (HoursPerDay * SecondsPerHour / Settings.RealSecondsPerDay) * SpeedMultiplier;
             double hoursLeft = (int.MaxValue - (double)Day + 1) * HoursPerDay - Hour;
             if (remaining >= hoursLeft * SecondsPerHour - ElapsedSeconds)
                 throw new ArgumentOutOfRangeException(nameof(realSeconds));
@@ -122,7 +134,7 @@ namespace SecondSpring.Domain.Time
                 NotifyTimeElapsed((float)(step / SecondsPerHour));
                 if (!hourChanged || IsStopped) continue;
 
-                // Báo ngày trước giờ để chặn các nghiệp vụ khi sang ngày 366.
+                // Báo ngày trước giờ để chặn các nghiệp vụ khi đã hết hạn ván.
                 if (Hour == 0) NotifyDayChanged(Day);
                 if (!IsStopped) NotifyHourChanged(Day, Hour);
             }

@@ -2,7 +2,7 @@ using System;
 
 namespace SecondSpring.Domain.Farming
 {
-    // Giữ mã giai đoạn từ bản lưu đầu tiên, kể cả tàn dư sau khi thu hoạch.
+    // Mã giai đoạn của cây trùng với trạng thái tương ứng trong FarmPlotStatus.
     public enum CropState { Seedling = 3, Growing, Regrowing, Ripe, Residue, Rotten }
 
     public abstract class Crop
@@ -56,8 +56,8 @@ namespace SecondSpring.Domain.Farming
             _nextStageFactor = crop.NextStageFactor;
             _droughtLoss = crop.DroughtLoss;
             Fertilizer = (FertilizerType)crop.Fertilizer;
-            // Bản lưu cũ có thể đã làm tròn xuống tại 0,5. Không đổi lứa đã chốt.
-            if (state == CropState.Ripe ? Math.Abs(crop.Yield - RawYield) > .5f : crop.Yield != 0) return false;
+            // Kiểm tra sản lượng đã chốt mà không thay đổi giá trị trong bản lưu.
+            if (crop.Yield != (state == CropState.Ripe ? CalculateYield() : 0)) return false;
             Duration = duration;
             HoursLeft = data.HoursLeft;
             Waterings = crop.Waterings;
@@ -156,7 +156,7 @@ namespace SecondSpring.Domain.Farming
         {
             CropState.Seedling or CropState.Growing => count == 0,
             CropState.Residue => count == MaxHarvestCount,
-            // Bản lưu cũ chưa đếm lượt, kể cả khi cây đang tái sinh.
+            CropState.Regrowing => count > 0 && count < MaxHarvestCount,
             _ => count >= 0 && count < MaxHarvestCount
         };
 

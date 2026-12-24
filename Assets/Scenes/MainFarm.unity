@@ -498,6 +498,7 @@ GameObject:
   - component: {fileID: 46865839}
   - component: {fileID: 46865840}
   - component: {fileID: 46865842}
+  - component: {fileID: 12000000012}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 12"
   m_TagString: Untagged
@@ -754,6 +755,7 @@ GameObject:
   - component: {fileID: 137047344}
   - component: {fileID: 137047348}
   - component: {fileID: 137047347}
+  - component: {fileID: 12000000027}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 27"
   m_TagString: Untagged
@@ -894,6 +896,7 @@ GameObject:
   - component: {fileID: 182740107}
   - component: {fileID: 182740111}
   - component: {fileID: 182740110}
+  - component: {fileID: 12000000021}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 21"
   m_TagString: Untagged
@@ -1034,6 +1037,7 @@ GameObject:
   - component: {fileID: 207824412}
   - component: {fileID: 207824413}
   - component: {fileID: 207824415}
+  - component: {fileID: 12000000006}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 06"
   m_TagString: Untagged
@@ -1174,6 +1178,7 @@ GameObject:
   - component: {fileID: 273668078}
   - component: {fileID: 273668077}
   - component: {fileID: 273668076}
+  - component: {fileID: 12000000033}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 33"
   m_TagString: Untagged
@@ -1406,6 +1411,7 @@ GameObject:
   - component: {fileID: 320488241}
   - component: {fileID: 320488242}
   - component: {fileID: 320488244}
+  - component: {fileID: 12000000008}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 08"
   m_TagString: Untagged
@@ -1546,6 +1552,7 @@ GameObject:
   - component: {fileID: 336036140}
   - component: {fileID: 336036141}
   - component: {fileID: 336036143}
+  - component: {fileID: 12000000002}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 02"
   m_TagString: Untagged
@@ -1875,6 +1882,7 @@ GameObject:
   - component: {fileID: 651138679}
   - component: {fileID: 11000000010}
   - component: {fileID: 11000000011}
+  - component: {fileID: 11000000012}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2024,6 +2032,7 @@ GameObject:
   - component: {fileID: 386186319}
   - component: {fileID: 386186323}
   - component: {fileID: 386186322}
+  - component: {fileID: 12000000025}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 25"
   m_TagString: Untagged
@@ -2441,6 +2450,7 @@ GameObject:
   - component: {fileID: 530388192}
   - component: {fileID: 530388191}
   - component: {fileID: 530388190}
+  - component: {fileID: 12000000036}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 36"
   m_TagString: Untagged
@@ -2789,6 +2799,7 @@ GameObject:
   - component: {fileID: 572049857}
   - component: {fileID: 572049856}
   - component: {fileID: 572049855}
+  - component: {fileID: 12000000039}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 39"
   m_TagString: Untagged
@@ -2929,6 +2940,7 @@ GameObject:
   - component: {fileID: 573749503}
   - component: {fileID: 573749502}
   - component: {fileID: 573749501}
+  - component: {fileID: 12000000037}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 37"
   m_TagString: Untagged
@@ -3069,6 +3081,7 @@ GameObject:
   - component: {fileID: 584335256}
   - component: {fileID: 584335260}
   - component: {fileID: 584335259}
+  - component: {fileID: 12000000016}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 16"
   m_TagString: Untagged
@@ -3301,6 +3314,7 @@ GameObject:
   - component: {fileID: 628085276}
   - component: {fileID: 628085280}
   - component: {fileID: 628085279}
+  - component: {fileID: 12000000026}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 26"
   m_TagString: Untagged
@@ -3656,6 +3670,7 @@ GameObject:
   - component: {fileID: 708504300}
   - component: {fileID: 708504304}
   - component: {fileID: 708504303}
+  - component: {fileID: 12000000022}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 22"
   m_TagString: Untagged
@@ -3888,6 +3903,7 @@ GameObject:
   - component: {fileID: 743873271}
   - component: {fileID: 743873275}
   - component: {fileID: 743873274}
+  - component: {fileID: 12000000030}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 30"
   m_TagString: Untagged
@@ -4120,6 +4136,7 @@ GameObject:
   - component: {fileID: 777883464}
   - component: {fileID: 777883465}
   - component: {fileID: 777883467}
+  - component: {fileID: 12000000004}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 04"
   m_TagString: Untagged
@@ -4722,6 +4739,7 @@ GameObject:
   - component: {fileID: 874788844}
   - component: {fileID: 874788848}
   - component: {fileID: 874788847}
+  - component: {fileID: 12000000018}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 18"
   m_TagString: Untagged
@@ -4862,6 +4880,7 @@ GameObject:
   - component: {fileID: 880309181}
   - component: {fileID: 880309182}
   - component: {fileID: 880309184}
+  - component: {fileID: 12000000005}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 05"
   m_TagString: Untagged
@@ -5002,6 +5021,7 @@ GameObject:
   - component: {fileID: 884315646}
   - component: {fileID: 884315647}
   - component: {fileID: 884315649}
+  - component: {fileID: 12000000003}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 03"
   m_TagString: Untagged
@@ -5254,6 +5274,7 @@ GameObject:
   - component: {fileID: 898237145}
   - component: {fileID: 898237146}
   - component: {fileID: 898237148}
+  - component: {fileID: 12000000010}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 10"
   m_TagString: Untagged
@@ -6062,6 +6083,7 @@ GameObject:
   - component: {fileID: 1009886568}
   - component: {fileID: 1009886572}
   - component: {fileID: 1009886571}
+  - component: {fileID: 12000000024}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 24"
   m_TagString: Untagged
@@ -6295,6 +6317,7 @@ GameObject:
   - component: {fileID: 1022274146}
   - component: {fileID: 1022274145}
   - component: {fileID: 1022274144}
+  - component: {fileID: 12000000035}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 35"
   m_TagString: Untagged
@@ -6547,6 +6570,7 @@ GameObject:
   - component: {fileID: 1067943809}
   - component: {fileID: 1067943813}
   - component: {fileID: 1067943812}
+  - component: {fileID: 12000000029}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 29"
   m_TagString: Untagged
@@ -6779,6 +6803,7 @@ GameObject:
   - component: {fileID: 1227483370}
   - component: {fileID: 1227483369}
   - component: {fileID: 1227483368}
+  - component: {fileID: 12000000038}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 38"
   m_TagString: Untagged
@@ -7270,6 +7295,7 @@ GameObject:
   - component: {fileID: 1351728615}
   - component: {fileID: 1351728619}
   - component: {fileID: 1351728618}
+  - component: {fileID: 12000000031}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 31"
   m_TagString: Untagged
@@ -7503,6 +7529,7 @@ GameObject:
   - component: {fileID: 1395651668}
   - component: {fileID: 1395651667}
   - component: {fileID: 1395651666}
+  - component: {fileID: 12000000034}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 34"
   m_TagString: Untagged
@@ -8196,6 +8223,7 @@ GameObject:
   - component: {fileID: 1497775414}
   - component: {fileID: 1497775415}
   - component: {fileID: 1497775417}
+  - component: {fileID: 12000000001}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 01"
   m_TagString: Untagged
@@ -8376,6 +8404,7 @@ GameObject:
   - component: {fileID: 1525234118}
   - component: {fileID: 1525234122}
   - component: {fileID: 1525234121}
+  - component: {fileID: 12000000023}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 23"
   m_TagString: Untagged
@@ -8608,6 +8637,7 @@ GameObject:
   - component: {fileID: 1539393846}
   - component: {fileID: 1539393847}
   - component: {fileID: 1539393849}
+  - component: {fileID: 12000000011}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 11"
   m_TagString: Untagged
@@ -8748,6 +8778,7 @@ GameObject:
   - component: {fileID: 1539790026}
   - component: {fileID: 1539790030}
   - component: {fileID: 1539790029}
+  - component: {fileID: 12000000019}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 19"
   m_TagString: Untagged
@@ -8888,6 +8919,7 @@ GameObject:
   - component: {fileID: 1557912827}
   - component: {fileID: 1557912828}
   - component: {fileID: 1557912830}
+  - component: {fileID: 12000000009}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 09"
   m_TagString: Untagged
@@ -9171,6 +9203,7 @@ GameObject:
   - component: {fileID: 1633218622}
   - component: {fileID: 1633218626}
   - component: {fileID: 1633218625}
+  - component: {fileID: 12000000017}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 17"
   m_TagString: Untagged
@@ -9704,6 +9737,7 @@ GameObject:
   - component: {fileID: 1690100129}
   - component: {fileID: 1690100130}
   - component: {fileID: 1690100132}
+  - component: {fileID: 12000000014}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 14"
   m_TagString: Untagged
@@ -10028,6 +10062,7 @@ GameObject:
   - component: {fileID: 1784864186}
   - component: {fileID: 1784864187}
   - component: {fileID: 1784864189}
+  - component: {fileID: 12000000015}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 15"
   m_TagString: Untagged
@@ -10284,6 +10319,7 @@ GameObject:
   - component: {fileID: 1817017954}
   - component: {fileID: 1817017958}
   - component: {fileID: 1817017957}
+  - component: {fileID: 12000000032}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 32"
   m_TagString: Untagged
@@ -10914,6 +10950,7 @@ GameObject:
   - component: {fileID: 1905267086}
   - component: {fileID: 1905267087}
   - component: {fileID: 1905267089}
+  - component: {fileID: 12000000007}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 07"
   m_TagString: Untagged
@@ -11146,6 +11183,7 @@ GameObject:
   - component: {fileID: 1945935749}
   - component: {fileID: 1945935750}
   - component: {fileID: 1945935752}
+  - component: {fileID: 12000000013}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 13"
   m_TagString: Untagged
@@ -11286,6 +11324,7 @@ GameObject:
   - component: {fileID: 1992082136}
   - component: {fileID: 1992082140}
   - component: {fileID: 1992082139}
+  - component: {fileID: 12000000028}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 28"
   m_TagString: Untagged
@@ -11426,6 +11465,7 @@ GameObject:
   - component: {fileID: 1993400356}
   - component: {fileID: 1993400360}
   - component: {fileID: 1993400359}
+  - component: {fileID: 12000000020}
   m_Layer: 0
   m_Name: "\xD4 \u0111\u1EA5t 20"
   m_TagString: Untagged
@@ -11885,6 +11925,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _animalType: 2
   _title: "Chu\u1ED3ng b\xF2"
   _adultAnchor: {x: 0.2, y: 0.2}
   _adultHeightRatio: 0.25
@@ -11902,6 +11943,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _animalType: 3
   _title: "Chu\u1ED3ng l\u1EE3n"
   _adultAnchor: {x: 0, y: 0}
   _adultHeightRatio: 0
@@ -11919,6 +11961,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _animalType: 1
   _title: "Chu\u1ED3ng v\u1ECBt"
   _adultAnchor: {x: 0.4, y: 0.2}
   _adultHeightRatio: 0.3
@@ -11936,6 +11979,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _animalType: 0
   _title: "Chu\u1ED3ng g\xE0"
   _adultAnchor: {x: 0, y: 0}
   _adultHeightRatio: 0
@@ -11953,6 +11997,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c429f6d79db429da04a46bff920b04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.AnimalPenView
+  _animalType: 4
   _title: "Ao c\xE1"
   _adultAnchor: {x: 0, y: 0}
   _adultHeightRatio: 0
@@ -12030,6 +12075,526 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfca574b92424cc5bca6aeab05575628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.GameClockController
+--- !u!114 &11000000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382608748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46b36309947b473180487925d70c8ce7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.GameBootstrap
+  _config: {fileID: 11400000, guid: e7fa9123037f40dbb6809953163d2c50, type: 2}
+--- !u!114 &12000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497775413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 01"
+--- !u!114 &12000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 336036139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 02"
+--- !u!114 &12000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884315645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 03"
+--- !u!114 &12000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777883463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 04"
+--- !u!114 &12000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880309180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 05"
+--- !u!114 &12000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207824411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 06"
+--- !u!114 &12000000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905267085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 07"
+--- !u!114 &12000000008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320488240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 08"
+--- !u!114 &12000000009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557912826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 09"
+--- !u!114 &12000000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898237144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 10"
+--- !u!114 &12000000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539393845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 11"
+--- !u!114 &12000000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 46865838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 12"
+--- !u!114 &12000000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1945935748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 13"
+--- !u!114 &12000000014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690100128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 14"
+--- !u!114 &12000000015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784864185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 15"
+--- !u!114 &12000000016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584335255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 16"
+--- !u!114 &12000000017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633218621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 17"
+--- !u!114 &12000000018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 874788843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 18"
+--- !u!114 &12000000019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539790025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 19"
+--- !u!114 &12000000020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993400355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 20"
+--- !u!114 &12000000021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 182740106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 21"
+--- !u!114 &12000000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 708504299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 22"
+--- !u!114 &12000000023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525234117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 23"
+--- !u!114 &12000000024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009886567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 24"
+--- !u!114 &12000000025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386186318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 25"
+--- !u!114 &12000000026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 628085275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 26"
+--- !u!114 &12000000027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137047343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 27"
+--- !u!114 &12000000028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992082135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 28"
+--- !u!114 &12000000029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067943808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 29"
+--- !u!114 &12000000030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743873270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 30"
+--- !u!114 &12000000031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1351728614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 31"
+--- !u!114 &12000000032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817017953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 32"
+--- !u!114 &12000000033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273668073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 33"
+--- !u!114 &12000000034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395651663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 34"
+--- !u!114 &12000000035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022274141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 35"
+--- !u!114 &12000000036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530388187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 36"
+--- !u!114 &12000000037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573749498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 37"
+--- !u!114 &12000000038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1227483365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 38"
+--- !u!114 &12000000039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572049852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422ce80710d34e4a935c21fe286dc2a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SecondSpring.UnityGame.PlotIdentity
+  _plotId: "\xD4 \u0111\u1EA5t 39"
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

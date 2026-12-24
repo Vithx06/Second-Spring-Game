@@ -40,11 +40,21 @@ namespace SecondSpring.Tests.Vu.Integration
             var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/MainFarm.unity");
             try
             {
+                var bootstrap = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<GameBootstrap>(true)).Single();
+                var config = new UnityEditor.SerializedObject(bootstrap).FindProperty("_config").objectReferenceValue
+                    as SecondSpring.Infrastructure.Configuration.GameConfig;
+                Assert.IsNotNull(config);
+                Assert.DoesNotThrow(() => config.CreateSettings());
+
                 var view = scene.GetRootGameObjects()
                     .SelectMany(root => root.GetComponentsInChildren<PlantSystemView>(true)).Single();
                 var tiles = view.GetComponentsInChildren<BoxCollider2D>();
                 Assert.AreEqual(39, tiles.Length);
-                Assert.AreEqual(tiles.Length, tiles.Select(tile => tile.name).Distinct().Count());
+                var ids = view.PlotIds();
+                CollectionAssert.AreEquivalent(Enumerable.Range(1, 39).Select(i => $"Ô đất {i:00}"), ids);
+                tiles[0].name = "Đổi tên GameObject";
+                CollectionAssert.AreEqual(ids, view.PlotIds());
                 foreach (var tile in tiles)
                 {
                     Assert.IsNotNull(tile.GetComponent<SpriteRenderer>(), tile.name);
@@ -58,8 +68,9 @@ namespace SecondSpring.Tests.Vu.Integration
         public void ThirdHarvestSurvivesReloadAndFullInventoryThenLeavesResidue()
         {
             var repository = new JsonSaveRepository(_directory);
-            using var sessions = new FarmSessionController(new GameClock(), new[] { "A" }, repository);
+            using var sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A" }, repository);
             var farm = sessions.Current;
+            farm.Wallet.RestoreState(120);
             var seed = CropDefinition.All.Single(c => c.Type == CropType.Strawberry);
             var plot = farm.Farming.GetPlot("A");
             Assert.AreEqual(TradeResult.Success, farm.Shop.Buy(seed.SeedItem, 2));
@@ -74,7 +85,7 @@ namespace SecondSpring.Tests.Vu.Integration
             }
             Assert.AreEqual(2, plot.CurrentCrop.HarvestCount);
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult());
-            Assert.AreEqual(SaveResult.Success, farm.House.LoadWithResult());
+            Assert.AreEqual(SaveResult.Success, sessions.Saves.LoadWithResult());
             farm = sessions.Current;
             plot = farm.Farming.GetPlot("A");
             Assert.AreEqual(2, plot.CurrentCrop.HarvestCount);
@@ -90,7 +101,7 @@ namespace SecondSpring.Tests.Vu.Integration
             Assert.AreEqual(FarmPlotStatus.Residue, plot.Status);
             Assert.IsNull(plot.CurrentCrop);
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult(true));
-            Assert.AreEqual(SaveResult.Success, farm.House.LoadWithResult());
+            Assert.AreEqual(SaveResult.Success, sessions.Saves.LoadWithResult());
             farm = sessions.Current;
             plot = farm.Farming.GetPlot("A");
             Assert.AreEqual(FarmPlotStatus.Residue, plot.Status);
@@ -103,10 +114,10 @@ namespace SecondSpring.Tests.Vu.Integration
 
         [TestCase(false)]
         [TestCase(true)]
-        public void OldSaveStartsCountingAtZeroAndInvalidCountsCannotReplaceCurrentFarm(bool regrowing)
+        public void LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts(bool regrowing)
         {
             var repository = new JsonSaveRepository(_directory);
-            using var sessions = new FarmSessionController(new GameClock(), new[] { "A" }, repository);
+            using var sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A" }, repository);
             var farm = sessions.Current;
             var seed = CropDefinition.All.Single(c => c.Type == CropType.Apple);
             var plot = farm.Farming.GetPlot("A");
@@ -124,19 +135,23 @@ namespace SecondSpring.Tests.Vu.Integration
                 Assert.AreEqual(FarmPlotStatus.Regrowing, plot.Status);
             }
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult());
-            var oldJson = System.Text.RegularExpressions.Regex.Replace(
-                File.ReadAllText(SavePath), @"""HarvestCount""\s*:\s*[01]\s*,", "");
-            StringAssert.DoesNotContain("HarvestCount", oldJson);
-            File.WriteAllText(SavePath, oldJson);
-            Assert.AreEqual(SaveResult.Success, farm.House.LoadWithResult());
+            Assert.AreEqual(SaveResult.Success, sessions.Saves.LoadWithResult());
             farm = sessions.Current;
-            Assert.AreEqual(0, farm.Farming.GetPlot("A").CurrentCrop.HarvestCount);
+            Assert.AreEqual(regrowing ? 1 : 0, farm.Farming.GetPlot("A").CurrentCrop.HarvestCount);
+            var json = File.ReadAllText(SavePath);
+            var missingCount = System.Text.RegularExpressions.Regex.Replace(
+                json, @"""HarvestCount""\s*:\s*[01]\s*,", "");
+            StringAssert.DoesNotContain("HarvestCount", missingCount);
+            File.WriteAllText(SavePath, missingCount);
+            Assert.AreEqual(SaveResult.InvalidData, sessions.Saves.LoadWithResult());
+            Assert.AreSame(farm, sessions.Current);
+            File.WriteAllText(SavePath, json);
             var save = repository.Read();
-            foreach (int count in regrowing ? new[] { -1, 3, 4 } : new[] { -1, 1, 3, 4 })
+            foreach (int count in regrowing ? new[] { -1, 0, 3, 4 } : new[] { -1, 1, 3, 4 })
             {
                 save.Plots.Single().Crop.HarvestCount = count;
                 repository.Write(save, true);
-                Assert.AreEqual(SaveResult.InvalidData, farm.House.LoadWithResult());
+                Assert.AreEqual(SaveResult.InvalidData, sessions.Saves.LoadWithResult());
                 Assert.AreSame(farm, sessions.Current);
             }
         }
@@ -145,7 +160,7 @@ namespace SecondSpring.Tests.Vu.Integration
         public void LoadRestoresPlantedCropStockWalletAndDailyOrderTogether()
         {
             var repository = new JsonSaveRepository(_directory);
-            using var sessions = new FarmSessionController(new GameClock(), new[] { "A", "B" }, repository);
+            using var sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A", "B" }, repository);
             var farm = sessions.Current;
             var seed = CropDefinition.All.Single(c => c.Type == CropType.Rice);
             Assert.AreEqual(TradeResult.Success, farm.Shop.Buy(seed.SeedItem, 2));
@@ -156,13 +171,13 @@ namespace SecondSpring.Tests.Vu.Integration
             var order = farm.Shop.GetDailyOrder().ItemType;
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult());
             Assert.AreEqual(TradeResult.Success, farm.Shop.Buy(seed.SeedItem, 1));
-            Assert.AreEqual(SaveResult.Success, farm.House.LoadWithResult());
+            Assert.AreEqual(SaveResult.Success, sessions.Saves.LoadWithResult());
             var loaded = sessions.Current;
             Assert.AreNotSame(farm, loaded);
             Assert.AreEqual(CropType.Rice, loaded.Farming.GetPlot("A").CurrentCrop.Definition.Type);
             Assert.IsNull(loaded.Farming.GetPlot("B").CurrentCrop);
             Assert.AreEqual(1, loaded.Inventory.GetQuantity(ItemType.RiceSeed));
-            Assert.AreEqual(980, loaded.Wallet.Balance);
+            Assert.AreEqual(80, loaded.Wallet.Balance);
             Assert.AreEqual(order, loaded.Shop.GetDailyOrder().ItemType);
         }
     }

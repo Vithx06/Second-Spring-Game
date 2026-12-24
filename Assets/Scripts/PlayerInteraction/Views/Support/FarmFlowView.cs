@@ -18,10 +18,13 @@ namespace SecondSpring.UnityGame
         private readonly MinigameView _minigame;
         private bool _won;
         private Vector2 _pointer;
-        private static MinigameController Games => FarmHud.Instance.Minigames;
+        private readonly GameClockController _clock;
+        private readonly FarmSessionController _sessions;
+        private readonly System.Func<SaveResult> _load;
+        private MinigameController Games => _sessions.Minigames;
         private string _loadError;
         private bool? _hasSave;
-        private bool CanContinue => _hasSave ??= FarmHud.Instance.Session.House.HasSaveGame();
+        private bool CanContinue => _hasSave ??= _sessions.Saves.HasSaveGame();
         private static readonly Rect Continue = new Rect(408, 356, 464, 78);
         private static readonly Rect Start = new Rect(408, 454, 464, 78);
         // Hai hàng của HomeButtons.png, tính theo tọa độ UV từ góc dưới trái.
@@ -35,10 +38,14 @@ namespace SecondSpring.UnityGame
                                   - new Vector2(640, 360) * Scale;
         public bool IsModal => _page != Page.Farm;
 
-        public FarmFlowView(Camera camera, Texture2D homeBackground, Texture2D homeButtons,
+        public FarmFlowView(Camera camera, GameClockController clock, FarmSessionController sessions,
+            System.Func<SaveResult> load, Texture2D homeBackground, Texture2D homeButtons,
             Texture2D grass, Texture2D rock, Texture2D mole, Texture2D hole)
         {
             _camera = camera;
+            _clock = clock;
+            _sessions = sessions;
+            _load = load;
             _homeBackground = homeBackground;
             _homeButtons = homeButtons;
             _minigame = new MinigameView(grass, rock, mole, hole);
@@ -50,19 +57,18 @@ namespace SecondSpring.UnityGame
             _won = won;
             _page = Page.End;
             Games.Manager.EndFarm();
-            FarmHud.Instance.Paused = true;
+            _clock.Paused = true;
         }
 
         public bool Tick()
         {
-            var hud = FarmHud.Instance;
-            if (hud == null || Scale <= 0) return true;
+            if (Scale <= 0) return true;
             var mouse = Mouse.current;
             var p = mouse == null ? Vector2.negativeInfinity : mouse.position.ReadValue();
             _pointer = (new Vector2(p.x, Screen.height - p.y) - Origin) / Scale;
             bool click = mouse != null && mouse.leftButton.wasPressedThisFrame;
             bool esc = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-            var status = hud.Session.Conditions.Status;
+            var status = _sessions.Current.Conditions.Status;
             if (_page != Page.End && status != GameStatus.Playing)
                 FinishFarm(status == GameStatus.Won);
 
@@ -72,19 +78,19 @@ namespace SecondSpring.UnityGame
                     bool enter = Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame;
                     if ((click || enter) && Continue.Contains(_pointer) && CanContinue)
                     {
-                        var result = hud.LoadGame();
+                        var result = _load();
                         if (result != SaveResult.Success)
                         {
                             if (result == SaveResult.Missing) _hasSave = false;
                             _loadError = MainHouseView.StorageMessage(result);
                             break;
                         }
-                        hud.Paused = false;
+                        _clock.Paused = false;
                         _page = Page.Farm;
                     }
                     else if ((click && Start.Contains(_pointer)) || enter)
                     {
-                        hud.Paused = false;
+                        _clock.Paused = false;
                         _page = Page.Farm;
                     }
                     break;
@@ -197,9 +203,9 @@ namespace SecondSpring.UnityGame
                             + result.Score + " / " + result.Goal, RewardText(result), "Về nông trại");
                         break;
                     case Page.End:
-                        Result(_won, _won ? "Mùa vụ thành công!" : "Hết 365 ngày",
+                        Result(_won, _won ? "Mùa vụ thành công!" : $"Hết {_sessions.Current.Conditions.GetMaxDay()} ngày",
                             _won ? "Bạn đã đạt mục tiêu vốn." : "Bạn chưa đạt mục tiêu vốn.",
-                            "Số dư   " + FarmHud.Instance.Balance.ToString("N0") + " $", "Về menu chính");
+                            "Số dư   " + _sessions.Current.Wallet.Balance.ToString("N0") + " $", "Về menu chính");
                         break;
                 }
             }
@@ -207,7 +213,7 @@ namespace SecondSpring.UnityGame
             return IsModal;
         }
 
-        private static string RewardText(MinigameResult result)
+        private string RewardText(MinigameResult result)
         {
             if (!result.RewardItem.HasValue) return "Không nhận thưởng";
             var item = result.RewardItem.Value;

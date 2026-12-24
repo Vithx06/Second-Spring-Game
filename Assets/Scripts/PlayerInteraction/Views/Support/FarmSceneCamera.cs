@@ -36,10 +36,14 @@ namespace SecondSpring.UnityGame
         }
 #endif
 
+        private GameClockController _clock;
+
         private void OnEnable()
         {
             Fit();
-            if (UnityEngine.Application.IsPlaying(gameObject)) BindNightFarm();
+            if (!UnityEngine.Application.IsPlaying(gameObject)) return;
+            _clock = GetComponent<GameClockController>();
+            BindNightFarm();
         }
 
         private void BindNightFarm()
@@ -63,10 +67,10 @@ namespace SecondSpring.UnityGame
         private void LateUpdate()
         {
             Fit();
-            if (!UnityEngine.Application.IsPlaying(gameObject) || FarmHud.Instance == null) return;
+            if (!UnityEngine.Application.IsPlaying(gameObject) || _clock == null || _clock.Clock == null) return;
 
             // Bầu trời nằm trong ảnh nông trại.
-            float night = 1f - (float)FarmHud.Instance.Session.Clock.Daylight;
+            float night = 1f - (float)_clock.Clock.Daylight;
             SetOpacity(_nightFarm, night);
         }
 

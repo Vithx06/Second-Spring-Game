@@ -64,6 +64,16 @@ namespace SecondSpring.UnityGame
         }
 
         private ShopFacade _shop;
+        private IInventory _inventory;
+        private IAnimalQuery _animals;
+
+        internal void Bind(ShopFacade shop, IInventory inventory, IAnimalQuery animals)
+        {
+            _shop = shop;
+            _inventory = inventory;
+            _animals = animals;
+            Rebuild();
+        }
 
         private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
         private Sprite _coin;
@@ -128,7 +138,6 @@ namespace SecondSpring.UnityGame
         protected override void DrawContent(Rect area)
         {
             if (_sprites.Count == 0) LoadIcons();
-            if (_shop != FarmHud.Instance.Session.Shop) Rebuild();
             if (_tab == Tab.Orders)
             {
                 DrawOrder(area);
@@ -143,12 +152,11 @@ namespace SecondSpring.UnityGame
 
         private void DrawOrder(Rect area)
         {
-            var session = FarmHud.Instance.Session;
-            var shop = session.Shop;
+            var shop = _shop;
             var order = shop.GetDailyOrder();
             var product = new ShopRow(shop.FindOffer(order.ItemType), true);
             const int amount = DailyOrder.RequiredQuantity;
-            int owned = session.Inventory.GetQuantity(order.ItemType);
+            int owned = _inventory.GetQuantity(order.ItemType);
             var card = new Rect(area.center.x - 210, area.center.y - 106, 420, 212);
             FarmGuiTheme.Surface(card);
             FarmGuiTheme.Label(new Rect(card.x, card.y + 12, card.width, 32),
@@ -248,13 +256,12 @@ namespace SecondSpring.UnityGame
             }
         }
 
-        private static int OwnedCount(ShopRow item)
+        private int OwnedCount(ShopRow item)
         {
-            var session = FarmHud.Instance.Session;
             if (item.Definition != null)
-                return session.Inventory.GetQuantity(item.Definition.Type);
+                return _inventory.GetQuantity(item.Definition.Type);
             return item.Species.HasValue
-                ? session.Pens.GetOwnedCount(item.Species.Value)
+                ? _animals.GetOwnedCount(item.Species.Value)
                 : 0;
         }
 
@@ -408,7 +415,7 @@ namespace SecondSpring.UnityGame
 
         private string Trade(ShopRow item)
         {
-            var shop = FarmHud.Instance.Session.Shop;
+            var shop = _shop;
             var result = item.Species.HasValue ? shop.BuyAnimal(item.Species.Value, _quantity)
                 : Selling ? shop.Sell(item.Definition.Type, _quantity) : shop.Buy(item.Definition.Type, _quantity);
             return result switch
@@ -480,7 +487,6 @@ namespace SecondSpring.UnityGame
 
         private void Rebuild()
         {
-            _shop = FarmHud.Instance.Session.Shop;
             _visible.Clear();
             void Add(ShopRow row)
             {

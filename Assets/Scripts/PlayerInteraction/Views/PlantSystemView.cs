@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SecondSpring.Application.Services;
 using System.Linq;
 using Boost = SecondSpring.Domain.Farming.FertilizerType;
 using Phase = SecondSpring.Domain.Farming.FarmPlotStatus;
@@ -31,19 +32,58 @@ namespace SecondSpring.UnityGame
         private float ProgressValue => Crop == null ? 1 - Plot.TillingTimeRemaining :
             Crop.Duration > 0 ? 1 - Crop.HoursLeft / Crop.Duration : 0;
 
-        internal string[] PlotIds() => GetComponentsInChildren<BoxCollider2D>().Select(c => c.name).ToArray();
+        private IInventory _inventory;
+        private FarmHud _hud;
+        private GameClockController _clock;
+
+        internal void Bind(FarmingService farming, IInventory inventory, FarmHud hud, GameClockController clock)
+        {
+            _controller.Bind(farming);
+            _inventory = inventory;
+            _hud = hud;
+            _clock = clock;
+            Close();
+        }
+
+        // Cùng một danh sách dùng để lập phiên và gắn giao diện từng ô.
+        private PlotIdentity[] _plots;
+        private PlotIdentity[] Plots => _plots ??= GetComponentsInChildren<BoxCollider2D>(true)
+            .Select(tile => tile.GetComponent<PlotIdentity>()).ToArray();
+
+        public string[] PlotIds()
+        {
+            var ids = new HashSet<string>();
+            foreach (var plot in Plots)
+            {
+                if (plot == null || string.IsNullOrWhiteSpace(plot.PlotId))
+                    throw new System.InvalidOperationException("Ô đất thiếu PlotIdentity hoặc mã ô.");
+                if (!ids.Add(plot.PlotId))
+                    throw new System.InvalidOperationException($"Mã ô đất bị trùng: {plot.PlotId}");
+            }
+            return Plots.Select(plot => plot.PlotId).ToArray();
+        }
+
+#if UNITY_EDITOR
+        [ContextMenu("Kiểm tra ID ô đất")]
+        private void ValidatePlotIds()
+        {
+            _plots = null;
+            try { Debug.Log($"Đã kiểm tra {PlotIds().Length} mã ô đất.", this); }
+            catch (System.InvalidOperationException ex) { Debug.LogError(ex.Message, this); }
+        }
+#endif
 
         private void Awake()
         {
             foreach (var sprite in _plotSprites) _sprites[sprite.name] = sprite;
             foreach (var icon in Resources.LoadAll<Sprite>("Items")) _sprites[icon.name] = icon;
-            foreach (var collider in GetComponentsInChildren<BoxCollider2D>())
-                _tiles.Add(new PlantPlotView(collider, _controller));
+            foreach (var plot in Plots)
+                _tiles.Add(new PlantPlotView(plot, _controller));
         }
 
         private void LateUpdate()
         {
-            if (FarmHud.Instance == null) return;
+            if (_hud == null) return;
             foreach (var tile in _tiles)
                 if (tile.NeedsRefresh) tile.Refresh(_sprites);
         }
@@ -149,7 +189,7 @@ namespace SecondSpring.UnityGame
         {
             if (!IsDragging) return false;
             if (mouse == null || !mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame
-                || Scale <= 0 || FarmHud.Instance.Paused)
+                || Scale <= 0 || _clock.Paused)
             {
                 EndDrag();
                 return false;
@@ -169,7 +209,7 @@ namespace SecondSpring.UnityGame
                 for (int i = 1; i <= steps; i++)
                 {
                     var point = Vector2.Lerp(_lastPointer, pointer, (float)i / steps);
-                    if (panel.Contains(PanelPoint(point)) || FarmHud.Instance.ContainsScreenPoint(point)) continue;
+                    if (panel.Contains(PanelPoint(point)) || _hud.ContainsScreenPoint(point)) continue;
                     var tile = TileAt(point);
                     if (!ApplyDragAction(tile)) continue;
                     tile.Refresh(_sprites);
@@ -253,7 +293,7 @@ namespace SecondSpring.UnityGame
 
         private (string text, Color color) GetDragStatus()
         {
-            var inventory = FarmHud.Instance.Session.Inventory;
+            var inventory = _inventory;
             switch (_dragMode)
             {
                 case DragMode.Plant:
@@ -336,7 +376,7 @@ namespace SecondSpring.UnityGame
             }
             Label(new Rect(6, 118, 184, 32), ripe ? "Còn " + TimeLeft((Crop?.HoursLeft ?? Plot.TillingTimeRemaining)) + " để thu"
                 : "Giữ và rê để xới nhiều ô", 13, false, TextAnchor.MiddleCenter);
-            if (ripe && !FarmHud.Instance.Session.Inventory.CanAdd(Crop.Definition.ProductItem, Crop.Yield))
+            if (ripe && !_inventory.CanAdd(Crop.Definition.ProductItem, Crop.Yield))
             {
                 Button(Primary, "Kho không đủ chỗ", Warning);
                 return;
@@ -346,14 +386,14 @@ namespace SecondSpring.UnityGame
 
         private void DrawSeeds()
         {
-            bool hasSeeds = CropDefinition.All.Any(seed => FarmHud.Instance.Session.Inventory.GetQuantity(seed.SeedItem) > 0);
+            bool hasSeeds = CropDefinition.All.Any(seed => _inventory.GetQuantity(seed.SeedItem) > 0);
             ColoredLabel(new Rect(12, 53, 172, 32), hasSeeds ? "Giữ hạt và rê để gieo" : "Mua giống tại chợ",
                 Leaf, 14, true, TextAnchor.MiddleCenter);
             for (int i = 0; i < CropDefinition.All.Count; i++)
             {
                 var seed = CropDefinition.All[i];
                 var r = SeedRect(i);
-                int count = FarmHud.Instance.Session.Inventory.GetQuantity(seed.SeedItem);
+                int count = _inventory.GetQuantity(seed.SeedItem);
                 Surface(r, count > 0 && r.Contains(_hover));
                 Icon(new Rect(r.x + 20, r.y + 4, 43, 36), _sprites[seed.SeedItem.ToString()]);
                 Label(new Rect(r.x, r.y + 38, r.width, 24), seed.Name + " ×" + count, 11, true, TextAnchor.MiddleCenter, count == 0);
@@ -381,7 +421,7 @@ namespace SecondSpring.UnityGame
             {
                 var r = BoostRect(i);
                 bool used = Crop.Fertilizer == (i == 0 ? Boost.Yield : Boost.Speed);
-                int count = FarmHud.Instance.Session.Inventory.GetQuantity(i == 0 ? ItemType.FertilizerYield : ItemType.FertilizerSpeed);
+                int count = _inventory.GetQuantity(i == 0 ? ItemType.FertilizerYield : ItemType.FertilizerSpeed);
                 bool enabled = Crop.Fertilizer == Boost.None && count > 0;
                 Surface(r, used || (enabled && r.Contains(_hover)));
                 Icon(new Rect(r.x + 6, r.y + 3, 29, 29), _sprites[i == 0 ? "FertilizerYield" : "FertilizerSpeed"]);
