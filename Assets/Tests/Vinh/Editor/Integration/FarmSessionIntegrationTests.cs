@@ -70,7 +70,7 @@ namespace SecondSpring.Tests.Vinh.Integration
         [Test]
         public void EveryItemTypeHasAMarketIconWithTheSameName()
         {
-            var icons = UnityEngine.Resources.LoadAll<UnityEngine.Sprite>("Market");
+            var icons = UnityEngine.Resources.LoadAll<UnityEngine.Sprite>("Items");
             foreach (var name in Enum.GetNames(typeof(ItemType)))
                 Assert.AreEqual(1, Array.FindAll(icons, icon => icon.name == name).Length, name);
         }
