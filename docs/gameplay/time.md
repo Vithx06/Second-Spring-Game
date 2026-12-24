@@ -4,9 +4,11 @@ Theo đặc tả thiết kế v3, mục 3, 7–9.
 
 ## Đồng hồ chung
 
+Các mốc bắt đầu, độ dài ngày ở tốc độ ×1 và giới hạn ván dưới đây dùng giá trị mặc định của [GameConfig.asset](../../Assets/Settings/GameConfig.asset). Ở tốc độ ×2 hoặc ×5, thời gian thực cho một ngày bằng giá trị `RealSecondsPerDay` chia cho hệ số tốc độ.
+
 - Bắt đầu ở **ngày 1, lúc 07:00**, tốc độ **×1**.
 - Chỉ có một `GameClock` dùng chung cho tất cả phân hệ; phát thông báo thời gian qua Observer.
-- Hiển thị số ngày hiện tại và đồng hồ kim quay; thời lượng dùng ngày, giờ, phút game.
+- Thanh thông tin hiển thị ngày và giờ dạng số, ví dụ `Ngày 1 | 07:00`.
 - Ở tốc độ ×1: **5 phút thực = 1 ngày game; 12,5 giây thực = 1 giờ game**.
 - Chọn tốc độ tại nhà chính:
 
@@ -24,7 +26,7 @@ Theo đặc tả thiết kế v3, mục 3, 7–9.
 
 - Thời gian game đã trôi dùng để cập nhật xới đất và sinh trưởng cây.
 - Mốc giờ phục vụ lịch cho ăn và lời mời minigame.
-- Qua ngày mới, kết toán ngày trước, kiểm tra hạn ván và đổi đơn hàng.
+- Lúc 00:00, game kiểm tra hạn ván trước. Nếu vẫn còn trong hạn, game kết toán đàn vật nuôi của ngày trước, đổi đơn hàng rồi thông báo giờ mới.
 - Mỗi lần qua 00:00, tuổi từng con tăng một ngày dù bỏ ăn. Kiểm tra tuổi thọ trước khi tính tăng trưởng và sản lượng. Loại con chết già sau khi duyệt đàn, giữ nguyên trứng và sữa đã tích.
 - Khi chạy nhanh, vẫn xử lý đủ và đúng thứ tự các mốc đã đi qua.
 - Đến 00:00 ngày 366 nếu chưa thắng thì kết thúc ván trước nghiệp vụ ngày mới.
@@ -48,7 +50,7 @@ Giữ quy tắc ánh sáng hiện có:
 | Hoàng hôn | 17:00–19:00 | Tối dần |
 | Ban đêm | 19:00–05:00 | Tông màu tối |
 
-Dùng cùng một bộ asset; chuyển ánh sáng 2D dần theo giờ.
+Game thay đổi độ mờ của lớp ảnh nông trại ban đêm theo giờ và phút trong game.
 
 ## Giới hạn lượt chơi
 

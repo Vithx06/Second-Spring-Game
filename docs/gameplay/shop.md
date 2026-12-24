@@ -7,7 +7,7 @@ Theo đặc tả thiết kế v3, mục 5, 6 và 10.
 - Chợ dùng chung kho và ví với trồng trọt, chăn nuôi và các phân hệ còn lại.
 - Người chơi chọn mặt hàng và số lượng; chỉ giao dịch theo chiều được hỗ trợ trong bảng giá.
 - Vật phẩm mua vào kho. Con non mua vào đúng chuồng hoặc ao, không qua kho.
-- Chợ tra [đơn giá con giống](animal-prices.md) theo loài rồi chuyển đơn giá và số lượng cho dịch vụ mua con giống. Người chơi cần đủ tiền và đủ chỗ cho toàn bộ số con yêu cầu.
+- Chợ tra [đơn giá con giống](animal-prices.md) theo loài rồi chuyển loài, số lượng và đơn giá cho dịch vụ mua con giống qua `IAnimalPurchaseService`. Người chơi cần đủ tiền và đủ chỗ cho toàn bộ số con yêu cầu.
 - Mua vật phẩm cần đủ tiền và chỗ kho cho toàn bộ số lượng yêu cầu.
 - Bán cần đủ hàng trong kho; bán sản phẩm, không bán vật nuôi sống.
 - Nếu giao dịch thất bại, hoàn nguyên các thay đổi để tiền, kho và đàn giữ nguyên.
@@ -29,11 +29,11 @@ Theo đặc tả thiết kế v3, mục 5, 6 và 10.
 - Không giao một phần và không nhận tiền lần hai cho đơn đã hoàn thành.
 - Qua ngày, đơn cũ hết hạn, không phạt; thay bằng đơn của ngày mới.
 - Giao nông sản hoặc sản phẩm chăn nuôi có sẵn trong kho.
-- Ví dụ giao 10 trứng gà thu từ chuồng nhận **100 $**.
+- Ví dụ giao 10 trứng gà thu từ chuồng nhận **200 $**.
 - Không đủ hàng hoặc đơn đã giao thì từ chối yêu cầu, giữ nguyên hàng và tiền.
 
 ## Lưu và tải đơn
 
-- Giữ ngày, mặt hàng, tiền thưởng và trạng thái hoàn thành đơn.
+- Bản lưu phải có đủ ngày, mặt hàng, tiền thưởng và cờ hoàn thành `Completed`. Nếu thiếu cờ này, game từ chối tải để tránh mở lại đơn đã giao.
 - Tải lại đúng đơn đã lưu, không sinh lại đơn và không trả thưởng lần nữa cho đơn đã giao.
 - Khi ván đã kết thúc, chặn mua, bán và giao đơn theo luật kết thúc ván.
