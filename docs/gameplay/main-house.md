@@ -5,7 +5,7 @@ Theo đặc tả thiết kế v3, mục 3, 7 và 9. Gameplay hiện hành không
 ## Trạng thái ván mới
 
 - Bắt đầu **ngày 1 lúc 07:00**, tốc độ **×1**.
-- Ví có **1.000 $**; kho, bốn chuồng và ao đều trống.
+- Ví có **100 $**; kho, bốn chuồng và ao đều trống.
 - Các ô đất đều chưa xới.
 - Có một đơn hàng đầu tiên, theo luật chợ và đơn hàng.
 

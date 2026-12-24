@@ -19,7 +19,7 @@ namespace SecondSpring.Application
         public MainHouseFacade House { get; }
 
         public Inventory Inventory { get; } = new Inventory(ItemCatalog.Default);
-        public Wallet Wallet { get; } = new Wallet(1000);
+        public Wallet Wallet { get; } = new Wallet(100);
         public FarmingService Farming { get; }
         public ShopFacade Shop { get; }
 
