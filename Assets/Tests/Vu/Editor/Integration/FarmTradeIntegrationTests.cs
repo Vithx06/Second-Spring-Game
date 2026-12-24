@@ -24,6 +24,51 @@ namespace SecondSpring.Tests.Vu.Integration
         [TearDown]
         public void TearDown() => _farm.Dispose();
 
+        [Test]
+        public void BuyingWithoutEnoughMoneyLeavesStockAndBalanceUnchanged()
+        {
+            _farm.Wallet.RestoreState(9);
+            int version = Stock.Version;
+            Assert.AreEqual(TradeResult.NotEnoughMoney, _farm.Shop.Buy(ItemType.RiceSeed, 1));
+            Assert.AreEqual(9, _farm.Wallet.Balance);
+            Assert.AreEqual(0, Stock.GetQuantity(ItemType.RiceSeed));
+            Assert.AreEqual(version, Stock.Version);
+        }
+
+        [Test]
+        public void PlantingWithoutSeedsPreservesReadySoilAndOtherItems()
+        {
+            Assert.IsTrue(Stock.TryAdd(ItemType.FertilizerYield, 1));
+            Assert.IsTrue(Fields.Till(Plot));
+            Fields.OnTimeElapsed(1);
+            var seed = CropDefinition.All.Single(c => c.Type == CropType.Rice);
+            int version = Stock.Version;
+            Assert.IsFalse(Fields.Plant(Plot, seed));
+            Assert.AreEqual(FarmPlotStatus.Ready, Plot.Status);
+            Assert.IsNull(Plot.CurrentCrop);
+            Assert.AreEqual(1, Stock.GetQuantity(ItemType.FertilizerYield));
+            Assert.AreEqual(version, Stock.Version);
+        }
+
+        [Test]
+        public void StoppedFarmRejectsPlantingAndTradeWithoutChangingResources()
+        {
+            var seed = CropDefinition.All.Single(c => c.Type == CropType.Rice);
+            Assert.IsTrue(Stock.TryAdd(seed.SeedItem, 1));
+            Assert.IsTrue(Stock.TryAdd(ItemType.Rice, 1));
+            Assert.IsTrue(Fields.Till(Plot));
+            Fields.OnTimeElapsed(1);
+            _farm.Clock.Stop();
+            int balance = _farm.Wallet.Balance;
+            int version = Stock.Version;
+            Assert.IsFalse(Fields.Plant(Plot, seed));
+            Assert.AreEqual(TradeResult.TransactionFailed, _farm.Shop.Buy(seed.SeedItem, 1));
+            Assert.AreEqual(TradeResult.TransactionFailed, _farm.Shop.Sell(ItemType.Rice, 1));
+            Assert.AreEqual(balance, _farm.Wallet.Balance);
+            Assert.AreEqual(version, Stock.Version);
+            Assert.AreEqual(FarmPlotStatus.Ready, Plot.Status);
+            Assert.IsNull(Plot.CurrentCrop);
+        }
         private void Sow(CropType type)
         {
             var seed = CropDefinition.All.Single(c => c.Type == type);
