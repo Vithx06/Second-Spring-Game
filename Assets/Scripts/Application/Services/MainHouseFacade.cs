@@ -4,6 +4,7 @@ using System;
 using SecondSpring.Application.Data;
 using SecondSpring.Domain.Animals;
 using SecondSpring.Domain.Farming;
+using SecondSpring.Domain.Inventory;
 using SecondSpring.Domain.Time;
 
 namespace SecondSpring.Application.Services
@@ -14,16 +15,18 @@ namespace SecondSpring.Application.Services
         private readonly IFarmingQuery _plots;
         private readonly IAnimalQuery _animals;
         private readonly IWallet _wallet;
+        private readonly IInventory _inventory;
         private readonly GameClock _clock;
         private readonly WinConditionManager _conditions;
         private readonly SaveManager _saveManager;
 
         public MainHouseFacade(IFarmingQuery plots, IAnimalQuery animals, IWallet wallet,
-            GameClock clock, WinConditionManager conditions, SaveManager saveManager)
+            IInventory inventory, GameClock clock, WinConditionManager conditions, SaveManager saveManager)
         {
             _plots = plots;
             _animals = animals;
             _wallet = wallet;
+            _inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
             _clock = clock;
             _conditions = conditions;
             _saveManager = saveManager;
@@ -33,6 +36,9 @@ namespace SecondSpring.Application.Services
         public FarmOverviewData GetOverview()
         {
             int adults = 0;
+            int itemCount = 0;
+            foreach (var stack in _inventory.GetItems())
+                itemCount += stack.Quantity;
             var counts = new Dictionary<AnimalType, int>();
             var adultCounts = new Dictionary<AnimalType, int>();
             var capacities = new Dictionary<AnimalType, int>();
@@ -45,7 +51,7 @@ namespace SecondSpring.Application.Services
             }
             return new FarmOverviewData(_wallet.Balance, _conditions.GetMoneyGoal(), _clock.GetCurrentDay(),
                 _conditions.GetMaxDay(), _plots.GetTotalPlotCount(), _plots.GetPlantedCropCount(),
-                _plots.GetMatureCropCount(), _animals.GetTotalAnimalCount(), adults,
+                _plots.GetMatureCropCount(), _animals.GetTotalAnimalCount(), adults, itemCount,
                 _conditions.GetMoneyProgress(), _conditions.GetRemainingDays(), counts, adultCounts, capacities);
         }
 

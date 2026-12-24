@@ -38,7 +38,7 @@ namespace SecondSpring.Application
             Conditions.Finished += Minigames.EndFarm;
             Farming = new FarmingService(clock, Inventory, ids);
             Shop = new ShopFacade(clock, Inventory, Wallet, ShopCatalog.CreateDefault(ItemCatalog.Default), purchases);
-            House = new MainHouseFacade(Farming, Pens, Wallet, clock, Conditions, saves);
+            House = new MainHouseFacade(Farming, Pens, Wallet, Inventory, clock, Conditions, saves);
         }
 
         public void Dispose()

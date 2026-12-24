@@ -16,6 +16,7 @@ namespace SecondSpring.Application.Data
         public int MatureCropCount { get; }
         public int TotalAnimalCount { get; }
         public int AdultAnimalCount { get; }
+        public int ItemCount { get; }
         public IReadOnlyDictionary<AnimalType, int> AnimalCounts { get; }
         public IReadOnlyDictionary<AnimalType, int> AdultCounts { get; }
         public IReadOnlyDictionary<AnimalType, int> PenCapacities { get; }
@@ -25,7 +26,7 @@ namespace SecondSpring.Application.Data
         public int RemainingDays { get; }
 
         public FarmOverviewData(int balance, int goal, int day, int maxDay,
-            int plots, int planted, int mature, int animals, int adults, float progress, int remaining,
+            int plots, int planted, int mature, int animals, int adults, int itemCount, float progress, int remaining,
             IReadOnlyDictionary<AnimalType, int> counts, IReadOnlyDictionary<AnimalType, int> adultCounts,
             IReadOnlyDictionary<AnimalType, int> capacities)
         {
@@ -38,6 +39,7 @@ namespace SecondSpring.Application.Data
             MatureCropCount = mature;
             TotalAnimalCount = animals;
             AdultAnimalCount = adults;
+            ItemCount = itemCount;
             MoneyProgress = progress;
             RemainingDays = remaining;
             AnimalCounts = counts;

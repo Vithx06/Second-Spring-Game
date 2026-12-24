@@ -41,7 +41,7 @@ namespace SecondSpring.UnityGame
         private string[] _help;
         private static string[] BuildHelp(int goal, int days) => new[]
         {
-            "Xem tổng quan cây trồng, đàn vật nuôi, số dư ví, mục tiêu tiền và số ngày còn lại.",
+            "Xem cây trồng, vật nuôi, tổng số vật phẩm trong kho, số dư ví, mục tiêu và số ngày còn lại.",
             "Điều chỉnh tốc độ thời gian ×1, ×2, ×5; đồng hồ vẫn chạy khi mở nhà chính.",
             "Lưu tiến trình thủ công tại nhà chính (tiếp tục ván đã lưu từ màn hình bắt đầu).",
             $"Thắng ngay khi số dư hiện tại trong ví đạt tối thiểu {goal:N0} $ trong {days} ngày game.",
@@ -103,14 +103,17 @@ namespace SecondSpring.UnityGame
 
             FarmGuiTheme.Label(new Rect(farm.x + 16, farm.y + 12, farm.width - 32, 26),
                 "Nông trại của bạn", 16, true);
-            StatRow(new Rect(farm.x + 16, farm.y + 44, farm.width - 32, 28), "Ô đất có cây",
+            var row = new Rect(farm.x + 16, farm.y + 40, farm.width - 32, 25);
+            StatRow(row, "Ô đất có cây",
                 $"{overview.PlantedCropCount} / {overview.TotalPlotCount}");
-            StatRow(new Rect(farm.x + 16, farm.y + 74, farm.width - 32, 28), "Cây đã chín",
-                overview.MatureCropCount.ToString());
-            StatRow(new Rect(farm.x + 16, farm.y + 104, farm.width - 32, 28), "Tổng vật nuôi",
-                overview.TotalAnimalCount.ToString());
-            StatRow(new Rect(farm.x + 16, farm.y + 134, farm.width - 32, 28), "Đã trưởng thành",
-                overview.AdultAnimalCount.ToString());
+            row.y += row.height;
+            StatRow(row, "Cây đã chín", overview.MatureCropCount.ToString());
+            row.y += row.height;
+            StatRow(row, "Tổng vật nuôi", overview.TotalAnimalCount.ToString());
+            row.y += row.height;
+            StatRow(row, "Đã trưởng thành", overview.AdultAnimalCount.ToString());
+            row.y += row.height;
+            StatRow(row, "Vật phẩm trong kho", overview.ItemCount.ToString("N0"));
 
             DrawTimeControls(time);
         }
