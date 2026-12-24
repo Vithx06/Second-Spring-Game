@@ -44,7 +44,10 @@ namespace SecondSpring.Tests.Vu.Integration
                     .SelectMany(root => root.GetComponentsInChildren<PlantSystemView>(true)).Single();
                 var tiles = view.GetComponentsInChildren<BoxCollider2D>();
                 Assert.AreEqual(39, tiles.Length);
-                Assert.AreEqual(tiles.Length, tiles.Select(tile => tile.name).Distinct().Count());
+                var ids = view.PlotIds();
+                CollectionAssert.AreEquivalent(Enumerable.Range(1, 39).Select(i => $"Ô đất {i:00}"), ids);
+                tiles[0].name = "Đổi tên GameObject";
+                CollectionAssert.AreEqual(ids, view.PlotIds());
                 foreach (var tile in tiles)
                 {
                     Assert.IsNotNull(tile.GetComponent<SpriteRenderer>(), tile.name);
@@ -60,6 +63,7 @@ namespace SecondSpring.Tests.Vu.Integration
             var repository = new JsonSaveRepository(_directory);
             using var sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A" }, repository);
             var farm = sessions.Current;
+            farm.Wallet.RestoreState(120);
             var seed = CropDefinition.All.Single(c => c.Type == CropType.Strawberry);
             var plot = farm.Farming.GetPlot("A");
             Assert.AreEqual(TradeResult.Success, farm.Shop.Buy(seed.SeedItem, 2));
@@ -103,7 +107,7 @@ namespace SecondSpring.Tests.Vu.Integration
 
         [TestCase(false)]
         [TestCase(true)]
-        public void OldSaveStartsCountingAtZeroAndInvalidCountsCannotReplaceCurrentFarm(bool regrowing)
+        public void LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts(bool regrowing)
         {
             var repository = new JsonSaveRepository(_directory);
             using var sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A" }, repository);
@@ -124,15 +128,19 @@ namespace SecondSpring.Tests.Vu.Integration
                 Assert.AreEqual(FarmPlotStatus.Regrowing, plot.Status);
             }
             Assert.AreEqual(SaveResult.Success, farm.House.SaveWithResult());
-            var oldJson = System.Text.RegularExpressions.Regex.Replace(
-                File.ReadAllText(SavePath), @"""HarvestCount""\s*:\s*[01]\s*,", "");
-            StringAssert.DoesNotContain("HarvestCount", oldJson);
-            File.WriteAllText(SavePath, oldJson);
             Assert.AreEqual(SaveResult.Success, sessions.Saves.LoadWithResult());
             farm = sessions.Current;
-            Assert.AreEqual(0, farm.Farming.GetPlot("A").CurrentCrop.HarvestCount);
+            Assert.AreEqual(regrowing ? 1 : 0, farm.Farming.GetPlot("A").CurrentCrop.HarvestCount);
+            var json = File.ReadAllText(SavePath);
+            var missingCount = System.Text.RegularExpressions.Regex.Replace(
+                json, @"""HarvestCount""\s*:\s*[01]\s*,", "");
+            StringAssert.DoesNotContain("HarvestCount", missingCount);
+            File.WriteAllText(SavePath, missingCount);
+            Assert.AreEqual(SaveResult.InvalidData, sessions.Saves.LoadWithResult());
+            Assert.AreSame(farm, sessions.Current);
+            File.WriteAllText(SavePath, json);
             var save = repository.Read();
-            foreach (int count in regrowing ? new[] { -1, 3, 4 } : new[] { -1, 1, 3, 4 })
+            foreach (int count in regrowing ? new[] { -1, 0, 3, 4 } : new[] { -1, 1, 3, 4 })
             {
                 save.Plots.Single().Crop.HarvestCount = count;
                 repository.Write(save, true);

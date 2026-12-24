@@ -48,12 +48,6 @@ namespace SecondSpring.Domain.Animals
             return result;
         }
 
-        public void RestoreState(List<AnimalPenSaveData> data, int nextId, int day, int hour)
-        {
-            var herd = new AnimalHerdSaveData { Pens = data?.ToArray(), NextId = nextId };
-            if (!herd.TryRestore(this, day, hour)) throw new ArgumentException("Dữ liệu đàn không hợp lệ.");
-        }
-
         internal IReadOnlyList<IAnimalCreator> Creators => _creators;
 
         internal Animal CreateAnimal(int id, AnimalDefinition definition)

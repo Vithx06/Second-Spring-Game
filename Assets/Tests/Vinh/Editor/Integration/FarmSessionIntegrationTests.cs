@@ -264,11 +264,11 @@ namespace SecondSpring.Tests.Vinh.Integration
             Assert.IsEmpty(loaded.Minigames.PendingRewards);
         }
 
-        private const string LegacyJson = @"{
-                ""Version"":1, ""SavedAt"":""2026-12-22T08:00:00.0000000Z"", ""Status"":0, ""Balance"":750,
+        private const string ValidSaveJson = @"{
+                ""SavedAt"":""2026-12-22T08:00:00.0000000Z"", ""Status"":0, ""Balance"":750,
                 ""Clock"":{""CurrentDay"":2,""CurrentHour"":6,""ElapsedSeconds"":12.5,""SpeedMultiplier"":2},
-                ""InventoryItems"":{""Seed_Rice"":3,""Product_Apple"":4,""FishFeed"":2},
-                ""Pens"":{""NextId"":2,""Pens"":[
+                ""InventoryItems"":{""RiceSeed"":3,""Apple"":4,""FishFeed"":2},
+                ""Herd"":{""NextId"":2,""Pens"":[
                     {""Type"":0,""FedDay"":1,""StoredProducts"":0,""Animals"":[{""Id"":1,""Age"":1,""GrowthProgress"":1,""ProductionProgress"":0}]},
                     {""Type"":1,""FedDay"":0,""StoredProducts"":0,""Animals"":[]},
                     {""Type"":2,""FedDay"":0,""StoredProducts"":0,""Animals"":[]},
@@ -276,10 +276,10 @@ namespace SecondSpring.Tests.Vinh.Integration
                     {""Type"":4,""FedDay"":0,""StoredProducts"":0,""Animals"":[]}]},
                 ""Plots"":[{""Id"":""A"",""Phase"":6,""Duration"":48,""HoursLeft"":40,
                     ""Crop"":{""Species"":""Rice"",""Waterings"":0,""DryHours"":0,""DroughtLoss"":false,
-                    ""Fertilizer"":1,""NextStageFactor"":1,""Yield"":4}}],
-                ""DailyOrder"":{""Day"":2,""Item"":""Product_Rice"",""Reward"":160,""Completed"":false},
+                    ""Fertilizer"":1,""NextStageFactor"":1,""Yield"":5,""HarvestCount"":0}}],
+                ""DailyOrder"":{""Day"":2,""Item"":""Rice"",""Reward"":160,""Completed"":false},
                 ""Minigame"":{""Day"":2,""Hour"":6,""HasInvitation"":true,""Invitation"":1,
-                    ""PendingRewards"":[{""Item"":2,""Quantity"":3}]}
+                    ""PendingRewards"":[{""Item"":3,""Quantity"":3}]}
             }";
 
         [TestCase(ItemType.RiceSeed)]
@@ -301,40 +301,61 @@ namespace SecondSpring.Tests.Vinh.Integration
         {
             var before = _sessions.Current;
             Directory.CreateDirectory(_directory);
-            const string entry = @"{""Item"":2,""Quantity"":3}";
-            var invalid = LegacyJson.Replace(entry, entry + "," + entry);
-            Assert.AreNotEqual(LegacyJson, invalid);
+            const string entry = @"{""Item"":3,""Quantity"":3}";
+            var invalid = ValidSaveJson.Replace(entry, entry + "," + entry);
+            Assert.AreNotEqual(ValidSaveJson, invalid);
             File.WriteAllText(Path.Combine(_directory, "second-spring.json"), invalid);
             var error = Assert.Throws<InvalidSaveDataException>(() => _repository.Read());
             Assert.IsNotNull(error.InnerException);
             Assert.AreEqual(SaveResult.InvalidData, _sessions.Saves.LoadWithResult());
             Assert.AreSame(before, _sessions.Current);
 
-            // Ngày thứ hai chỉ có thể tích lũy tối đa 12 đơn vị thưởng.
-            var excessive = LegacyJson.Replace(entry, @"{""Item"":2,""Quantity"":13}");
-            File.WriteAllText(Path.Combine(_directory, "second-spring.json"), excessive);
-            Assert.AreEqual(SaveResult.InvalidData, _sessions.Saves.LoadWithResult());
-            Assert.AreSame(before, _sessions.Current);
+            // 06:00 ngày 2 còn lời mời cắt cỏ đầu tiên. Chỉ lượt đập chuột tối qua có thể đã thắng.
+            var path = Path.Combine(_directory, "second-spring.json");
+            foreach (string bad in new[]
+            {
+                ValidSaveJson.Replace(entry, @"{""Item"":3,""Quantity"":4}"),
+                ValidSaveJson.Replace(entry, @"{""Item"":2,""Quantity"":1}"),
+                ValidSaveJson.Replace(entry, @"{""Item"":3,""Quantity"":1},{""Item"":4,""Quantity"":1}"),
+                ValidSaveJson.Replace(@"""HasInvitation"":true,", ""),
+                ValidSaveJson.Replace(@"""Invitation"":1,", "")
+            })
+            {
+                Assert.AreNotEqual(ValidSaveJson, bad);
+                File.WriteAllText(path, bad);
+                Assert.AreEqual(SaveResult.InvalidData, _sessions.Saves.LoadWithResult(), bad);
+                Assert.AreSame(before, _sessions.Current);
+            }
 
-            // Bản lưu cùng phiên bản có đúng một phần thưởng vẫn phải tải được.
-            File.WriteAllText(Path.Combine(_directory, "second-spring.json"), LegacyJson);
+            // Một phần thưởng hợp lệ phải được khôi phục đúng một lần.
+            File.WriteAllText(Path.Combine(_directory, "second-spring.json"), ValidSaveJson);
             Assert.AreEqual(SaveResult.Success, _sessions.Saves.LoadWithResult());
             Assert.AreEqual(3, _sessions.Current.Inventory.GetQuantity(ItemType.RiceSeed));
             Assert.AreEqual(4, _sessions.Current.Inventory.GetQuantity(ItemType.Apple));
             Assert.AreEqual(2, _sessions.Current.Inventory.GetQuantity(ItemType.FishFeed));
-            Assert.AreEqual(3, _sessions.Current.Minigames.PendingRewards[ItemType.FishFeed]);
+            Assert.AreEqual(MinigameType.GrassCutting, _sessions.Current.Minigames.CurrentInvitation);
+            Assert.AreEqual(3, _sessions.Current.Minigames.PendingRewards[ItemType.FertilizerYield]);
             var loaded = _sessions.Current;
-            Assert.AreEqual(4, loaded.Farming.GetPlot("A").CurrentCrop.Yield);
+            Assert.AreEqual(5, loaded.Farming.GetPlot("A").CurrentCrop.Yield);
             Assert.AreEqual(SaveResult.Success, loaded.House.SaveWithResult(true));
             var rewritten = File.ReadAllText(Path.Combine(_directory, "second-spring.json"));
             StringAssert.Contains("\"RiceSeed\"", rewritten);
             StringAssert.Contains("\"Rice\"", rewritten);
-            StringAssert.DoesNotContain("Seed_", rewritten);
-            StringAssert.DoesNotContain("Product_", rewritten);
+            StringAssert.Contains("\"Herd\"", rewritten);
+            Assert.AreEqual(2, _repository.Read().Herd.NextId);
             var overview = loaded.House.GetOverview();
             Assert.AreEqual(1, overview.TotalPlotCount);
             Assert.AreEqual(1, overview.PlantedCropCount);
             Assert.AreEqual(1, overview.MatureCropCount);
+
+            // Sau khi lời mời đã được dùng, phần thưởng hai trò có thể cùng tồn tại.
+            var data = _repository.Read();
+            data.Minigame.CurrentInvitation = null;
+            data.Minigame.PendingRewards.Add(ItemType.FishFeed, 2);
+            Assert.IsTrue(_repository.Write(data, true));
+            Assert.AreEqual(SaveResult.Success, _sessions.Saves.LoadWithResult());
+            Assert.AreEqual(5, _sessions.Minigames.ClaimAll());
+            Assert.AreEqual(0, _sessions.Minigames.ClaimAll());
         }
     }
 }

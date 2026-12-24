@@ -1,4 +1,5 @@
 using SecondSpring.Domain.Inventory;
+using SecondSpring.Domain.Time;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System;
@@ -13,7 +14,7 @@ namespace SecondSpring.Domain.Animals
         [DataMember(IsRequired = true)] public List<AnimalSaveData> Animals;
         public Dictionary<ItemType, int> StoredProducts { get; set; } = new Dictionary<ItemType, int>();
 
-        // Mỗi loài hiện có tối đa một loại sản phẩm định kỳ. JSON cũ chỉ ghi số lượng.
+        // Mỗi loài có tối đa một loại sản phẩm định kỳ nên chỉ cần ghi số lượng.
         [DataMember(Name = "StoredProducts", IsRequired = true)] private int _quantity;
 
         [OnSerializing]
@@ -52,15 +53,16 @@ namespace SecondSpring.Domain.Animals
 
         public static AnimalHerdSaveData Capture(AnimalPenRegistry registry)
         {
-            var result = registry.CaptureState();
-            return new AnimalHerdSaveData { Pens = result.ToArray(), NextId = registry.NextId };
+            return new AnimalHerdSaveData { Pens = registry.CaptureState().ToArray(), NextId = registry.NextId };
         }
 
         // Dựng đàn tạm để lỗi ở một chuồng không làm thay đổi các chuồng khác.
-        public bool TryRestore(AnimalPenRegistry registry, int day, int hour)
+        public bool TryRestore(AnimalPenRegistry registry, GameClock clock)
         {
-            if (Pens == null || Pens.Length != Enum.GetValues(typeof(AnimalType)).Length
-                || day < 1 || day > 365 || hour < 0 || hour > 23 || NextId < 1) return false;
+            if (clock == null || !clock.IsPlayableDay(clock.Day) || NextId < 1
+                || Pens == null || Pens.Length != Enum.GetValues(typeof(AnimalType)).Length) return false;
+            int day = clock.Day;
+            int hour = clock.Hour;
 
             var pens = new Dictionary<AnimalType, AnimalPen>();
             var ids = new HashSet<int>();
@@ -72,7 +74,7 @@ namespace SecondSpring.Domain.Animals
                 var definition = current.Definition;
                 if (saved.FedDay < 0 || saved.FedDay > day
                     || (saved.FedDay == day && hour < definition.FeedStartHour)
-                    || !saved.TryGetQuantity(out int quantity) || quantity > (day - 1) * AnimalPen.Capacity * definition.ProductUnits)
+                    || !saved.TryGetQuantity(out int quantity) || quantity > (day - 1L) * AnimalPen.Capacity * definition.ProductUnits)
                     return false;
 
                 var pen = new AnimalPen(definition, day, saved.FedDay, quantity);

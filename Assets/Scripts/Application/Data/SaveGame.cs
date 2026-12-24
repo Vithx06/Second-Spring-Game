@@ -16,11 +16,8 @@ namespace SecondSpring.Application.Data
     [DataContract]
     public sealed class SaveGame
     {
-        public const int CurrentVersion = 1;
-        [DataMember(IsRequired = true)] public int Version = CurrentVersion;
         public DateTime SavedAt { get; set; }
 
-        // Giữ chuỗi thời gian UTC của định dạng JSON phiên bản 1.
         [DataMember(Name = "SavedAt", IsRequired = true)]
         private string Timestamp
         {
@@ -32,7 +29,6 @@ namespace SecondSpring.Application.Data
         [DataMember(IsRequired = true)] public int Balance;
         public Dictionary<ItemType, int> InventoryItems { get; set; }
 
-        // Khóa trong JSON là tên chính xác của ItemType.
         [DataMember(Name = "InventoryItems", IsRequired = true)]
         private Dictionary<string, int> SerializedInventory
         {
@@ -50,9 +46,8 @@ namespace SecondSpring.Application.Data
                 var items = new Dictionary<ItemType, int>(value.Count);
                 foreach (var pair in value)
                 {
-                    var name = NormalizeLegacyName(pair.Key);
-                    if (!Enum.TryParse(name, out ItemType type) || !Enum.IsDefined(typeof(ItemType), type)
-                        || type.ToString() != name)
+                    if (!Enum.TryParse(pair.Key, out ItemType type) || !Enum.IsDefined(typeof(ItemType), type)
+                        || type.ToString() != pair.Key)
                         throw new SerializationException("Mã vật phẩm trong kho không hợp lệ.");
                     items.Add(type, pair.Value);
                 }
@@ -60,38 +55,7 @@ namespace SecondSpring.Application.Data
             }
         }
 
-        // Chỉ chuyển mã của bản lưu cũ khi đọc. Các lần ghi sau đều dùng tên ItemType.
-        private static string NormalizeLegacyName(string name)
-        {
-            if (name == null || !name.Contains("_")) return name;
-            foreach (var crop in CropDefinition.All)
-            {
-                if (name == "Seed_" + crop.Type) return crop.SeedItem.ToString();
-                if (name == "Product_" + crop.Type) return crop.ProductItem.ToString();
-            }
-            return name;
-        }
-
-        [OnDeserialized]
-        private void OnDeserialized(StreamingContext context)
-        {
-            if (DailyOrder != null) DailyOrder.Item = NormalizeLegacyName(DailyOrder.Item);
-        }
-
-        public List<AnimalPenSaveData> Pens { get; set; }
-        public int NextAnimalId { get; set; }
-
-        [DataMember(Name = "Pens", IsRequired = true)]
-        private AnimalHerdSaveData Herd
-        {
-            get => Pens == null ? null : new AnimalHerdSaveData { NextId = NextAnimalId, Pens = Pens.ToArray() };
-            set
-            {
-                if (value?.Pens == null) return;
-                NextAnimalId = value.NextId;
-                Pens = new List<AnimalPenSaveData>(value.Pens);
-            }
-        }
+        [DataMember(IsRequired = true)] public AnimalHerdSaveData Herd;
         [DataMember(IsRequired = true)] public List<FarmPlotSaveData> Plots;
         [DataMember(IsRequired = true)] public DailyOrderSaveData DailyOrder;
         [DataMember(IsRequired = true)] public MinigameSaveData Minigame;

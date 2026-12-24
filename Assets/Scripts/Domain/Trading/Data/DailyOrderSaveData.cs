@@ -7,10 +7,10 @@ namespace SecondSpring.Domain.Trading
     [DataContract]
     public sealed class DailyOrderSaveData
     {
-        [DataMember] public int Day;
-        [DataMember] public string Item;
-        [DataMember(Name = "Reward")] public int RewardAmount;
-        [DataMember(Name = "Completed")] public bool IsCompleted;
+        [DataMember(IsRequired = true)] public int Day;
+        [DataMember(IsRequired = true)] public string Item;
+        [DataMember(Name = "Reward", IsRequired = true)] public int RewardAmount;
+        [DataMember(Name = "Completed", IsRequired = true)] public bool IsCompleted;
 
         public ItemType ItemType
         {

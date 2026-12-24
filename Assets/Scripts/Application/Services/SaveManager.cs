@@ -111,8 +111,7 @@ namespace SecondSpring.Application.Services
             Balance = session.Wallet.CaptureState(),
             InventoryItems = session.Inventory.CaptureState(),
             Clock = session.Clock.CaptureState(),
-            Pens = session.Pens.CaptureState(),
-            NextAnimalId = session.Pens.NextId,
+            Herd = AnimalHerdSaveData.Capture(session.Pens),
             Minigame = session.Minigames.CaptureState(),
             DailyOrder = session.Shop.CaptureState(),
             Plots = session.Farming.CaptureState()
@@ -121,13 +120,11 @@ namespace SecondSpring.Application.Services
         // Chỉ phục hồi trên phiên mới, chưa gắn với màn hình đang chơi.
         internal static bool RestoreState(FarmSession next, SaveGame data)
         {
-            if (data.InventoryItems == null || data.Pens == null || data.Plots == null
-                || !Enum.IsDefined(typeof(GameStatus), data.Status)) return false;
-            if (data.Balance < 0) return false;
+            if (data.InventoryItems == null || data.Herd == null || data.Plots == null) return false;
             next.Inventory.RestoreState(data.InventoryItems);
             next.Wallet.RestoreState(data.Balance);
             next.Farming.RestoreState(data.Plots);
-            next.Pens.RestoreState(data.Pens, data.NextAnimalId, next.Clock.Day, next.Clock.Hour);
+            if (!data.Herd.TryRestore(next.Pens, next.Clock)) return false;
             if (!next.Shop.TryRestoreState(data.DailyOrder)) return false;
             next.Minigames.RestoreState(data.Minigame);
             next.Conditions.RestoreState(data.Status);
