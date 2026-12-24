@@ -43,7 +43,15 @@ namespace SecondSpring.Tests.Vinh.Integration
         [Test]
         public void ControllersSwitchOnlyAfterSuccessfulLoad()
         {
+            var settings = new SecondSpring.Domain.GameSettings(250, 5000, 12, 120, 9);
+            _sessions.Dispose();
+            _sessions = new FarmSessionController(new GameClock(settings), new[] { "A" }, _repository);
             var original = _sessions.Current;
+            Assert.AreEqual(250, original.Wallet.Balance);
+            Assert.AreEqual(9, original.Clock.Hour);
+            Assert.AreEqual(12, original.Conditions.GetMaxDay());
+            original.Clock.Advance(5);
+            Assert.AreEqual(10, original.Clock.Hour);
             var animals = _sessions.Animals;
             var games = _sessions.Minigames;
             Assert.AreEqual(SaveResult.Success, original.House.SaveWithResult());
@@ -56,15 +64,42 @@ namespace SecondSpring.Tests.Vinh.Integration
             Assert.AreSame(games, _sessions.Minigames);
 
             data.Minigame.Day--;
+            foreach (var status in new[] { GameStatus.Lost, GameStatus.Won, (GameStatus)99 })
+            {
+                data.Status = status;
+                Assert.IsTrue(_repository.Write(data, true));
+                Assert.IsNull(_sessions.Saves.GetSaveInfo());
+                Assert.AreEqual(SaveResult.InvalidData, _sessions.Saves.LoadWithResult());
+                Assert.AreSame(original, _sessions.Current);
+                Assert.IsFalse(original.Clock.IsStopped);
+            }
+
+            data.Status = GameStatus.Playing;
+            data.Minigame.PendingRewards.Add(ItemType.FertilizerSpeed, 1);
+            Assert.IsTrue(_repository.Write(data, true));
+            Assert.AreEqual(SaveResult.InvalidData, _sessions.Saves.LoadWithResult());
+            Assert.AreSame(original, _sessions.Current);
+
+            data.Minigame.PendingRewards.Clear();
             Assert.IsTrue(_repository.Write(data, true));
             Assert.AreEqual(SaveResult.Success, _sessions.Saves.LoadWithResult());
             var loaded = _sessions.Current;
             Assert.AreNotSame(original, loaded);
+            Assert.AreSame(settings, loaded.Clock.Settings);
+            Assert.AreEqual(10, loaded.Clock.Hour);
+            Assert.AreEqual(5000, loaded.Conditions.MoneyGoal);
             Assert.AreSame(loaded.Pens.GetPen(AnimalType.Chicken).Animals,
                 _sessions.Animals.GetAnimals(AnimalType.Chicken));
+            Assert.AreNotSame(animals, _sessions.Animals);
             Assert.AreSame(loaded.Minigames, _sessions.Minigames.Manager);
             Assert.IsFalse(original.Minigames.CanSave);
             Assert.IsTrue(loaded.Minigames.CanSave);
+
+            data.Balance = loaded.Conditions.MoneyGoal;
+            Assert.IsTrue(_repository.Write(data, true));
+            Assert.AreEqual(SaveResult.Success, _sessions.Saves.LoadWithResult());
+            Assert.AreEqual(GameStatus.Won, _sessions.Current.Conditions.Status);
+            Assert.IsTrue(_sessions.Current.Clock.IsStopped);
         }
 
         [Test]
@@ -149,6 +184,14 @@ namespace SecondSpring.Tests.Vinh.Integration
             var json = File.ReadAllText(Path.Combine(_directory, "second-spring.json"));
             StringAssert.Contains("\n  \"Clock\"", json);
             StringAssert.Contains("\n    \"CurrentDay\"", json);
+            var path = Path.Combine(_directory, "second-spring.json");
+            var missingCompleted = json.Replace("\"Completed\": true,", "");
+            StringAssert.DoesNotContain("\"Completed\"", missingCompleted);
+            File.WriteAllText(path, missingCompleted);
+            Assert.AreEqual(SaveResult.InvalidData, _sessions.Saves.LoadWithResult());
+            Assert.AreSame(farm, _sessions.Current);
+            Assert.IsTrue(farm.Shop.GetDailyOrder().IsCompleted);
+            File.WriteAllText(path, json);
             _sessions.Dispose();
             _sessions = new FarmSessionController(new GameClock(TestSettings.Standard), new[] { "A" }, _repository);
             Assert.AreEqual(SaveResult.Success, _sessions.Saves.LoadWithResult());
@@ -214,6 +257,8 @@ namespace SecondSpring.Tests.Vinh.Integration
 
             Assert.AreEqual(0, farm.Inventory.GetQuantity(ItemType.PoultryFeed));
             Assert.AreEqual(5, farm.House.GetOverview().AdultAnimalCount);
+            Assert.AreEqual(5, animals.GetAdultCount(type));
+            Assert.IsTrue(animals.HarvestAnimal(type, pen.Animals[0].Id));
             Assert.IsTrue(animals.HarvestAllAdults(type));
             Assert.AreEqual(10, farm.Inventory.GetQuantity(ItemType.ChickenMeat));
             Assert.IsTrue(farm.Inventory.TryAdd(ItemType.ChickenEgg, 98));

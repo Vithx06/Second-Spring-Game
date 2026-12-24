@@ -40,6 +40,13 @@ namespace SecondSpring.Tests.Vu.Integration
             var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/MainFarm.unity");
             try
             {
+                var bootstrap = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<GameBootstrap>(true)).Single();
+                var config = new UnityEditor.SerializedObject(bootstrap).FindProperty("_config").objectReferenceValue
+                    as SecondSpring.Infrastructure.Configuration.GameConfig;
+                Assert.IsNotNull(config);
+                Assert.DoesNotThrow(() => config.CreateSettings());
+
                 var view = scene.GetRootGameObjects()
                     .SelectMany(root => root.GetComponentsInChildren<PlantSystemView>(true)).Single();
                 var tiles = view.GetComponentsInChildren<BoxCollider2D>();
