@@ -37,7 +37,7 @@ Trong một ô lớp, `−` là thành phần riêng tư, `+` là công khai, `#
 
 # 3. Khởi tạo ván và trồng trọt
 
-- Ván mới bắt đầu ngày 1 lúc 07:00, tốc độ ×1, ví có **1.000 $**. Kho, bốn chuồng và ao đều trống. Mỗi vị trí trồng trên bản đồ ứng với một `FarmPlot` chưa xới và trồng được một cây thuộc bất kỳ giống nào trong tám giống.
+- Ván mới bắt đầu ngày 1 lúc 07:00, tốc độ ×1, ví có **100 $**. Kho, bốn chuồng và ao đều trống. Mỗi vị trí trồng trên bản đồ ứng với một `FarmPlot` chưa xới và trồng được một cây thuộc bất kỳ giống nào trong tám giống.
 
 - Cuốc là thao tác có sẵn. Xới đất hoặc dọn tàn dư mất **1 giờ game/ô**. Nhiều ô được xới đồng thời. Một ô đang xới chỉ có một lượt đang chạy.
 
@@ -239,7 +239,7 @@ Giống cây chỉ mua. Nông sản chỉ bán. Phân tăng năng suất và ph�
 
 | Thao tác | Kết quả cần quan sát |
 | - | - |
-| Chơi mới | 1.000 $, kho và đàn trống, đất chưa xới, ngày 1 lúc 07:00. |
+| Chơi mới | 100 $, kho và đàn trống, đất chưa xới, ngày 1 lúc 07:00. |
 | Hái cây tái sinh | Lưu và tải lại sau 2 lần hái. Kho đầy thì giữ lượt cuối. Khi kho đủ chỗ, hái lần 3 nhận đủ sản phẩm và để lại bã thân. Xới dọn và gieo lại thì cây mới có 0 lượt đã hái. |
 | Thu cây đã làm tròn thành 5 khi kho còn 4 chỗ, sau đó lưu và tải | Cây còn chín, sản lượng vẫn là 5. Giải phóng 1 chỗ rồi thu được đủ 5. |
 | Cho 5 gà ăn rồi mua thêm 5 gà trước khi sang ngày | Chỉ trừ 1 thức ăn. Cả 10 con được tính ngày lớn. |
