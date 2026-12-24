@@ -1,3 +1,4 @@
+using SecondSpring.Application.Services;
 using SecondSpring.Domain.Wallet;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ namespace SecondSpring.UnityGame
     public sealed class FarmHud : MonoBehaviour
     {
         private IWallet _wallet;
+        private WeatherManager _weather;
         private GameClockController _clockController;
         public int Balance => _wallet.Balance;
         public int Speed => _clockController.Clock.SpeedMultiplier;
@@ -20,7 +22,7 @@ namespace SecondSpring.UnityGame
         private const float Margin = 12;
         private const float HudHeight = 36;
         private const float MoneyWidth = 112;
-        private const float ClockWidth = 150;
+        private const float ClockWidth = 206;
         private const float Gap = 8;
 
         private float HudScale => Mathf.Min(_camera.pixelRect.width / 800f, _camera.pixelRect.height / 540f);
@@ -33,7 +35,11 @@ namespace SecondSpring.UnityGame
             _coin = Resources.Load<Sprite>("Items/GoldCoin");
         }
 
-        internal void Bind(IWallet wallet) => _wallet = wallet;
+        internal void Bind(IWallet wallet, WeatherManager weather)
+        {
+            _wallet = wallet;
+            _weather = weather;
+        }
 
         public bool ContainsScreenPoint(Vector2 point)
         {
@@ -69,7 +75,7 @@ namespace SecondSpring.UnityGame
                 FarmGuiTheme.Label(new Rect(money.x + 32, money.y, money.width - 40, money.height),
                     Balance.ToString("N0") + " $", 13, true, TextAnchor.MiddleRight);
                 FarmGuiTheme.SingleLineFixedLabel(new Rect(clock.x + 7, clock.y, clock.width - 14, clock.height),
-                    TimeLabel, 13, true, TextAnchor.MiddleCenter);
+                    TimeLabel + (_weather.IsRaining ? " | Mưa" : " | Nắng"), 13, true, TextAnchor.MiddleCenter);
             }
             finally
             {

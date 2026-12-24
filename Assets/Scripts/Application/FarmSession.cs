@@ -12,6 +12,7 @@ namespace SecondSpring.Application
     public sealed class FarmSession : IDisposable
     {
         public GameClock Clock { get; }
+        public WeatherManager Weather { get; }
         public WinConditionManager Conditions { get; }
         public AnimalPenRegistry Pens { get; }
         public AnimalService Animals { get; }
@@ -29,6 +30,7 @@ namespace SecondSpring.Application
 
             Wallet = new Wallet(clock.Settings.StartingMoney);
             Conditions = new WinConditionManager(clock, Wallet);
+            Weather = new WeatherManager(clock);
             Pens = new AnimalPenRegistry(clock.Day);
             Animals = new AnimalService(clock, Pens, Inventory);
             var purchases = new AnimalPurchaseService(Pens, Wallet, clock);
@@ -43,6 +45,7 @@ namespace SecondSpring.Application
         {
             Conditions.Finished -= Minigames.EndFarm;
             Shop.Dispose();
+            Weather.Dispose();
             Farming.Dispose();
             Conditions.Dispose();
             Minigames.Dispose();

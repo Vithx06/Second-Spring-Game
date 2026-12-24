@@ -45,7 +45,7 @@ namespace SecondSpring.UnityGame
         private void BindViews()
         {
             var farm = _sessions.Current;
-            _hud.Bind(farm.Wallet);
+            _hud.Bind(farm.Wallet, farm.Weather);
             _menu.Plots.Bind(farm.Farming, farm.Inventory, _hud, _clock);
             foreach (var target in _menu.Targets)
             {
