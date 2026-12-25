@@ -14,6 +14,7 @@ namespace SecondSpring.UnityGame
         [SerializeField] private GameConfig _config;
         private GameClockController _clock;
         private FarmHud _hud;
+        private RainView _rain;
         private BuildingMenuView _menu;
         private FarmSessionController _sessions;
 
@@ -21,6 +22,7 @@ namespace SecondSpring.UnityGame
         {
             _clock = GetComponent<GameClockController>();
             _hud = GetComponent<FarmHud>();
+            _rain = gameObject.AddComponent<RainView>();
             _menu = GetComponent<BuildingMenuView>();
             try
             {
@@ -46,6 +48,7 @@ namespace SecondSpring.UnityGame
         {
             var farm = _sessions.Current;
             _hud.Bind(farm.Wallet, farm.Weather);
+            _rain.Bind(farm.Weather);
             _menu.Plots.Bind(farm.Farming, farm.Inventory, _hud, _clock);
             foreach (var target in _menu.Targets)
             {
