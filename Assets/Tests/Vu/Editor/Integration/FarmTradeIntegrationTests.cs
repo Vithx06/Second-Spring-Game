@@ -25,7 +25,7 @@ namespace SecondSpring.Tests.Vu.Integration
         public void TearDown() => _farm.Dispose();
 
         [Test]
-        public void BuyingWithoutEnoughMoneyLeavesStockAndBalanceUnchanged()
+        public void WalletLimitsProtectStockAndBalanceOnPurchaseAndSale()
         {
             _farm.Wallet.RestoreState(9);
             int version = Stock.Version;
@@ -33,10 +33,16 @@ namespace SecondSpring.Tests.Vu.Integration
             Assert.AreEqual(9, _farm.Wallet.Balance);
             Assert.AreEqual(0, Stock.GetQuantity(ItemType.RiceSeed));
             Assert.AreEqual(version, Stock.Version);
+
+            Assert.IsTrue(Stock.TryAdd(ItemType.Rice, 1));
+            _farm.Wallet.RestoreState(int.MaxValue);
+            Assert.AreEqual(TradeResult.TransactionFailed, _farm.Shop.Sell(ItemType.Rice, 1));
+            Assert.AreEqual(1, Stock.GetQuantity(ItemType.Rice));
+            Assert.AreEqual(int.MaxValue, _farm.Wallet.Balance);
         }
 
         [Test]
-        public void PlantingWithoutSeedsPreservesReadySoilAndOtherItems()
+        public void MissingSeedsAndStoppedClockPreventPlantingWithoutResourceLoss()
         {
             Assert.IsTrue(Stock.TryAdd(ItemType.FertilizerYield, 1));
             Assert.IsTrue(Fields.Till(Plot));
@@ -48,19 +54,12 @@ namespace SecondSpring.Tests.Vu.Integration
             Assert.IsNull(Plot.CurrentCrop);
             Assert.AreEqual(1, Stock.GetQuantity(ItemType.FertilizerYield));
             Assert.AreEqual(version, Stock.Version);
-        }
 
-        [Test]
-        public void StoppedFarmRejectsPlantingAndTradeWithoutChangingResources()
-        {
-            var seed = CropDefinition.All.Single(c => c.Type == CropType.Rice);
             Assert.IsTrue(Stock.TryAdd(seed.SeedItem, 1));
             Assert.IsTrue(Stock.TryAdd(ItemType.Rice, 1));
-            Assert.IsTrue(Fields.Till(Plot));
-            Fields.OnTimeElapsed(1);
             _farm.Clock.Stop();
             int balance = _farm.Wallet.Balance;
-            int version = Stock.Version;
+            version = Stock.Version;
             Assert.IsFalse(Fields.Plant(Plot, seed));
             Assert.AreEqual(TradeResult.TransactionFailed, _farm.Shop.Buy(seed.SeedItem, 1));
             Assert.AreEqual(TradeResult.TransactionFailed, _farm.Shop.Sell(ItemType.Rice, 1));
@@ -69,6 +68,7 @@ namespace SecondSpring.Tests.Vu.Integration
             Assert.AreEqual(FarmPlotStatus.Ready, Plot.Status);
             Assert.IsNull(Plot.CurrentCrop);
         }
+
         private void Sow(CropType type)
         {
             var seed = CropDefinition.All.Single(c => c.Type == type);
@@ -145,16 +145,6 @@ namespace SecondSpring.Tests.Vu.Integration
             Assert.AreEqual(TradeResult.InventoryFull, shop.Buy(ItemType.RiceSeed, 1));
             Assert.AreEqual(450, _farm.Wallet.Balance);
             Assert.AreEqual(2, _farm.House.GetOverview().AnimalCounts[AnimalType.Duck]);
-        }
-
-        [Test]
-        public void SaleRollsBackIfWalletCannotReceiveMoney()
-        {
-            Stock.TryAdd(ItemType.Rice, 1);
-            _farm.Wallet.RestoreState(int.MaxValue);
-            Assert.AreEqual(TradeResult.TransactionFailed, _farm.Shop.Sell(ItemType.Rice, 1));
-            Assert.AreEqual(1, Stock.GetQuantity(ItemType.Rice));
-            Assert.AreEqual(int.MaxValue, _farm.Wallet.Balance);
         }
 
         [Test]

@@ -168,13 +168,13 @@ Các tình huống nghiệp vụ thông thường như thiếu tiền, kho đầ
 
 Các bài kiểm thử nằm trong `Assets/Tests`, gồm kiểm thử đơn vị (`Unit`) và kiểm thử tích hợp (`Integration`) cho từng phân hệ.
 
-Trong Unity, chọn **Window → General → Test Runner → EditMode → Run All** để chạy cả 64 ca kiểm thử. Có thể lọc theo thành viên trong Test Runner.
+Trong Unity, chọn **Window → General → Test Runner → EditMode → Run All** để chạy cả 60 ca kiểm thử. Có thể lọc theo thành viên trong Test Runner.
 
 | Thành viên | Thư mục | Số ca |
 |---|---|---:|
-| Vũ (`Vu`) | `Assets/Tests/Vu/Editor` | 34 |
+| Vũ (`Vu`) | `Assets/Tests/Vu/Editor` | 30 |
 | Vinh (`Vinh`) | `Assets/Tests/Vinh/Editor` | 30 |
-| **Tổng** | | **64** |
+| **Tổng** | | **60** |
 
 Chạy `ExceptionIntegrationTests` trong Unity EditMode để kiểm tra bốn tình huống ngoại lệ do Vũ phụ trách. Hai ca dùng bản xem trước của cảnh để mô phỏng thiếu thành phần hiển thị hoặc ảnh cây trồng. Hai ca còn lại kiểm tra khả năng thử lại sau lỗi quyền truy cập hoặc bản lưu trùng mã ô đất.
 

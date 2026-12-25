@@ -85,10 +85,15 @@ namespace SecondSpring.Tests.Vu.Unit
             Assert.AreEqual(3, rice.CalculateYield());
         }
 
-        [TestCase(CropType.Strawberry, 24, 3)]
-        [TestCase(CropType.Apple, 48, 4)]
-        [TestCase(CropType.Orange, 48, 4)]
-        public void RegrowingCropYieldsThreeHarvestsIncludingTheFirst(CropType type, int regrowthHours, int yieldPerHarvest)
+        [Test]
+        public void RegrowingCropsYieldThreeHarvestsIncludingTheFirst()
+        {
+            AssertThreeHarvests(CropType.Strawberry, 24, 3);
+            AssertThreeHarvests(CropType.Apple, 48, 4);
+            AssertThreeHarvests(CropType.Orange, 48, 4);
+        }
+
+        private static void AssertThreeHarvests(CropType type, int regrowthHours, int yieldPerHarvest)
         {
             var crop = new RegrowingCrop(Seed(type));
             crop.Water();
