@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="60" result="Passed" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 11:41:23Z" end-time="2026-12-25 11:41:25Z" duration="1,2451869">
+  <test-suite type="TestSuite" id="1093" name="Second Spring" fullname="Second Spring" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-25 11:41:23Z" end-time="2026-12-25 11:41:25Z" duration="1.245187" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1076" name="Assembly-CSharp-Editor.dll" fullname="D:/Codeeee/Second-Spring-Game/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-25 11:41:23Z" end-time="2026-12-25 11:41:25Z" duration="1.227892" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17664" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1077" name="SecondSpring" fullname="SecondSpring" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-25 11:41:23Z" end-time="2026-12-25 11:41:25Z" duration="1.226482" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1078" name="Tests" fullname="SecondSpring.Tests" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-25 11:41:23Z" end-time="2026-12-25 11:41:25Z" duration="1.225447" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1082" name="Vinh" fullname="SecondSpring.Tests.Vinh" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-12-25 11:41:23Z" end-time="2026-12-25 11:41:24Z" duration="0.713423" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1084" name="Integration" fullname="SecondSpring.Tests.Vinh.Integration" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-25 11:41:23Z" end-time="2026-12-25 11:41:24Z" duration="0.640300" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1063" name="FarmSessionIntegrationTests" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-25 11:41:23Z" end-time="2026-12-25 11:41:24Z" duration="0.639207" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vinh" />
+                  <property name="Category" value="Integration" />
+                </properties>
+                <test-case id="1064" name="ControllersSwitchOnlyAfterSuccessfulLoad" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.ControllersSwitchOnlyAfterSuccessfulLoad" methodname="ControllersSwitchOnlyAfterSuccessfulLoad" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="493781558" result="Passed" start-time="2026-12-25 11:41:23Z" end-time="2026-12-25 11:41:24Z" duration="0.244168" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1066" name="EveryCatalogItemSurvivesSaveAndUnknownKeysLeaveTheSessionIntact" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.EveryCatalogItemSurvivesSaveAndUnknownKeysLeaveTheSessionIntact" methodname="EveryCatalogItemSurvivesSaveAndUnknownKeysLeaveTheSessionIntact" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="1372691478" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.047187" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1065" name="EveryItemTypeHasAMarketIconWithTheSameName" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.EveryItemTypeHasAMarketIconWithTheSameName" methodname="EveryItemTypeHasAMarketIconWithTheSameName" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="1634159069" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.021901" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1070" name="FeedingProducesEggsThatCanBeCollectedInPartsAndSold" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.FeedingProducesEggsThatCanBeCollectedInPartsAndSold" methodname="FeedingProducesEggsThatCanBeCollectedInPartsAndSold" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="1850094202" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.009694" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1069" name="FinalDaySaleStopsClockImmediatelyAndCancelsMinigame" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.FinalDaySaleStopsClockImmediatelyAndCancelsMinigame" methodname="FinalDaySaleStopsClockImmediatelyAndCancelsMinigame" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="1917761849" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.033816" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1068" name="FreshSessionLoadsTimeOrdersAnimalsStockAndPlots" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.FreshSessionLoadsTimeOrdersAnimalsStockAndPlots" methodname="FreshSessionLoadsTimeOrdersAnimalsStockAndPlots" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="218497498" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.033702" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1071" name="FullInventoryKeepsPendingRewardAcrossReloadWithoutDuplication" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.FullInventoryKeepsPendingRewardAcrossReloadWithoutDuplication" methodname="FullInventoryKeepsPendingRewardAcrossReloadWithoutDuplication" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="82106506" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.022061" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1067" name="InvalidPlotDoesNotReplaceTheCurrentFarm" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.InvalidPlotDoesNotReplaceTheCurrentFarm" methodname="InvalidPlotDoesNotReplaceTheCurrentFarm" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="2043096275" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.030833" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1075" name="InvalidRewardsInSaveDoNotReplaceCurrentSession" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.InvalidRewardsInSaveDoNotReplaceCurrentSession" methodname="InvalidRewardsInSaveDoNotReplaceCurrentSession" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="1668163645" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.112511" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1074" name="InventoryItemsOutsideRewardListsCannotBeLoadedAsRewards" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.InventoryItemsOutsideRewardListsCannotBeLoadedAsRewards" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.062033" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1072" name="InventoryItemsOutsideRewardListsCannotBeLoadedAsRewards(RiceSeed)" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.InventoryItemsOutsideRewardListsCannotBeLoadedAsRewards(RiceSeed)" methodname="InventoryItemsOutsideRewardListsCannotBeLoadedAsRewards" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="1512350708" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.025730" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1073" name="InventoryItemsOutsideRewardListsCannotBeLoadedAsRewards(Beef)" fullname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests.InventoryItemsOutsideRewardListsCannotBeLoadedAsRewards(Beef)" methodname="InventoryItemsOutsideRewardListsCannotBeLoadedAsRewards" classname="SecondSpring.Tests.Vinh.Integration.FarmSessionIntegrationTests" runstate="Runnable" seed="1270722314" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.026080" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestSuite" id="1083" name="Unit" fullname="SecondSpring.Tests.Vinh.Unit" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.072101" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1039" name="AnimalUnitTests" fullname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests" classname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.006443" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vinh" />
+                  <property name="Category" value="Unit" />
+                </properties>
+                <test-case id="1040" name="ChickenOnlyLaysEggsAfterFiveFedDays" fullname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests.ChickenOnlyLaysEggsAfterFiveFedDays" methodname="ChickenOnlyLaysEggsAfterFiveFedDays" classname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests" runstate="Runnable" seed="837028588" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000413" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1041" name="CowKeepsMilkProgressThroughMissedMealAndRestore" fullname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests.CowKeepsMilkProgressThroughMissedMealAndRestore" methodname="CowKeepsMilkProgressThroughMissedMealAndRestore" classname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests" runstate="Runnable" seed="677945688" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000327" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1043" name="DuckPenRoundsFeedUpAndAllowsOneMealFromNine" fullname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests.DuckPenRoundsFeedUpAndAllowsOneMealFromNine" methodname="DuckPenRoundsFeedUpAndAllowsOneMealFromNine" classname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests" runstate="Runnable" seed="252428889" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000804" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1042" name="PigOnlyYieldsMeatBetweenMaturityAndDeath" fullname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests.PigOnlyYieldsMeatBetweenMaturityAndDeath" methodname="PigOnlyYieldsMeatBetweenMaturityAndDeath" classname="SecondSpring.Tests.Vinh.Unit.AnimalUnitTests" runstate="Runnable" seed="673029196" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000638" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1044" name="ClockUnitTests" fullname="SecondSpring.Tests.Vinh.Unit.ClockUnitTests" classname="SecondSpring.Tests.Vinh.Unit.ClockUnitTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.010380" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vinh" />
+                  <property name="Category" value="Unit" />
+                </properties>
+                <test-case id="1045" name="DaylightFollowsSunsetMidnightAndDawn" fullname="SecondSpring.Tests.Vinh.Unit.ClockUnitTests.DaylightFollowsSunsetMidnightAndDawn" methodname="DaylightFollowsSunsetMidnightAndDawn" classname="SecondSpring.Tests.Vinh.Unit.ClockUnitTests" runstate="Runnable" seed="1232885319" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.001164" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1047" name="InvalidSaveCannotPartiallyChangeRunningClock" fullname="SecondSpring.Tests.Vinh.Unit.ClockUnitTests.InvalidSaveCannotPartiallyChangeRunningClock" methodname="InvalidSaveCannotPartiallyChangeRunningClock" classname="SecondSpring.Tests.Vinh.Unit.ClockUnitTests" runstate="Runnable" seed="1200266722" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000803" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1046" name="RestoringAtHighSpeedKeepsFractionalLightAndTime" fullname="SecondSpring.Tests.Vinh.Unit.ClockUnitTests.RestoringAtHighSpeedKeepsFractionalLightAndTime" methodname="RestoringAtHighSpeedKeepsFractionalLightAndTime" classname="SecondSpring.Tests.Vinh.Unit.ClockUnitTests" runstate="Runnable" seed="311338969" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000254" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1048" name="MinigameUnitTests" fullname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" classname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.035946" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vinh" />
+                  <property name="Category" value="Unit" />
+                </properties>
+                <test-case id="1055" name="EscapesIdentifyTheOldCellEvenOnTheLastLife" fullname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests.EscapesIdentifyTheOldCellEvenOnTheLastLife" methodname="EscapesIdentifyTheOldCellEvenOnTheLastLife" classname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" runstate="Runnable" seed="1524949236" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.002475" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1052" name="FastSweepIncludesEveryCrossedCellEvenFromOutside" fullname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests.FastSweepIncludesEveryCrossedCellEvenFromOutside" methodname="FastSweepIncludesEveryCrossedCellEvenFromOutside" classname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" runstate="Runnable" seed="764406011" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.004660" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1051" name="GrassBoardHasTenRocksAndOnePenaltyPerContact" fullname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests.GrassBoardHasTenRocksAndOnePenaltyPerContact" methodname="GrassBoardHasTenRocksAndOnePenaltyPerContact" classname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" runstate="Runnable" seed="1970189349" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.002326" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1053" name="MoleDisappearsAtHalfSecondAndEmptyClicksAreFree" fullname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests.MoleDisappearsAtHalfSecondAndEmptyClicksAreFree" methodname="MoleDisappearsAtHalfSecondAndEmptyClicksAreFree" classname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" runstate="Runnable" seed="781332225" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000596" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1054" name="MoleFeedbackIdentifiesTheClickedCellAndIgnoresHoverAndOutsideClicks" fullname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests.MoleFeedbackIdentifiesTheClickedCellAndIgnoresHoverAndOutsideClicks" methodname="MoleFeedbackIdentifiesTheClickedCellAndIgnoresHoverAndOutsideClicks" classname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" runstate="Runnable" seed="209222588" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.001901" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1049" name="OnlyFeedAndFertilizerAreEligibleForTheirRespectiveGames" fullname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests.OnlyFeedAndFertilizerAreEligibleForTheirRespectiveGames" methodname="OnlyFeedAndFertilizerAreEligibleForTheirRespectiveGames" classname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" runstate="Runnable" seed="1071379511" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.001899" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1056" name="StartGameDoesNotResetAnExistingRound" fullname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests.StartGameDoesNotResetAnExistingRound" methodname="StartGameDoesNotResetAnExistingRound" classname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" runstate="Runnable" seed="1282846770" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000554" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1050" name="WinningGrassCuttingAwardsThreeFeedItems" fullname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests.WinningGrassCuttingAwardsThreeFeedItems" methodname="WinningGrassCuttingAwardsThreeFeedItems" classname="SecondSpring.Tests.Vinh.Unit.MinigameUnitTests" runstate="Runnable" seed="1814763581" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.006416" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1057" name="SaveManagerUnitTests" fullname="SecondSpring.Tests.Vinh.Unit.SaveManagerUnitTests" classname="SecondSpring.Tests.Vinh.Unit.SaveManagerUnitTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.006427" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vinh" />
+                  <property name="Category" value="Unit" />
+                </properties>
+                <test-case id="1058" name="OverwriteRequiresConfirmationBeforeCapturingState" fullname="SecondSpring.Tests.Vinh.Unit.SaveManagerUnitTests.OverwriteRequiresConfirmationBeforeCapturingState" methodname="OverwriteRequiresConfirmationBeforeCapturingState" classname="SecondSpring.Tests.Vinh.Unit.SaveManagerUnitTests" runstate="Runnable" seed="154919170" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.001111" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1059" name="WriteErrorReleasesLockAndAllowsRetry" fullname="SecondSpring.Tests.Vinh.Unit.SaveManagerUnitTests.WriteErrorReleasesLockAndAllowsRetry" methodname="WriteErrorReleasesLockAndAllowsRetry" classname="SecondSpring.Tests.Vinh.Unit.SaveManagerUnitTests" runstate="Runnable" seed="223008026" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000524" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1060" name="WinConditionUnitTests" fullname="SecondSpring.Tests.Vinh.Unit.WinConditionUnitTests" classname="SecondSpring.Tests.Vinh.Unit.WinConditionUnitTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.007929" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vinh" />
+                  <property name="Category" value="Unit" />
+                </properties>
+                <test-case id="1062" name="Day365IsPlayableButLateMoneyCannotReverseLoss" fullname="SecondSpring.Tests.Vinh.Unit.WinConditionUnitTests.Day365IsPlayableButLateMoneyCannotReverseLoss" methodname="Day365IsPlayableButLateMoneyCannotReverseLoss" classname="SecondSpring.Tests.Vinh.Unit.WinConditionUnitTests" runstate="Runnable" seed="458330915" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000766" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1061" name="OnlyCurrentBalanceCountsAndVictoryIsFinal" fullname="SecondSpring.Tests.Vinh.Unit.WinConditionUnitTests.OnlyCurrentBalanceCountsAndVictoryIsFinal" methodname="OnlyCurrentBalanceCountsAndVictoryIsFinal" classname="SecondSpring.Tests.Vinh.Unit.WinConditionUnitTests" runstate="Runnable" seed="1420143675" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000496" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1079" name="Vu" fullname="SecondSpring.Tests.Vu" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:25Z" duration="0.510890" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1081" name="Integration" fullname="SecondSpring.Tests.Vu.Integration" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:25Z" duration="0.476905" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1020" name="ExceptionIntegrationTests" fullname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests" classname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.227173" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vu" />
+                  <property name="Category" value="Integration" />
+                </properties>
+                <test-case id="1022" name="DuplicatePlotIdsRejectLoadWithoutReplacingCurrentFarm" fullname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests.DuplicatePlotIdsRejectLoadWithoutReplacingCurrentFarm" methodname="DuplicatePlotIdsRejectLoadWithoutReplacingCurrentFarm" classname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests" runstate="Runnable" seed="1583332379" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.039677" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1021" name="FailedSaveProbeBlocksWritesAndReleasesLockForRetry" fullname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests.FailedSaveProbeBlocksWritesAndReleasesLockForRetry" methodname="FailedSaveProbeBlocksWritesAndReleasesLockForRetry" classname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests" runstate="Runnable" seed="187741350" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.001018" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1023" name="MissingCropRendererReportsPlotBeforeSessionStarts" fullname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests.MissingCropRendererReportsPlotBeforeSessionStarts" methodname="MissingCropRendererReportsPlotBeforeSessionStarts" classname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests" runstate="Runnable" seed="2016495900" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.173459" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1024" name="MissingPlantSpritesReportKeyBeforeSessionStarts" fullname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests.MissingPlantSpritesReportKeyBeforeSessionStarts" methodname="MissingPlantSpritesReportKeyBeforeSessionStarts" classname="SecondSpring.Tests.Vu.Integration.ExceptionIntegrationTests" runstate="Runnable" seed="1185770166" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.011203" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1025" name="FarmSaveIntegrationTests" fullname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests" classname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.232918" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vu" />
+                  <property name="Category" value="Integration" />
+                </properties>
+                <test-suite type="ParameterizedMethod" id="1030" name="LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts" fullname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests.LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts" classname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.167473" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1028" name="LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts(False)" fullname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests.LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts(False)" methodname="LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts" classname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests" runstate="Runnable" seed="819083078" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.086835" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1029" name="LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts(True)" fullname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests.LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts(True)" methodname="LoadPreservesHarvestCountAndRejectsMissingOrInvalidCounts" classname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests" runstate="Runnable" seed="317498590" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.075159" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1031" name="LoadRestoresPlantedCropStockWalletAndDailyOrderTogether" fullname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests.LoadRestoresPlantedCropStockWalletAndDailyOrderTogether" methodname="LoadRestoresPlantedCropStockWalletAndDailyOrderTogether" classname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests" runstate="Runnable" seed="528774871" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.013621" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1026" name="MainFarmHasDistinctPlotIdsAndRenderers" fullname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests.MainFarmHasDistinctPlotIdsAndRenderers" methodname="MainFarmHasDistinctPlotIdsAndRenderers" classname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests" runstate="Runnable" seed="885735464" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.014937" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1027" name="ThirdHarvestSurvivesReloadAndFullInventoryThenLeavesResidue" fullname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests.ThirdHarvestSurvivesReloadAndFullInventoryThenLeavesResidue" methodname="ThirdHarvestSurvivesReloadAndFullInventoryThenLeavesResidue" classname="SecondSpring.Tests.Vu.Integration.FarmSaveIntegrationTests" runstate="Runnable" seed="1135050829" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.029268" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1032" name="FarmTradeIntegrationTests" fullname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests" classname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:25Z" duration="0.015814" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vu" />
+                  <property name="Category" value="Integration" />
+                </properties>
+                <test-case id="1038" name="DailyOrderCannotBeDeliveredTwiceOrAfterMidnight" fullname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests.DailyOrderCannotBeDeliveredTwiceOrAfterMidnight" methodname="DailyOrderCannotBeDeliveredTwiceOrAfterMidnight" classname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests" runstate="Runnable" seed="897879595" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.000878" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1035" name="HalfRoundsUpAndFullHarvestSurvivesRestore" fullname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests.HalfRoundsUpAndFullHarvestSurvivesRestore" methodname="HalfRoundsUpAndFullHarvestSurvivesRestore" classname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests" runstate="Runnable" seed="763536939" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.003230" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1036" name="InvalidOrRepeatedPlantingDoesNotConsumeSeeds" fullname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests.InvalidOrRepeatedPlantingDoesNotConsumeSeeds" methodname="InvalidOrRepeatedPlantingDoesNotConsumeSeeds" classname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests" runstate="Runnable" seed="55195147" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.001148" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1034" name="MissingSeedsAndStoppedClockPreventPlantingWithoutResourceLoss" fullname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests.MissingSeedsAndStoppedClockPreventPlantingWithoutResourceLoss" methodname="MissingSeedsAndStoppedClockPreventPlantingWithoutResourceLoss" classname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests" runstate="Runnable" seed="453167958" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:24Z" duration="0.001295" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1037" name="ShopUsesCatalogPricesAndProtectsWalletWhenFull" fullname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests.ShopUsesCatalogPricesAndProtectsWalletWhenFull" methodname="ShopUsesCatalogPricesAndProtectsWalletWhenFull" classname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests" runstate="Runnable" seed="121405337" result="Passed" start-time="2026-12-25 11:41:24Z" end-time="2026-12-25 11:41:25Z" duration="0.000514" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1033" name="WalletLimitsProtectStockAndBalanceOnPurchaseAndSale" fullname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests.WalletLimitsProtectStockAndBalanceOnPurchaseAndSale" methodname="WalletLimitsProtectStockAndBalanceOnPurchaseAndSale" classname="SecondSpring.Tests.Vu.Integration.FarmTradeIntegrationTests" runstate="Runnable" seed="2005195318" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000577" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestSuite" id="1080" name="Unit" fullname="SecondSpring.Tests.Vu.Unit" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.031139" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="FarmingUnitTests" fullname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests" classname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.006955" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vu" />
+                  <property name="Category" value="Unit" />
+                </properties>
+                <test-case id="1003" name="DroughtAcrossTwoStagesReducesYieldOnlyOnce" fullname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests.DroughtAcrossTwoStagesReducesYieldOnlyOnce" methodname="DroughtAcrossTwoStagesReducesYieldOnlyOnce" classname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests" runstate="Runnable" seed="1645096876" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000856" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="FifthWateringKillsCropBeforeHarvest" fullname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests.FifthWateringKillsCropBeforeHarvest" methodname="FifthWateringKillsCropBeforeHarvest" classname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests" runstate="Runnable" seed="136692972" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000323" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1004" name="OverflowHoursCountTowardsNextStageDrought" fullname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests.OverflowHoursCountTowardsNextStageDrought" methodname="OverflowHoursCountTowardsNextStageDrought" classname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests" runstate="Runnable" seed="600118414" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000262" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1002" name="PlotNeedsOneHourOfTillingAndAcceptsOnlyOneCrop" fullname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests.PlotNeedsOneHourOfTillingAndAcceptsOnlyOneCrop" methodname="PlotNeedsOneHourOfTillingAndAcceptsOnlyOneCrop" classname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests" runstate="Runnable" seed="43353016" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000271" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1007" name="RegrowingCropsYieldThreeHarvestsIncludingTheFirst" fullname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests.RegrowingCropsYieldThreeHarvestsIncludingTheFirst" methodname="RegrowingCropsYieldThreeHarvestsIncludingTheFirst" classname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests" runstate="Runnable" seed="607770967" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000481" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1006" name="SpeedFertilizerShortensRemainingTimeAndNextStageOnlyOnce" fullname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests.SpeedFertilizerShortensRemainingTimeAndNextStageOnlyOnce" methodname="SpeedFertilizerShortensRemainingTimeAndNextStageOnlyOnce" classname="SecondSpring.Tests.Vu.Unit.FarmingUnitTests" runstate="Runnable" seed="825602263" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000341" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1008" name="InventoryUnitTests" fullname="SecondSpring.Tests.Vu.Unit.InventoryUnitTests" classname="SecondSpring.Tests.Vu.Unit.InventoryUnitTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.006621" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vu" />
+                  <property name="Category" value="Unit" />
+                </properties>
+                <test-case id="1011" name="InvalidEntryRejectsEntireInventoryRestore" fullname="SecondSpring.Tests.Vu.Unit.InventoryUnitTests.InvalidEntryRejectsEntireInventoryRestore" methodname="InvalidEntryRejectsEntireInventoryRestore" classname="SecondSpring.Tests.Vu.Unit.InventoryUnitTests" runstate="Runnable" seed="639347265" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000860" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="InvalidWithdrawalsDoNotChangeStockOrVersion" fullname="SecondSpring.Tests.Vu.Unit.InventoryUnitTests.InvalidWithdrawalsDoNotChangeStockOrVersion" methodname="InvalidWithdrawalsDoNotChangeStockOrVersion" classname="SecondSpring.Tests.Vu.Unit.InventoryUnitTests" runstate="Runnable" seed="2025713459" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.001061" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="SeedAndProduceLimitsAreIndependentAndRejectPartialAdds" fullname="SecondSpring.Tests.Vu.Unit.InventoryUnitTests.SeedAndProduceLimitsAreIndependentAndRejectPartialAdds" methodname="SeedAndProduceLimitsAreIndependentAndRejectPartialAdds" classname="SecondSpring.Tests.Vu.Unit.InventoryUnitTests" runstate="Runnable" seed="1094776596" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000277" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1012" name="TradingUnitTests" fullname="SecondSpring.Tests.Vu.Unit.TradingUnitTests" classname="SecondSpring.Tests.Vu.Unit.TradingUnitTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.005803" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vu" />
+                  <property name="Category" value="Unit" />
+                </properties>
+                <test-case id="1013" name="CatalogSeparatesSeedPurchasesFromProduceSales" fullname="SecondSpring.Tests.Vu.Unit.TradingUnitTests.CatalogSeparatesSeedPurchasesFromProduceSales" methodname="CatalogSeparatesSeedPurchasesFromProduceSales" classname="SecondSpring.Tests.Vu.Unit.TradingUnitTests" runstate="Runnable" seed="1383368580" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000834" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1014" name="DailyOrderRequiresTenItemsOnItsOwnDay" fullname="SecondSpring.Tests.Vu.Unit.TradingUnitTests.DailyOrderRequiresTenItemsOnItsOwnDay" methodname="DailyOrderRequiresTenItemsOnItsOwnDay" classname="SecondSpring.Tests.Vu.Unit.TradingUnitTests" runstate="Runnable" seed="713586152" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000277" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1015" name="RestoredCompletedOrderCannotPayAgain" fullname="SecondSpring.Tests.Vu.Unit.TradingUnitTests.RestoredCompletedOrderCannotPayAgain" methodname="RestoredCompletedOrderCannotPayAgain" classname="SecondSpring.Tests.Vu.Unit.TradingUnitTests" runstate="Runnable" seed="1113237979" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000256" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1016" name="WalletUnitTests" fullname="SecondSpring.Tests.Vu.Unit.WalletUnitTests" classname="SecondSpring.Tests.Vu.Unit.WalletUnitTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.006352" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Vu" />
+                  <property name="Category" value="Unit" />
+                </properties>
+                <test-case id="1018" name="IncomeCannotOverflowOrReduceBalance" fullname="SecondSpring.Tests.Vu.Unit.WalletUnitTests.IncomeCannotOverflowOrReduceBalance" methodname="IncomeCannotOverflowOrReduceBalance" classname="SecondSpring.Tests.Vu.Unit.WalletUnitTests" runstate="Runnable" seed="465369514" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000478" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1019" name="RestoringBalanceIsSilentAndRejectsNegativeValues" fullname="SecondSpring.Tests.Vu.Unit.WalletUnitTests.RestoringBalanceIsSilentAndRejectsNegativeValues" methodname="RestoringBalanceIsSilentAndRejectsNegativeValues" classname="SecondSpring.Tests.Vu.Unit.WalletUnitTests" runstate="Runnable" seed="1528122355" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000786" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1017" name="SpendingLastCoinIsAllowedButOverdraftAndNegativeCostsAreRejected" fullname="SecondSpring.Tests.Vu.Unit.WalletUnitTests.SpendingLastCoinIsAllowedButOverdraftAndNegativeCostsAreRejected" methodname="SpendingLastCoinIsAllowedButOverdraftAndNegativeCostsAreRejected" classname="SecondSpring.Tests.Vu.Unit.WalletUnitTests" runstate="Runnable" seed="1351515740" result="Passed" start-time="2026-12-25 11:41:25Z" end-time="2026-12-25 11:41:25Z" duration="0.000380" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Vinh/AppData/LocalLow/Team77/Second Spring\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

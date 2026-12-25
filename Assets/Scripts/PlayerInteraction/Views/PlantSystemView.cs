@@ -73,12 +73,43 @@ namespace SecondSpring.UnityGame
         }
 #endif
 
-        private void Awake()
+        // GameBootstrap gọi trước khi tạo phiên để lỗi cấu hình được báo một lần.
+        public string[] PreparePlots()
         {
+            var ids = PlotIds();
+            if (ids.Length == 0) throw new System.InvalidOperationException("Cảnh không có ô đất.");
+            foreach (var plot in Plots)
+            {
+                if (plot.GetComponent<SpriteRenderer>() == null || plot.transform.childCount == 0 ||
+                    plot.transform.GetChild(0).GetComponent<SpriteRenderer>() == null)
+                    throw new System.InvalidOperationException($"{plot.PlotId} thiếu SpriteRenderer của đất hoặc cây.");
+            }
+
+            _sprites.Clear();
+            if (_plotSprites == null || _plotSprites.Any(sprite => sprite == null))
+                throw new System.InvalidOperationException("Danh sách ảnh ô đất có tham chiếu bị thiếu.");
             foreach (var sprite in _plotSprites) _sprites[sprite.name] = sprite;
             foreach (var icon in Resources.LoadAll<Sprite>("Items")) _sprites[icon.name] = icon;
+            foreach (var key in new[] { "Soil_Tilling", "Soil_Residue", "Soil_Rotten", "Soil_Watered", "Soil_Ready",
+                                       "FertilizerYield", "FertilizerSpeed" })
+                RequireSprite(key);
+            foreach (var crop in CropDefinition.All)
+            {
+                RequireSprite(crop.SeedItem.ToString());
+                RequireSprite(crop.SpriteKey + "_Stage1");
+                RequireSprite(crop.SpriteKey + "_Stage2");
+                RequireSprite(crop.SpriteKey + "_Ripe");
+            }
+            _tiles.Clear();
             foreach (var plot in Plots)
                 _tiles.Add(new PlantPlotView(plot, _controller));
+            return ids;
+        }
+
+        private void RequireSprite(string key)
+        {
+            if (!_sprites.ContainsKey(key))
+                throw new System.InvalidOperationException($"Thiếu ảnh trồng trọt: {key}.");
         }
 
         private void LateUpdate()
